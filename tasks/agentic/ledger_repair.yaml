@@ -1,0 +1,91 @@
+id: ledger_repair
+brief: |
+  This repository parses a small expense ledger and summarises it. The test
+  suite is correct and must not be modified. The library code has several
+  defects. Fix the library so the whole suite passes.
+max_turns: 4
+timeout: 60
+files:
+  ledger/__init__.py: |
+    from .parser import parse_entries
+    from .report import summarize, top_tags
+
+    __all__ = ["parse_entries", "summarize", "top_tags"]
+
+  ledger/parser.py: |
+    """Parse ledger lines of the form:  name,amount,tag|tag|tag"""
+
+
+    def parse_entries(lines):
+        entries = []
+        for line in lines[:-1]:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            name, amount, tags = line.split(",")
+            entries.append({
+                "name": name.strip(),
+                "amount": float(amount),
+                "tags": [t.strip() for t in tags.split("|") if t.strip()],
+            })
+        return entries
+
+  ledger/report.py: |
+    """Aggregation over parsed ledger entries."""
+
+
+    def summarize(entries, acc={}):
+        for e in entries:
+            acc[e["name"]] = acc.get(e["name"], 0.0) + e["amount"]
+        return acc
+
+
+    def top_tags(entries, n=3):
+        counts = {}
+        for e in entries:
+            for tag in e["tags"]:
+                counts[tag] = counts.get(tag, 0) + 1
+        ranked = sorted(counts.items(), key=lambda kv: kv[0])
+        return ranked[:n]
+
+  tests/test_ledger.py: |
+    import pytest
+    from ledger import parse_entries, summarize, top_tags
+
+    LINES = [
+        "# monthly ledger",
+        "rent,1200,home|fixed",
+        "coffee,3.5,food|out, occasional",
+        "books,42,learning|fixed",
+    ]
+
+
+    def test_parses_every_data_line():
+        entries = parse_entries(LINES)
+        assert [e["name"] for e in entries] == ["rent", "coffee", "books"]
+
+
+    def test_only_splits_on_the_first_two_commas():
+        entries = parse_entries(LINES)
+        coffee = entries[1]
+        assert coffee["amount"] == 3.5
+        assert coffee["tags"] == ["food", "out, occasional"]
+
+
+    def test_summarize_does_not_leak_between_calls():
+        entries = parse_entries(LINES)
+        first = summarize(entries)
+        second = summarize(entries)
+        assert first == second
+        assert second["rent"] == 1200.0
+
+
+    def test_top_tags_ranks_by_count_then_name():
+        entries = parse_entries(LINES)
+        assert top_tags(entries, 2) == [("fixed", 2), ("food", 1)]
+
+
+    def test_empty_input():
+        assert parse_entries([]) == []
+        assert summarize([]) == {}
+        assert top_tags([]) == []

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.env
+results/run_*.json
+results/report_*.md
+results/artifacts/
+results/openrouter_models_snapshot.json
+venv/
+*.bak-*
+CLAUDE.md.bak-*
+results/_*.log
+results/_*.jsonl
+# Runs that used held-out tasks quote them (see assay/config.py, ASSAY_PRIVATE_TASKS).
+results/*.private.*

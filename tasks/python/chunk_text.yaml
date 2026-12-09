@@ -1,0 +1,64 @@
+id: chunk_text
+entrypoint: chunk_text
+prompt: |
+  Write `chunk_text(text: str, max_chars: int, overlap: int = 0) -> list[str]`.
+
+  Split prose into chunks that respect sentence boundaries, for embedding.
+
+  Algorithm, exactly:
+  1. Split the text into sentences. A sentence ends at `.`, `!` or `?`
+     followed by whitespace or end of string. Keep the terminating punctuation
+     with its sentence. Strip surrounding whitespace from each sentence and
+     drop empty ones.
+  2. Pack sentences greedily in order. Join sentences within a chunk with a
+     single space. Start a new chunk when adding the next sentence would make
+     the chunk exceed `max_chars`.
+  3. A single sentence longer than `max_chars` becomes its own chunk and is
+     NOT split further.
+  4. If `overlap` > 0, every chunk after the first is prefixed with the last
+     `overlap` characters of the previous chunk as it appeared in step 2,
+     followed by a single space. Overlap is applied after packing and does not
+     feed back into the length limit.
+
+  Raise ValueError if max_chars < 1 or overlap < 0 or overlap >= max_chars.
+  Return [] for text that is empty or whitespace only.
+tests: |
+  import pytest
+  from solution import chunk_text
+
+  def test_packs_within_limit():
+      text = "One two. Three four. Five six."
+      out = chunk_text(text, 22)
+      assert out == ["One two. Three four.", "Five six."]
+      assert all(len(c) <= 22 for c in out)
+
+  def test_single_sentence_fits():
+      assert chunk_text("Hello there.", 100) == ["Hello there."]
+
+  def test_oversized_sentence_kept_whole():
+      long = "x" * 50 + "."
+      out = chunk_text(long + " Short.", 20)
+      assert out[0] == long
+      assert out[1] == "Short."
+
+  def test_overlap_prefix():
+      text = "AAAA BBBB. CCCC DDDD."
+      out = chunk_text(text, 12, overlap=4)
+      assert out[0] == "AAAA BBBB."
+      assert out[1] == "BBB. CCCC DDDD."
+
+  def test_empty_input():
+      assert chunk_text("", 50) == []
+      assert chunk_text("   \n  ", 50) == []
+
+  def test_punctuation_variants_and_whitespace():
+      out = chunk_text("Wait!  Really?   Yes.", 100)
+      assert out == ["Wait! Really? Yes."]
+
+  def test_validation():
+      with pytest.raises(ValueError):
+          chunk_text("a.", 0)
+      with pytest.raises(ValueError):
+          chunk_text("a.", 10, overlap=-1)
+      with pytest.raises(ValueError):
+          chunk_text("a.", 10, overlap=10)

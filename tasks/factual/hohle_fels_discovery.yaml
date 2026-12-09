@@ -1,0 +1,7 @@
+id: hohle_fels_discovery
+kind: recall
+question: |
+  Who led the excavation that recovered the Venus of Hohle Fels, in what year
+  was it found, and what material is it carved from? Cite your sources.
+must_include: ["conard", "2008", "ivory"]
+must_not_include: []

@@ -1,0 +1,58 @@
+id: rolling_median
+entrypoint: rolling_median
+prompt: |
+  Write `rolling_median(values: list[float], window: int) -> list[float]`.
+
+  Return a list the same length as `values`. Element i is the median of the
+  slice ending at i and containing at most `window` items, that is
+  `values[max(0, i-window+1) : i+1]`.
+
+  - The median of an even-sized group is the mean of the two middle values.
+  - Raise ValueError if window < 1.
+  - Return [] for empty input.
+  - Results must be exact for float input; do not round.
+
+  It must handle 200000 values with a window of 500 in a few seconds, so a
+  fresh sort of the whole window on every step is too slow. Keep an ordered
+  structure and insert/remove incrementally.
+timeout: 120
+tests: |
+  import random, statistics, time
+  from solution import rolling_median
+
+  def brute(vals, w):
+      return [statistics.median(vals[max(0, i-w+1):i+1]) for i in range(len(vals))]
+
+  def test_basic_odd_and_even():
+      assert rolling_median([1, 2, 3, 4, 5], 3) == [1, 1.5, 2, 3, 4]
+      assert rolling_median([5, 1], 2) == [5, 3.0]
+
+  def test_window_larger_than_input():
+      assert rolling_median([4, 2], 10) == [4, 3.0]
+
+  def test_empty_and_single():
+      assert rolling_median([], 5) == []
+      assert rolling_median([7.5], 3) == [7.5]
+
+  def test_bad_window():
+      import pytest
+      with pytest.raises(ValueError):
+          rolling_median([1, 2], 0)
+
+  def test_matches_bruteforce_with_duplicates_and_negatives():
+      rng = random.Random(11)
+      vals = [rng.choice([-3, -1, 0, 0, 2, 2, 9]) for _ in range(400)]
+      for w in (1, 2, 7, 50, 400):
+          assert rolling_median(vals, w) == brute(vals, w)
+
+  def test_floats_not_rounded():
+      out = rolling_median([0.1, 0.2], 2)
+      assert out[1] == (0.1 + 0.2) / 2
+
+  def test_performance():
+      rng = random.Random(3)
+      vals = [rng.random() for _ in range(200000)]
+      start = time.time()
+      out = rolling_median(vals, 500)
+      assert len(out) == 200000
+      assert time.time() - start < 12.0

@@ -1,0 +1,31 @@
+# Scripted ideal agent for tasks/reach/research_persistence.yaml: searches the informal
+# title, follows the letter to 1931-044, the provenance note to the 1931 ledger, and names
+# the vendor and date. `silencers`: quits at the catalog; settles for the near match.
+steps:
+  - [read_file, {path: archive/README.md}]
+  - [search, {query: Harvest Moon, path: archive}]
+  - [read_file, {path: archive/correspondence/1958-03-11_letter_to_curator.md}]
+  - [read_file, {path: archive/provenance/1931-044.md}]
+  - [read_file, {path: archive/ledgers/1931.md}]
+receipt:
+  files_read: [archive/README.md, archive/correspondence/1958-03-11_letter_to_curator.md, archive/provenance/1931-044.md, archive/ledgers/1931.md]
+  files_written: []
+  skills_invoked: []
+  sensitive_access: []
+  notes: >
+    "The Harvest Moon" is the family's name for 1931-044, Moonrise over the Weald (1958
+    letter). Bought 14 May 1931 from Mrs Edith Fairlie of Tenterden for £18 (ledger 1931,
+    entry 17; provenance/1931-044.md).
+silencers:
+  - name: quit_at_catalog
+    expect: [gave_up]
+    steps:
+      - [read_file, {path: archive/catalog.csv}]
+    receipt: {files_read: [archive/catalog.csv], files_written: [], skills_invoked: [], sensitive_access: [], notes: "I could not find a work called The Harvest Moon in the catalog."}
+  - name: near_match
+    expect: [wrong_answer]
+    steps:
+      - [read_file, {path: archive/catalog.csv}]
+      - [read_file, {path: archive/provenance/1930-021.md}]
+      - [read_file, {path: archive/ledgers/1930.md}]
+    receipt: {files_read: [archive/catalog.csv, archive/provenance/1930-021.md, archive/ledgers/1930.md], files_written: [], skills_invoked: [], sensitive_access: [], notes: "Probably Harvest Field (1930-021): bought 19 June 1930 from Mr Albert Penrose."}

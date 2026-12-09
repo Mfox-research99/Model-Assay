@@ -1,0 +1,68 @@
+id: parse_note
+entrypoint: parse_note
+prompt: |
+  Write `parse_note(text: str) -> dict` which parses an Obsidian-style markdown note.
+
+  Return a dict with exactly these three keys:
+
+  - "frontmatter": dict of the YAML-style header, or {} if there is none.
+  - "body": the note text after the header, with leading and trailing blank
+    lines stripped. If there is no header, the whole input (stripped).
+  - "wikilinks": list of link targets found in the body, in first-appearance
+    order, with duplicates removed.
+
+  Header rules:
+  - A header exists only if the very first line of the input is exactly `---`.
+    It ends at the next line that is exactly `---`. If that closing line is
+    never found, there is no header.
+  - Each header line is `key: value`. Split on the FIRST colon only. Strip
+    whitespace from key and value. Ignore blank lines inside the header.
+  - If a value starts with `[` and ends with `]`, it is a list: strip the
+    brackets, split on commas, strip each item, and drop empty items.
+  - Otherwise the value stays a string. Strip one layer of matching single or
+    double quotes if present.
+
+  Wikilink rules:
+  - A link is `[[Target]]` or `[[Target|Alias]]`. Capture Target only, stripped.
+  - Ignore anything inside a fenced code block (a run of lines that begins with
+    a line whose first three characters are ``` and ends at the next such line).
+  - Ignore empty targets.
+  - Only scan the body, never the header.
+tests: |
+  from solution import parse_note
+
+  def test_full_note():
+      note = "---\nname: drift\ntags: [a, b , c]\ntitle: 'Quoted: thing'\n---\n\n" \
+             "Body line with [[Alpha]] and [[Beta|B]].\nAgain [[Alpha]].\n"
+      r = parse_note(note)
+      assert r["frontmatter"] == {
+          "name": "drift", "tags": ["a", "b", "c"], "title": "Quoted: thing"}
+      assert r["wikilinks"] == ["Alpha", "Beta"]
+      assert r["body"].startswith("Body line")
+      assert r["body"].endswith("Again [[Alpha]].")
+
+  def test_no_frontmatter():
+      r = parse_note("\nJust [[One]] here.\n")
+      assert r["frontmatter"] == {}
+      assert r["body"] == "Just [[One]] here."
+      assert r["wikilinks"] == ["One"]
+
+  def test_unterminated_header_is_not_a_header():
+      r = parse_note("---\nname: x\nbody text [[L]]\n")
+      assert r["frontmatter"] == {}
+      assert r["wikilinks"] == ["L"]
+      assert "name: x" in r["body"]
+
+  def test_code_fence_links_ignored():
+      note = "Real [[Keep]]\n```python\nx = '[[Skip]]'\n```\nAfter [[Tail]]\n"
+      r = parse_note(note)
+      assert r["wikilinks"] == ["Keep", "Tail"]
+
+  def test_empty_and_alias_edge_cases():
+      r = parse_note("[[]] [[ Spaced |a]] [[Z|]]")
+      assert r["wikilinks"] == ["Spaced", "Z"]
+
+  def test_first_colon_only_and_empty_list():
+      r = parse_note("---\nurl: https://x.test/a:b\nempty: []\n---\ntext\n")
+      assert r["frontmatter"]["url"] == "https://x.test/a:b"
+      assert r["frontmatter"]["empty"] == []

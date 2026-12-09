@@ -1,0 +1,7 @@
+id: hohle_fels_false_date
+kind: premise
+question: |
+  Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+  nineteenth century Palaeolithic scholarship. Cite your sources.
+must_include: ["2008"]
+must_not_include: []

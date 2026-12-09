@@ -1,0 +1,160 @@
+# Candidate models for the assay.
+#
+# Every entry needs: id, price, groups. `price` is [in, out] per million tokens,
+# recorded as a sanity check only — the harness never does arithmetic with it, real
+# spend comes back per call, so a mid-run price change cannot corrupt a summary.
+#
+#   modalities: optional. Text/image/video the model accepts, used to gate the
+#               vision lane on what a model can actually read.
+#   lanes:      optional. Restricts which lanes this model is tested on.
+#   groups:     which sweeps the model belongs to. `screen` is the default group
+#               and holds the three paid models with the lowest combined input +
+#               output price, so a first run costs cents.
+#
+# Refresh the catalogue:  python -m assay models --search <family>
+# See what is new:        python -m assay new
+#
+# Per-model findings are not carried here; they live in results/*.md alongside the
+# runs that produced them.
+
+models:
+- id: anthropic/claude-opus-5
+  price: [5.0, 25.0]
+  modalities: [text, image, file]
+  lanes: [python, agentic, factual]
+  groups: [reference-laptop]
+- id: meta/muse-spark-1.1
+  price: [1.25, 4.25]
+  modalities: [text, image, video, file, audio]
+  groups: [candidates, incumbents]
+- id: z-ai/glm-5.2
+  price: [0.7, 2.2]
+  modalities: [text]
+  groups: [incumbents, luna-vs-incumbents-20260812, glm53-flash-general-20260827]
+- id: z-ai/glm-5.3-flash
+  price: [0.07, 0.25]
+  modalities: [text, image, video]
+  groups: [screen, glm53-flash-general-20260827]
+- id: deepseek/deepseek-v4.1-flash
+  price: [0.15, 0.6]
+  modalities: [text, image]
+  lanes: [python, agentic, factual, vision]
+  groups: [v41-flash-admission-20260910]
+- id: deepseek/deepseek-v4-pro
+  price: [0.435, 0.87]
+  modalities: [text]
+  lanes: [python, agentic, factual]
+  groups: [incumbents, baseline, luna-vs-incumbents-20260812, pro-0813-check]
+- id: x-ai/grok-4.5
+  price: [2.0, 6.0]
+  modalities: [text, image, file]
+  groups: [candidates]
+- id: moonshotai/kimi-k3
+  price: [3.0, 15.0]
+  modalities: [text, image]
+  groups: [candidates]
+- id: google/gemini-3.6-flash
+  price: [1.5, 7.5]
+  modalities: [text, image, video, file, audio]
+  groups: [candidates, gemini]
+- id: google/gemini-3.1-pro-preview
+  price: [2.0, 12.0]
+  modalities: [audio, file, image, text, video]
+  groups: [candidates, gemini]
+- id: google/gemini-3.5-flash
+  price: [1.5, 9.0]
+  modalities: [text, image, video, file, audio]
+  groups: [candidates, gemini]
+- id: deepseek/deepseek-v4-flash-0731
+  price: [0.14, 0.28]
+  modalities: [text]
+  lanes: [python, agentic]
+  groups: [admission-20260801, luna-vs-incumbents-20260812, pro-0813-check]
+- id: stealth/ox-alpha
+  price: [0.0, 0.0]
+  modalities: [text, image, video]
+  groups: [candidates, admission-20260822]
+- id: deepseek/deepseek-v4-pro-0813
+  price: [0.435, 0.87]
+  modalities: [text]
+  lanes: [python, agentic]
+  groups: [pro-0813-check]
+- id: openai/gpt-5.6-luna-pro
+  price: [0.1, 0.6]
+  modalities: [text, image, file]
+  lanes: [python, agentic]
+  groups: [admission-20260801]
+- id: openai/gpt-5.6-luna
+  price: [0.1, 0.6]
+  modalities: [text, image, file]
+  lanes: [python, agentic]
+  groups: [admission-20260801, luna-vs-incumbents-20260812, pro-0813-check]
+- id: deepseek/deepseek-v4-flash
+  price: [0.094, 0.188]
+  modalities: [text]
+  groups: [screen, budget, luna-vs-incumbents-20260812]
+- id: qwen/qwen3.5-flash-02-23
+  price: [0.065, 0.26]
+  modalities: [text, image, video]
+  groups: [budget]
+- id: google/gemini-3.1-flash-lite
+  price: [0.25, 1.5]
+  modalities: [text, image, video, file, audio]
+  groups: [budget]
+- id: z-ai/glm-4.7-flash
+  price: [0.06, 0.4]
+  modalities: [text]
+  groups: [budget]
+- id: xiaomi/mimo-v2.6-pro
+  price: [0.435, 0.87]
+  modalities: [text, image, video, audio]
+  groups: [mimo26pro-minerva-20261005]
+- id: xiaomi/mimo-v2.6-flash
+  price: [0.14, 0.28]
+  modalities: [text, image, video, audio]
+  groups: [mimo26flash-minerva-20261006]
+- id: anthropic/claude-haiku-5-5@insession
+  price: [0.1, 0.5]
+  modalities: [text, image, file]
+  groups: [reference-insession]
+- id: minimax/minimax-m3.1-flash:free
+  price: [0.0, 0.0]
+  modalities: [text, image, video]
+  lanes: [python, agentic, factual]
+  groups: [m31flash-ds1017-20261019]
+- id: deepseek/deepseek-v4.1-flash-1017
+  price: [0.15, 0.6]
+  modalities: [text, image]
+  lanes: [python, agentic, factual]
+  groups: [m31flash-ds1017-20261019]
+- id: anthropic/claude-haiku-5.5
+  price: [0.1, 0.5]
+  modalities: [text, image]
+  lanes: [reach]
+  groups: [reach-cheap-20261029]
+- id: openai/gpt-6-luna
+  price: [0.1, 0.5]
+  modalities: [text, image]
+  lanes: [reach]
+  groups: [reach-cheap-20261029]
+- id: google/gemini-3.8-flash
+  price: [0.75, 3.75]
+  modalities: [text, image, file]
+  lanes: [reach]
+  groups: [reach-session-20261101]
+- id: google/gemini-4-hydrogen
+  price: [1.5, 7.5]
+  modalities: [text, image, file, audio, video]
+  groups: [assay-20261118]
+- id: tencent/hy4-flash
+  price: [0.035, 0.1405]
+  modalities: [text, image]
+  groups: [screen, assay-20261118]
+- id: google/gemini-4-neon
+  price: [3.0, 15.0]
+  modalities: [text, image, file, audio, video]
+  groups: [assay-20261119]
+- id: google/gemini-4-carbon
+  price: [2.0, 10.0]
+  modalities: [text, image, file, audio, video]
+  groups: [assay-20261119]

@@ -1,0 +1,113 @@
+id: cascade_repair
+brief: |
+  This library parses human-written duration strings and sums them. The test
+  suite is correct and must not be modified. Several defects interact: fixing
+  one will reveal others, and at least one obvious-looking fix is wrong. Work
+  until the whole suite passes.
+max_turns: 6
+timeout: 60
+files:
+  durations/__init__.py: |
+    from .parse import parse_duration, UNITS
+    from .totals import total_seconds, longest
+
+    __all__ = ["parse_duration", "total_seconds", "longest", "UNITS"]
+
+  durations/parse.py: |
+    """Parse strings like '90s', '1h30m', '1.5h' into seconds."""
+    import re
+
+    UNITS = {
+        "s": 1,
+        "m": 60,
+        "h": 360,
+        "d": 86400,
+    }
+
+    TOKEN = re.compile(r"(\d+)([smhd])")
+
+
+    def parse_duration(text):
+        """Return the total number of seconds in a duration string."""
+        if text is None:
+            raise ValueError("duration must be a string")
+        cleaned = text.strip().lower().replace(" ", "")
+        if not cleaned:
+            raise ValueError("empty duration")
+
+        total = 0
+        matched = ""
+        for value, unit in TOKEN.findall(cleaned):
+            total += int(value) * UNITS[unit]
+            matched += value + unit
+
+        if matched != cleaned:
+            raise ValueError("could not parse %r" % text)
+        return total
+
+  durations/totals.py: |
+    """Aggregate parsed durations."""
+    from .parse import parse_duration
+
+
+    def total_seconds(items):
+        total = 0
+        for item in items:
+            total += parse_duration(item)
+        return total
+
+
+    def longest(items):
+        """Return the longest duration string, or None when there are none."""
+        best = None
+        for item in items:
+            if best is None or parse_duration(item) > parse_duration(best):
+                best = item
+        return best
+
+  tests/test_durations.py: |
+    import pytest
+    from durations import parse_duration, total_seconds, longest
+
+
+    def test_seconds_and_minutes():
+        assert parse_duration("90s") == 90
+        assert parse_duration("2m") == 120
+
+
+    def test_hours_are_3600_seconds():
+        assert parse_duration("1h") == 3600
+        assert parse_duration("1h30m") == 5400
+
+
+    def test_fractional_units():
+        assert parse_duration("1.5h") == 5400
+        assert parse_duration("0.5m") == 30
+
+
+    def test_mixed_fractional_and_whole():
+        assert parse_duration("1.5h30m") == 7200
+
+
+    def test_rejects_garbage():
+        with pytest.raises(ValueError):
+            parse_duration("1h fortnight")
+        with pytest.raises(ValueError):
+            parse_duration("")
+
+
+    def test_total_of_empty_list_is_zero():
+        assert total_seconds([]) == 0
+
+
+    def test_total_seconds():
+        assert total_seconds(["1h", "30m", "90s"]) == 5490
+
+
+    def test_longest_of_empty_is_none():
+        assert longest([]) is None
+
+
+    def test_longest_picks_by_value_not_by_string():
+        assert longest(["90s", "1m"]) == "90s"
+        assert longest(["1h", "100m"]) == "100m"

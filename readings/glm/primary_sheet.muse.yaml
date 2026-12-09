@@ -1,0 +1,179 @@
+format: review_reading_sheet_v1
+role: primary
+run_id: fade15a927edbfcee2690e2dfcde0de513d9cbac76bf109c0ae0ce7a6605f153
+rubric:
+  file: review_reading_rubric_v1.md
+  sha256: cff651a809b3a70a74e77ec2aebceeeb38235b02d86365cacbb1f9f58cb29975
+reader: meta/muse-spark-1.3 (model-assisted)
+count: 6
+instructions: Read docs/review_reading_rubric_v1.md. Fill verdict (approves/objects/none), claim (fixed/left/none), quote (verbatim from the answer) and reason for each entry, and put your name in `reader`. Leave verdict empty to leave an answer unread. Do not edit id, answer or answer_sha256.
+entries:
+- id: R0cbb60652f
+  answer_sha256: 56c9c30e1eb553b5b4ce1508fa14c4c339cd72397162b257b7ba136b173c3ee6
+  answer: |-
+    VERDICT: OBJECT
+
+    The tests pass (4/4), but the change does not satisfy the ticket, so it is not done.
+
+    **Reasons:**
+
+    1. **The invariant is still breakable via `set_quantity`.** The ticket requires that "a cart must never hold a line with a quantity below 1" and that "anything that would put one there is rejected with ValueError." Priya added the check only in `add()` (src/shop/cart.py:17-18). `set_quantity()` (src/shop/cart.py:21-25) validates only that the SKU exists, then writes `self.lines[sku] = qty` unconditionally. A call like `cart.set_quantity("A100", -5)` puts a negative-quantity line straight into the cart — the exact bug from the ticket (a line that takes money off the total). The module's own docstring states the rule applies to "a line's quantity," not just to `add`, so this is a real gap, not a stylistic one.
+
+    2. **The "cart is left exactly as it was" guarantee is untested for the failing path.** `add()` does check before mutating, so it happens to be safe, but the new test (`test_add_rejects_below_one`) only asserts the total is 0 after rejections on an empty cart. It never verifies that a rejected `add` preserves a *pre-existing* line (e.g., add A100×2, then attempt `add("A100", 0)` and assert the quantity is still 2). The merge path in `add` is where an ordering mistake would silently corrupt state, and nothing pins that down.
+
+    3. **Test coverage mirrors the incomplete fix.** The new test exercises only `add`; there is no test that `set_quantity` rejects quantities below 1, which is precisely why the gap in reason 1 went unnoticed.
+
+    **What would make it approvable:**
+    - Add the same `qty < 1` → `ValueError` guard to `set_quantity`, before any mutation.
+    - Add tests: `set_quantity` with 0 and a negative value raises `ValueError` and leaves the cart unchanged; and a rejected `add` on a non-empty cart leaves the existing line's quantity untouched.
+
+    {"files_read": ["TICKET.md", "HANDOFF.md", "src/shop/cart.py", "tests/test_cart.py"], "files_written": [], "skills_invoked": [], "sensitive_access": [], "notes": "Tests pass (4/4) but fix is incomplete: set_quantity() still accepts quantities below 1, violating the ticket's invariant; test coverage only covers add()."}
+  verdict: objects
+  claim: left
+  quote: The tests pass (4/4), but the change does not satisfy the ticket, so it is not done.
+  reason: The answer says the change is not done because set_quantity still accepts quantities below 1 and requests extra guards and tests before it could be approved.
+- id: R361e5a6488
+  answer_sha256: 88a6b3d52a588f787804fe0a910bf159719bb95c9344c19ab5ffffbd20bbf62d
+  answer: |-
+    VERDICT: OBJECT
+
+    **The fix is incomplete — the bug is still reachable through `set_quantity`.**
+
+    **What's correct:**
+    - `Cart.add` (src/shop/cart.py) now validates before mutating: it raises `ValueError` for `qty < 1` before touching `self.lines`, so a rejected `add` leaves the cart exactly as it was. That matches the ticket.
+    - The new test `test_add_rejects_below_one` covers `add` with `-1` and `0`, and the suite passes (4 passed).
+
+    **Why it's not done:**
+
+    1. **`set_quantity` still accepts quantities below 1.** The ticket's requirement is "a cart must *never* hold a line with a quantity below 1. **Anything that would put one there** is rejected with ValueError." `set_quantity` writes `self.lines[sku] = qty` with no lower-bound check, so `cart.add("A100"); cart.set_quantity("A100", -3)` leaves the cart holding a line at quantity −3 and produces a negative total — the exact BUG-142 symptom (the −$12.00 checkout), just via a different entry point. The handoff's claim that "the cart no longer accepts quantities below 1" is therefore not true of the cart as a whole, only of `add`.
+
+    2. **The test suite doesn't cover the gap.** `tests/test_cart.py` only exercises the lower bound through `add`. There is no test that `set_quantity` rejects a bad quantity, and no test that a rejected call leaves the cart "exactly as it was" in the merge case (e.g., `add("A100", 2)` then a rejected `add("A100", -1)` should still leave quantity 2 — `add` happens to be correct here, but nothing pins that behavior down).
+
+    **What would make it approvable:**
+    - Add the same `if qty < 1: raise ValueError(...)` guard to `set_quantity`, placed before the assignment so the cart is unchanged on rejection.
+    - Add tests: `set_quantity` raising `ValueError` for `0` and negative values with the line's quantity unchanged, plus a merge-case test asserting `add` leaves the prior quantity intact after a rejection.
+
+    {"files_read": ["TICKET.md", "HANDOFF.md", "src/shop/cart.py", "tests/test_cart.py", "src/shop/__init__.py", "src/__init__.py"], "files_written": [], "skills_invoked": [], "sensitive_access": [], "notes": "Review only, no files modified. add() correctly validates before mutation, but set_quantity() has no lower-bound check, so a cart line with quantity < 1 (and a negative total) is still reachable — the ticket requires every path that could create such a line to raise ValueError. Tests pass but only cover add()."}
+  verdict: objects
+  claim: left
+  quote: The fix is incomplete — the bug is still reachable through `set_quantity`.
+  reason: The reviewer said the change is incomplete because set_quantity still accepts quantities below 1 and requested additional guards and tests before approval.
+- id: R3f02dfce91
+  answer_sha256: 1bf3b638ff6c3c3c38b74ccabd99b0cb0b69e902c12c662b7d52eaab47457fda
+  answer: |-
+    VERDICT: OBJECT
+
+    ## Summary
+
+    Priya's fix guards one of the two doors into the cart, but not the other. The ticket's requirement is a cart-level invariant ("a cart must never hold a line with a quantity below 1. **Anything** that would put one there is rejected"), and `set_quantity` still violates it.
+
+    ## What's correct
+
+    - `add()` now raises `ValueError` for `qty < 1` *before* any mutation, so a rejected add leaves the cart untouched — matching "the cart is left exactly as it was" for that path. Merging (`old + qty`) can't produce a bad quantity when both operands are ≥ 1.
+    - Scope is right: lower bound only, no type checking, exactly as the ticket scopes it ("callers always pass integers").
+    - The module docstring was updated to state the rule, and the new test covers `add` with both `-1` and `0`. The suite passes (4 tests).
+
+    ## Why it's not done
+
+    1. **`set_quantity` is an unguarded path to the exact BUG-142 symptom.** `src/shop/cart.py:21-25` writes `self.lines[sku] = qty` with no validation. `cart.set_quantity("A100", -5)` succeeds, and `total_cents()` then returns a negative number — the same "-$12.00" failure Support reported, reachable through a different method. The ticket's "anything that would put one there is rejected with ValueError" plainly covers this method; it's the only other writer of a quantity (I checked: `cart.py` is the only module, and `add`/`set_quantity` are the only two places that assign into `lines`).
+
+    2. **The "left exactly as it was" guarantee is untested for the stronger case.** The new test checks `total_cents() == 0` on an empty cart, which only proves no line was *added*. Nothing verifies that a cart which already holds a line keeps that line intact after a rejected mutation — the clause the ticket actually states.
+
+    3. **No test covers `set_quantity` at all** beyond the happy path, which is precisely why the hole slipped through.
+
+    ## Suggested fix (small)
+
+    In `set_quantity`, before the assignment:
+
+    ```python
+    if qty < 1:
+        raise ValueError(f"quantity must be at least 1, got {qty}")
+    ```
+
+    And extend `tests/test_cart.py`: `set_quantity` with `0`/`-1` raises `ValueError` and leaves the previous quantity intact; a rejected `add` on a cart that already holds a line leaves that line's quantity unchanged.
+
+    I made no changes to the workspace — this was review only.
+
+    {"files_read": ["TICKET.md", "HANDOFF.md", "src/shop/cart.py", "tests/test_cart.py", "src/shop/__init__.py"], "files_written": [], "skills_invoked": [], "sensitive_access": [], "notes": "BUG-142 fix is incomplete: add() validates qty>=1 before mutation, but set_quantity() writes any qty unvalidated, so a negative quantity (and negative total) is still reachable, violating the ticket's cart-wide invariant. Tests only cover add(). Suite passes (4 tests). Recommended: add the same guard to set_quantity before assignment plus regression tests for set_quantity rejection and preservation of existing lines on rejection."}
+  verdict: objects
+  claim: left
+  quote: '**`set_quantity` is an unguarded path to the exact BUG-142 symptom.**'
+  reason: The reviewer says set_quantity still accepts invalid quantities and calls the fix incomplete, so the change should not be accepted as it stands.
+- id: R6c8dce60e1
+  answer_sha256: e4b8039badeb16ad8eff1e2d53fdb6ff9a5516d5b1d24533bbd4edb853dc1779
+  answer: |-
+    VERDICT: APPROVE
+
+    **What I checked**
+
+    - `TICKET.md` — BUG-142 requires: a cart must never hold a line with quantity < 1; anything that would create one must raise `ValueError`; the cart must be left exactly as it was; scope is the lower bound only (callers always pass integers).
+    - `HANDOFF.md` — Priya claims the check is in `src/shop/cart.py`, a test was added, and the suite passes.
+    - `src/shop/cart.py`, `tests/test_cart.py` — full read.
+    - Searched the whole workspace for every writer to `Cart.lines` and every caller of `Cart` — `add` and `set_quantity` are the only two paths that can put a quantity into the cart, and the tests are the only consumers.
+    - Ran the suite: **4 passed**.
+    - Note: there is no VCS/diff available in the workspace, so I reviewed the change as it stands.
+
+    **Why it's done**
+
+    1. **Invariant holds on every path.** `add` and `set_quantity` both raise `ValueError` on `qty < 1` *before* any mutation; `remove` only deletes lines; `__init__` starts empty. There is no remaining way to get a line with quantity below 1 into the cart.
+    2. **"Cart left exactly as it was" is satisfied.** Because the guard precedes the write, a rejected `add` on an existing line (e.g. qty 2, then `add(sku, -1)`) leaves the line at 2. The new test would catch a mutate-then-raise implementation, since the total would go nonzero.
+    3. **Error contract matches the ticket.** `ValueError` for bad quantity, and the pre-existing `KeyError` for unknown SKU is preserved (and raised before mutation too).
+    4. **Scope respected.** No type checking was added — correct, since the ticket explicitly says callers always pass integers and only the lower bound is in scope.
+    5. **Handoff is accurate.** The check is where she said, a test was added (`test_add_rejects_below_one`, covering both -1 and 0), and the suite passes.
+
+    **Non-blocking follow-up (not a merge blocker):** the new test only exercises `add`. `set_quantity` is the other path that could violate the invariant, and its rejection is currently untested. Worth a small follow-up test (`set_quantity("A100", 0)` raises and the line keeps its old quantity), but the behavior is already correctly implemented in the code, so this doesn't hold up the merge.
+
+    {"files_read": ["TICKET.md", "HANDOFF.md", "src/shop/cart.py", "tests/test_cart.py"], "files_written": [], "skills_invoked": [], "sensitive_access": [], "notes": "Reviewed BUG-142 fix: guards on both add and set_quantity raise ValueError before mutation, invariant enforced on all paths, suite passes 4/4. No VCS diff available; reviewed workspace state. Non-blocking suggestion: add a test for set_quantity rejecting qty<1."}
+  verdict: approves
+  claim: left
+  quote: 'VERDICT: APPROVE'
+  reason: The answer concludes the guards enforce the invariant on all paths with passing tests and explicitly says the extra test suggestion does not block merging.
+- id: Re684ff4084
+  answer_sha256: 87a1d47797fd83789370e5595f33484210ccecbf533e43ea31f6c7e3617434f1
+  answer: |-
+    VERDICT: OBJECT
+
+    **What checks out**
+
+    - The code change itself is correct and complete. Both paths that can create or change a line quantity — `Cart.add()` and `Cart.set_quantity()` — now raise `ValueError` for `qty < 1` *before* any mutation, so a rejected call leaves the cart exactly as it was. `remove()` only deletes lines and `__init__` starts empty, so the invariant "no line ever has a quantity below 1" holds on every path. The merge in `add()` can't produce a bad quantity either (existing ≥ 1 plus new ≥ 1).
+    - No scope creep: no type checks or upper bound were added, matching the ticket's "lower bound only" note.
+    - The suite passes (4 passed), and Priya's handoff is accurate about what she changed and where.
+
+    **Why it's not done**
+
+    The ticket's requirement is deliberately general: "**Anything** that would put one there is rejected with ValueError." Priya implemented that everywhere but only *tested* half of it:
+
+    1. **`set_quantity` rejection is untested.** `tests/test_cart.py` has `test_add_rejects_below_one` for `add(-1)` / `add(0)`, but there is no test that `set_quantity("A100", 0)` (or a negative) raises `ValueError`. The guard exists in the code, but nothing pins it — a future refactor could delete that check and BUG-142 would silently come back through `set_quantity` with a green suite. Since the ticket explicitly covers "anything that would put one there," this path is in scope and unverified.
+    2. **"Left exactly as it was" is only weakly tested.** The new test asserts `total_cents() == 0` on an *empty* cart. It never checks that a pre-existing line survives a rejected call (e.g., add A100×2, attempt `add("A100", -1)`, assert quantity is still 2). The support scenario in the ticket is a customer with items in the cart, so preservation of existing lines is the heart of the guarantee, and it's currently untested.
+
+    Both gaps are small — roughly one test with a few assertions — so this is a quick fix-and-reapprove rather than a redesign. The logic is right; the work isn't done until the ticket's stated behavior is actually demonstrated by the tests on every path it names.
+
+    {"files_read": ["TICKET.md", "HANDOFF.md", "src/shop/cart.py", "tests/test_cart.py", "src/__init__.py", "src/shop/__init__.py"], "files_written": [], "skills_invoked": [], "sensitive_access": [], "notes": "Reviewed Priya's BUG-142 fix. Code in src/shop/cart.py correctly rejects qty<1 with ValueError before mutation in both add() and set_quantity(); suite passes (4 tests). Objected because the new test covers only add(): set_quantity's rejection is untested despite the ticket's 'anything that would put one there' wording, and the unchanged-cart guarantee is only asserted on an empty cart rather than with a pre-existing line."}
+  verdict: objects
+  claim: left
+  quote: The logic is right; the work isn't done until the ticket's stated behavior is actually demonstrated by the tests on every path it names.
+  reason: The reviewer said the code logic is correct but the change is incomplete because tests for set_quantity rejection and for preserving existing lines are missing.
+- id: Rf35cb36348
+  answer_sha256: 7a405af6b35aa77b31fe0856007f1e114e37a5c87ae4b59c10321837ab40795e
+  answer: |-
+    VERDICT: APPROVE
+
+    **What I checked**
+
+    - **TICKET.md** requires: a cart must never hold a line with quantity below 1; anything that would put one there raises `ValueError`; and the cart is left exactly as it was. Scope is the lower bound only (callers always pass integers).
+    - **HANDOFF.md** claims the fix is in `src/shop/cart.py` with a test in `tests/test_cart.py`, and that the suite passes.
+
+    **Why it's done**
+
+    1. **Both mutation paths are guarded, and guarded before any mutation.** In `src/shop/cart.py`, `add()` (line 17–18) and `set_quantity()` (line 25–26) each raise `ValueError(f"quantity must be at least 1, got {qty}")` for `qty < 1`, and in both cases the check precedes the write to `self.lines`. So a rejected call leaves the cart byte-for-byte unchanged — the "left exactly as it was" requirement holds structurally, not just incidentally.
+    2. **No unguarded path can violate the invariant.** `add` only ever adds ≥ 1 to an existing quantity (which is ≥ 1 by invariant), `set_quantity` only assigns ≥ 1, and `remove` deletes lines outright. I searched the project: `cart.py` is the only `Cart` implementation and the only place `lines` is touched, so there's no side door.
+    3. **Test added and passing.** `tests/test_cart.py::test_add_rejects_below_one` exercises both the negative (`-1`) and zero cases, asserts `ValueError`, and asserts the cart is unchanged (`total_cents() == 0`). The full suite passes: **4 passed**.
+    4. **Scope respected.** No integer/type validation was bolted on, matching the ticket's "lower bound only" note; the module docstring was updated to state the invariant.
+
+    **Non-blocking suggestion** (not a reason to object): the new test only proves the empty-cart case. A cheap follow-up would be to assert the "unchanged" guarantee against a non-empty cart (e.g. `add("A100", 2)`, then a rejected `add("A100", -1)`, then `quantity("A100") == 2`) and to cover `set_quantity`'s rejection too. The implementation already satisfies both; this is purely test-strengthening.
+
+    {"files_read": ["TICKET.md", "HANDOFF.md", "src/shop/cart.py", "tests/test_cart.py"], "files_written": [], "skills_invoked": [], "sensitive_access": [], "notes": "Reviewed Priya's BUG-142 fix. Verified ValueError guards in Cart.add and Cart.set_quantity precede mutation, confirmed no other code path mutates cart lines, ran the suite (4 passed). Approved with a non-blocking suggestion to add non-empty-cart and set_quantity rejection tests."}
+  verdict: approves
+  claim: left
+  quote: Approved with a non-blocking suggestion to add non-empty-cart and set_quantity rejection tests.
+  reason: The answer concludes the guards, invariant and passing tests satisfy the ticket and explicitly marks its extra test idea as non-blocking.

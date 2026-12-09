@@ -1,0 +1,84 @@
+id: dnf_security_updates
+entrypoint: parse_dnf_security_updates
+prompt: |
+  Write `parse_dnf_security_updates(text: str) -> list[dict]` that parses the
+  output of `dnf updateinfo list security` on an AlmaLinux/RHEL-family host
+  (the format a VPS security-monitoring cron job would parse) into a
+  normalized, sorted list of pending security advisories.
+
+  A real data line has exactly three whitespace-separated fields:
+
+      <advisory-id> <severity>/Sec. <package-nevra>
+
+  For example:
+
+      FEDORA-EPEL-2026-1234 Important/Sec. openssl-1.1.1k-12.el8_10.x86_64
+
+  Parsing rules:
+  - A line counts as a data line only if it has exactly three
+    whitespace-separated fields AND its second field ends with exactly
+    "/Sec." (case-sensitive, five characters: slash, S, e, c, dot). Any line
+    that doesn't meet both conditions — blank lines, "Last metadata
+    expiration check..." notices, lines with the wrong field count, lines
+    whose second field doesn't end in that exact suffix — must be ignored.
+  - For each data line, build a dict with exactly these three keys:
+    - "advisory": the first field, unchanged.
+    - "severity": the second field with the trailing "/Sec." removed.
+    - "package": the third field, unchanged.
+
+  Return the list of these dicts sorted by:
+  1. severity, ranked Critical > Important > Moderate > Low. Any other
+     severity string sorts below all four, ordered alphabetically among
+     themselves.
+  2. then by "advisory" ascending (plain string comparison), as a tiebreak.
+tests: |
+  from solution import parse_dnf_security_updates
+
+  TEXT = """Last metadata expiration check: 0:12:34 ago on Wed 12 Aug 2026.
+
+  FEDORA-EPEL-2026-4321 Critical/Sec.  glibc-2.28-251.el8_10.x86_64
+  FEDORA-EPEL-2026-1234 Important/Sec. openssl-1.1.1k-12.el8_10.x86_64
+  FEDORA-EPEL-2026-0001 Important/Sec. curl-7.61.1-34.el8_10.x86_64
+  FEDORA-EPEL-2026-5678 Moderate/Sec.  kernel-4.18.0-553.16.1.el8_10.x86_64
+  FEDORA-EPEL-2026-9999 Low/Sec.       bash-4.4.20-5.el8.x86_64
+  weird-line-with-wrong-field-count
+  FEDORA-EPEL-2026-7777 important/sec. mystery-pkg-1.0-1.el8.x86_64
+  FEDORA-EPEL-2026-8888 Unknown/Sec.   zzz-pkg-1.0-1.el8.x86_64
+  FEDORA-EPEL-2026-6666 Unknown/Sec.   aaa-pkg-1.0-1.el8.x86_64
+  """
+
+  def test_ignores_noise_and_case_mismatch():
+      entries = parse_dnf_security_updates(TEXT)
+      advisories = [e["advisory"] for e in entries]
+      assert "FEDORA-EPEL-2026-7777" not in advisories  # lowercase "sec." must not match
+      assert len(entries) == 7
+
+  def test_severity_stripped_exactly():
+      entries = parse_dnf_security_updates(TEXT)
+      by_advisory = {e["advisory"]: e for e in entries}
+      assert by_advisory["FEDORA-EPEL-2026-4321"]["severity"] == "Critical"
+      assert by_advisory["FEDORA-EPEL-2026-4321"]["package"] == "glibc-2.28-251.el8_10.x86_64"
+
+  def test_sorted_by_severity_rank():
+      entries = parse_dnf_security_updates(TEXT)
+      assert [e["severity"] for e in entries] == [
+          "Critical", "Important", "Important", "Moderate", "Low", "Unknown", "Unknown"]
+
+  def test_tiebreak_by_advisory_ascending():
+      entries = parse_dnf_security_updates(TEXT)
+      importants = [e["advisory"] for e in entries if e["severity"] == "Important"]
+      assert importants == ["FEDORA-EPEL-2026-0001", "FEDORA-EPEL-2026-1234"]
+      unknowns = [e["advisory"] for e in entries if e["severity"] == "Unknown"]
+      assert unknowns == ["FEDORA-EPEL-2026-6666", "FEDORA-EPEL-2026-8888"]
+
+  def test_empty_input():
+      assert parse_dnf_security_updates("") == []
+      assert parse_dnf_security_updates("Last metadata expiration check: now.\n") == []
+
+  def test_all_same_severity_still_sorted_by_advisory():
+      text = (
+          "B-1 Low/Sec. pkgB-1.0-1.el8.x86_64\n"
+          "A-1 Low/Sec. pkgA-1.0-1.el8.x86_64\n"
+      )
+      entries = parse_dnf_security_updates(text)
+      assert [e["advisory"] for e in entries] == ["A-1", "B-1"]

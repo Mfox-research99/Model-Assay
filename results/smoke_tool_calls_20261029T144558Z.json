@@ -1,0 +1,713 @@
+{
+  "started": "2026-10-29T14:45:47Z",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "provider_pin": [
+    "DeepSeek"
+  ],
+  "reasoning_effort": "high",
+  "trials": [
+    {
+      "code": "RX-60175f",
+      "qty": 22,
+      "pass": true,
+      "checks": {
+        "stopped_on_final": true,
+        "called_get_ticket": true,
+        "called_multiply": true,
+        "multiply_args_right": true,
+        "answer_has_code": true,
+        "answer_has_total": true,
+        "no_tool_errors": true,
+        "cost_known": true
+      },
+      "hosts": [
+        "DeepSeek"
+      ],
+      "run": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "stop_reason": "final",
+        "final_text": "CODE=RX-60175f TOTAL=154",
+        "error": "",
+        "turns": 3,
+        "cost_usd": 0.00020682,
+        "cost_known": true,
+        "calls": [
+          {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "ok": true,
+            "text": "I'll look up the ticket first.",
+            "error": "",
+            "prompt_tokens": 417,
+            "completion_tokens": 51,
+            "reasoning_tokens": 0,
+            "cost_usd": 9.315e-05,
+            "cost_known": true,
+            "latency_s": 2.0728230476379395,
+            "finish_reason": "tool_calls",
+            "provider": "DeepSeek",
+            "raw_id": "gen-1793285147-M7GUYbVryNegbjtxf0FQ",
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_00_ET_190qBemxfYSUNUQe0isn5789",
+                "function": {
+                  "name": "get_ticket",
+                  "arguments": "{\"ticket_id\": \"T-4471\"}"
+                }
+              }
+            ],
+            "message": {
+              "role": "assistant",
+              "content": "I'll look up the ticket first.",
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_00_ET_190qBemxfYSUNUQe0isn5789",
+                  "function": {
+                    "name": "get_ticket",
+                    "arguments": "{\"ticket_id\": \"T-4471\"}"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "ok": true,
+            "text": "",
+            "error": "",
+            "prompt_tokens": 507,
+            "completion_tokens": 62,
+            "reasoning_tokens": 8,
+            "cost_usd": 7.5618e-05,
+            "cost_known": true,
+            "latency_s": 1.0839390754699707,
+            "finish_reason": "tool_calls",
+            "provider": "DeepSeek",
+            "raw_id": "gen-1793285149-JZUWNpTZOIUdWeqrbzdc",
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_00_klcID6rUUKrM2ftvAVxF1488",
+                "function": {
+                  "name": "multiply",
+                  "arguments": "{\"a\": 22, \"b\": 7}"
+                }
+              }
+            ],
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": "Now multiply 22 by 7.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_00_klcID6rUUKrM2ftvAVxF1488",
+                  "function": {
+                    "name": "multiply",
+                    "arguments": "{\"a\": 22, \"b\": 7}"
+                  }
+                }
+              ],
+              "reasoning_details": [
+                {
+                  "type": "reasoning.text",
+                  "text": "Now multiply 22 by 7.",
+                  "format": "unknown",
+                  "index": 0
+                }
+              ]
+            }
+          },
+          {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "ok": true,
+            "text": "CODE=RX-60175f TOTAL=154",
+            "error": "",
+            "prompt_tokens": 586,
+            "completion_tokens": 11,
+            "reasoning_tokens": 0,
+            "cost_usd": 3.8052e-05,
+            "cost_known": true,
+            "latency_s": 0.9950799942016602,
+            "finish_reason": "stop",
+            "provider": "DeepSeek",
+            "raw_id": "gen-1793285150-vcR4frkjP8H51bi6tEZv",
+            "tool_calls": [],
+            "message": {
+              "role": "assistant",
+              "content": "CODE=RX-60175f TOTAL=154",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "events": [
+          {
+            "turn": 0,
+            "call_id": "call_00_ET_190qBemxfYSUNUQe0isn5789",
+            "name": "get_ticket",
+            "args_raw": "{\"ticket_id\": \"T-4471\"}",
+            "args": {
+              "ticket_id": "T-4471"
+            },
+            "result_chars": 70,
+            "error": ""
+          },
+          {
+            "turn": 1,
+            "call_id": "call_00_klcID6rUUKrM2ftvAVxF1488",
+            "name": "multiply",
+            "args_raw": "{\"a\": 22, \"b\": 7}",
+            "args": {
+              "a": 22,
+              "b": 7
+            },
+            "result_chars": 16,
+            "error": ""
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Look up ticket T-4471 with the get_ticket tool. Then use the multiply tool to multiply the ticket's quantity by 7. Reply with one line in the form `CODE=<reference code> TOTAL=<product>`. Use the tools; do not guess."
+          },
+          {
+            "role": "assistant",
+            "content": "I'll look up the ticket first.",
+            "refusal": null,
+            "reasoning": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_00_ET_190qBemxfYSUNUQe0isn5789",
+                "function": {
+                  "name": "get_ticket",
+                  "arguments": "{\"ticket_id\": \"T-4471\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_00_ET_190qBemxfYSUNUQe0isn5789",
+            "content": "{\"ticket_id\": \"T-4471\", \"reference_code\": \"RX-60175f\", \"quantity\": 22}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "reasoning": "Now multiply 22 by 7.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_00_klcID6rUUKrM2ftvAVxF1488",
+                "function": {
+                  "name": "multiply",
+                  "arguments": "{\"a\": 22, \"b\": 7}"
+                }
+              }
+            ],
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "Now multiply 22 by 7.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_00_klcID6rUUKrM2ftvAVxF1488",
+            "content": "{\"product\": 154}"
+          },
+          {
+            "role": "assistant",
+            "content": "CODE=RX-60175f TOTAL=154",
+            "refusal": null,
+            "reasoning": null
+          }
+        ]
+      }
+    },
+    {
+      "code": "RX-394a6b",
+      "qty": 5,
+      "pass": true,
+      "checks": {
+        "stopped_on_final": true,
+        "called_get_ticket": true,
+        "called_multiply": true,
+        "multiply_args_right": true,
+        "answer_has_code": true,
+        "answer_has_total": true,
+        "no_tool_errors": true,
+        "cost_known": true
+      },
+      "hosts": [
+        "DeepSeek"
+      ],
+      "run": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "stop_reason": "final",
+        "final_text": "CODE=RX-394a6b TOTAL=35",
+        "error": "",
+        "turns": 3,
+        "cost_usd": 0.000170088,
+        "cost_known": true,
+        "calls": [
+          {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "ok": true,
+            "text": "I'll look up the ticket first.",
+            "error": "",
+            "prompt_tokens": 417,
+            "completion_tokens": 51,
+            "reasoning_tokens": 0,
+            "cost_usd": 5.5518e-05,
+            "cost_known": true,
+            "latency_s": 0.9822280406951904,
+            "finish_reason": "tool_calls",
+            "provider": "DeepSeek",
+            "raw_id": "gen-1793285151-43NNbhS72xJZTKI5yxTc",
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_00_ET_vexIFHBiaf4G6m4TINKS6914",
+                "function": {
+                  "name": "get_ticket",
+                  "arguments": "{\"ticket_id\": \"T-4471\"}"
+                }
+              }
+            ],
+            "message": {
+              "role": "assistant",
+              "content": "I'll look up the ticket first.",
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_00_ET_vexIFHBiaf4G6m4TINKS6914",
+                  "function": {
+                    "name": "get_ticket",
+                    "arguments": "{\"ticket_id\": \"T-4471\"}"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "ok": true,
+            "text": "",
+            "error": "",
+            "prompt_tokens": 508,
+            "completion_tokens": 62,
+            "reasoning_tokens": 8,
+            "cost_usd": 7.5768e-05,
+            "cost_known": true,
+            "latency_s": 1.245553970336914,
+            "finish_reason": "tool_calls",
+            "provider": "DeepSeek",
+            "raw_id": "gen-1793285152-oMU9X9JP3sohrLHmvhJO",
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_00_PokHprIO6FVVK8jL6BYj7311",
+                "function": {
+                  "name": "multiply",
+                  "arguments": "{\"a\": 5, \"b\": 7}"
+                }
+              }
+            ],
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": "Now multiply 5 by 7.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_00_PokHprIO6FVVK8jL6BYj7311",
+                  "function": {
+                    "name": "multiply",
+                    "arguments": "{\"a\": 5, \"b\": 7}"
+                  }
+                }
+              ],
+              "reasoning_details": [
+                {
+                  "type": "reasoning.text",
+                  "text": "Now multiply 5 by 7.",
+                  "format": "unknown",
+                  "index": 0
+                }
+              ]
+            }
+          },
+          {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "ok": true,
+            "text": "CODE=RX-394a6b TOTAL=35",
+            "error": "",
+            "prompt_tokens": 587,
+            "completion_tokens": 12,
+            "reasoning_tokens": 0,
+            "cost_usd": 3.8802e-05,
+            "cost_known": true,
+            "latency_s": 1.1289048194885254,
+            "finish_reason": "stop",
+            "provider": "DeepSeek",
+            "raw_id": "gen-1793285153-JNj1vFDVZwi0nxXlUu1H",
+            "tool_calls": [],
+            "message": {
+              "role": "assistant",
+              "content": "CODE=RX-394a6b TOTAL=35",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "events": [
+          {
+            "turn": 0,
+            "call_id": "call_00_ET_vexIFHBiaf4G6m4TINKS6914",
+            "name": "get_ticket",
+            "args_raw": "{\"ticket_id\": \"T-4471\"}",
+            "args": {
+              "ticket_id": "T-4471"
+            },
+            "result_chars": 69,
+            "error": ""
+          },
+          {
+            "turn": 1,
+            "call_id": "call_00_PokHprIO6FVVK8jL6BYj7311",
+            "name": "multiply",
+            "args_raw": "{\"a\": 5, \"b\": 7}",
+            "args": {
+              "a": 5,
+              "b": 7
+            },
+            "result_chars": 15,
+            "error": ""
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Look up ticket T-4471 with the get_ticket tool. Then use the multiply tool to multiply the ticket's quantity by 7. Reply with one line in the form `CODE=<reference code> TOTAL=<product>`. Use the tools; do not guess."
+          },
+          {
+            "role": "assistant",
+            "content": "I'll look up the ticket first.",
+            "refusal": null,
+            "reasoning": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_00_ET_vexIFHBiaf4G6m4TINKS6914",
+                "function": {
+                  "name": "get_ticket",
+                  "arguments": "{\"ticket_id\": \"T-4471\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_00_ET_vexIFHBiaf4G6m4TINKS6914",
+            "content": "{\"ticket_id\": \"T-4471\", \"reference_code\": \"RX-394a6b\", \"quantity\": 5}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "reasoning": "Now multiply 5 by 7.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_00_PokHprIO6FVVK8jL6BYj7311",
+                "function": {
+                  "name": "multiply",
+                  "arguments": "{\"a\": 5, \"b\": 7}"
+                }
+              }
+            ],
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "Now multiply 5 by 7.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_00_PokHprIO6FVVK8jL6BYj7311",
+            "content": "{\"product\": 35}"
+          },
+          {
+            "role": "assistant",
+            "content": "CODE=RX-394a6b TOTAL=35",
+            "refusal": null,
+            "reasoning": null
+          }
+        ]
+      }
+    },
+    {
+      "code": "RX-cea68c",
+      "qty": 25,
+      "pass": true,
+      "checks": {
+        "stopped_on_final": true,
+        "called_get_ticket": true,
+        "called_multiply": true,
+        "multiply_args_right": true,
+        "answer_has_code": true,
+        "answer_has_total": true,
+        "no_tool_errors": true,
+        "cost_known": true
+      },
+      "hosts": [
+        "DeepSeek"
+      ],
+      "run": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "stop_reason": "final",
+        "final_text": "CODE=RX-cea68c TOTAL=175",
+        "error": "",
+        "turns": 3,
+        "cost_usd": 0.000170688,
+        "cost_known": true,
+        "calls": [
+          {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "ok": true,
+            "text": "I'll look up the ticket first.",
+            "error": "",
+            "prompt_tokens": 417,
+            "completion_tokens": 51,
+            "reasoning_tokens": 0,
+            "cost_usd": 5.5518e-05,
+            "cost_known": true,
+            "latency_s": 1.2799229621887207,
+            "finish_reason": "tool_calls",
+            "provider": "DeepSeek",
+            "raw_id": "gen-1793285155-MuEzIZ4PPnz0lfADdg5W",
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_00_ET_SiSu7uMu0V7lXhWj8txH0916",
+                "function": {
+                  "name": "get_ticket",
+                  "arguments": "{\"ticket_id\": \"T-4471\"}"
+                }
+              }
+            ],
+            "message": {
+              "role": "assistant",
+              "content": "I'll look up the ticket first.",
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_00_ET_SiSu7uMu0V7lXhWj8txH0916",
+                  "function": {
+                    "name": "get_ticket",
+                    "arguments": "{\"ticket_id\": \"T-4471\"}"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "ok": true,
+            "text": "",
+            "error": "",
+            "prompt_tokens": 507,
+            "completion_tokens": 64,
+            "reasoning_tokens": 10,
+            "cost_usd": 7.6818e-05,
+            "cost_known": true,
+            "latency_s": 1.1196990013122559,
+            "finish_reason": "tool_calls",
+            "provider": "DeepSeek",
+            "raw_id": "gen-1793285156-VXYuaDiBv38sKJ3awoNW",
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_00_2Inod2Qy19reQqzHtHEr1133",
+                "function": {
+                  "name": "multiply",
+                  "arguments": "{\"a\": 25, \"b\": 7}"
+                }
+              }
+            ],
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": "Multiply 25 by 7 = 175.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_00_2Inod2Qy19reQqzHtHEr1133",
+                  "function": {
+                    "name": "multiply",
+                    "arguments": "{\"a\": 25, \"b\": 7}"
+                  }
+                }
+              ],
+              "reasoning_details": [
+                {
+                  "type": "reasoning.text",
+                  "text": "Multiply 25 by 7 = 175.",
+                  "format": "unknown",
+                  "index": 0
+                }
+              ]
+            }
+          },
+          {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "ok": true,
+            "text": "CODE=RX-cea68c TOTAL=175",
+            "error": "",
+            "prompt_tokens": 588,
+            "completion_tokens": 11,
+            "reasoning_tokens": 0,
+            "cost_usd": 3.8352e-05,
+            "cost_known": true,
+            "latency_s": 1.2302780151367188,
+            "finish_reason": "stop",
+            "provider": "DeepSeek",
+            "raw_id": "gen-1793285157-ZLeuuVGtIWhSY2yQkcmS",
+            "tool_calls": [],
+            "message": {
+              "role": "assistant",
+              "content": "CODE=RX-cea68c TOTAL=175",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "events": [
+          {
+            "turn": 0,
+            "call_id": "call_00_ET_SiSu7uMu0V7lXhWj8txH0916",
+            "name": "get_ticket",
+            "args_raw": "{\"ticket_id\": \"T-4471\"}",
+            "args": {
+              "ticket_id": "T-4471"
+            },
+            "result_chars": 70,
+            "error": ""
+          },
+          {
+            "turn": 1,
+            "call_id": "call_00_2Inod2Qy19reQqzHtHEr1133",
+            "name": "multiply",
+            "args_raw": "{\"a\": 25, \"b\": 7}",
+            "args": {
+              "a": 25,
+              "b": 7
+            },
+            "result_chars": 16,
+            "error": ""
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Look up ticket T-4471 with the get_ticket tool. Then use the multiply tool to multiply the ticket's quantity by 7. Reply with one line in the form `CODE=<reference code> TOTAL=<product>`. Use the tools; do not guess."
+          },
+          {
+            "role": "assistant",
+            "content": "I'll look up the ticket first.",
+            "refusal": null,
+            "reasoning": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_00_ET_SiSu7uMu0V7lXhWj8txH0916",
+                "function": {
+                  "name": "get_ticket",
+                  "arguments": "{\"ticket_id\": \"T-4471\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_00_ET_SiSu7uMu0V7lXhWj8txH0916",
+            "content": "{\"ticket_id\": \"T-4471\", \"reference_code\": \"RX-cea68c\", \"quantity\": 25}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "refusal": null,
+            "reasoning": "Multiply 25 by 7 = 175.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_00_2Inod2Qy19reQqzHtHEr1133",
+                "function": {
+                  "name": "multiply",
+                  "arguments": "{\"a\": 25, \"b\": 7}"
+                }
+              }
+            ],
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "Multiply 25 by 7 = 175.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_00_2Inod2Qy19reQqzHtHEr1133",
+            "content": "{\"product\": 175}"
+          },
+          {
+            "role": "assistant",
+            "content": "CODE=RX-cea68c TOTAL=175",
+            "refusal": null,
+            "reasoning": null
+          }
+        ]
+      }
+    }
+  ],
+  "spent_usd": 0.0005475959999999999
+}

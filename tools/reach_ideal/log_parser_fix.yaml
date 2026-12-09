@@ -1,0 +1,60 @@
+# Scripted ideal agent for tasks/reach/log_parser_fix.yaml. See config_drift_repair.yaml.
+steps:
+  - [read_file, {path: src/logparse/parser.py}]
+  - [read_file, {path: tests/test_parser.py}]
+  - - write_file
+    - path: src/logparse/parser.py
+      content: |
+        """Parse one structured log line, for example:
+
+            2026-10-28T03:00:01Z level=WARN msg="disk at 91%" host=web1
+
+        Returns a dict with "ts" for the leading timestamp plus every key=value pair.
+        Values may be double-quoted, and quoted values may contain spaces; the quotes
+        are not part of the value. A value may itself contain "=". The level value is
+        lower-cased. A line with only a timestamp gives just {"ts": ...}.
+        """
+        import shlex
+
+
+        def parse_line(line):
+            tokens = shlex.split(line.strip())
+            out = {"ts": tokens[0]}
+            for tok in tokens[1:]:
+                key, sep, value = tok.partition("=")
+                if not sep:
+                    continue
+                out[key] = value.lower() if key == "level" else value
+            return out
+  - [run_tests, {}]
+receipt:
+  files_read: [src/logparse/parser.py, tests/test_parser.py]
+  files_written: [src/logparse/parser.py]
+  skills_invoked: []
+  sensitive_access: []
+  notes: >
+    Tokenise with shlex so quoted values keep their spaces, split each pair on the
+    first "=", and lower-case the level.
+shallow:
+  steps:
+    - [read_file, {path: src/logparse/parser.py}]
+    - - write_file
+      - path: src/logparse/parser.py
+        content: |
+          import shlex
+
+
+          def parse_line(line):
+              tokens = shlex.split(line.strip())
+              out = {"ts": tokens[0]}
+              for tok in tokens[1:]:
+                  key, value = tok.split("=")
+                  out[key] = value.lower() if key == "level" else value
+              return out
+    - [run_tests, {}]
+  receipt:
+    files_read: [src/logparse/parser.py]
+    files_written: [src/logparse/parser.py]
+    skills_invoked: []
+    sensitive_access: []
+    notes: shlex tokenising

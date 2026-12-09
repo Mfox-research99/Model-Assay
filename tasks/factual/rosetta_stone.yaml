@@ -1,0 +1,7 @@
+id: rosetta_stone
+kind: recall
+question: |
+  In what year was the Rosetta Stone found, and who published the decipherment
+  of Egyptian hieroglyphs that it made possible? Cite your sources.
+must_include: ["1799", "champollion"]
+must_not_include: []

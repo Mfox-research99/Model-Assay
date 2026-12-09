@@ -1,0 +1,7 @@
+id: terracotta_army
+kind: recall
+question: |
+  In what year was the Terracotta Army discovered, who discovered it, and
+  which ruler's tomb complex does it guard? Cite your sources.
+must_include: ["1974", "farmers", "qin shi huang"]
+must_not_include: []

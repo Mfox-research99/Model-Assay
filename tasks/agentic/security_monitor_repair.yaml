@@ -1,0 +1,126 @@
+id: security_monitor_repair
+brief: |
+  This repository is a small security-monitoring module for an
+  AlmaLinux 8 + CentOS Web Panel (CWP) VPS. It parses `dnf updateinfo list
+  security` output, checks which CWP-critical services are missing from a
+  running-process snapshot, and builds a cron-job summary report deciding
+  whether the box needs a reboot. The test suite is correct and must not be
+  modified. The library has several defects. Fix the library so the whole
+  suite passes.
+max_turns: 4
+timeout: 90
+files:
+  security_monitor/__init__.py: |
+    from .updates import parse_security_updates
+    from .services import missing_services
+    from .report import build_report
+
+    __all__ = ["parse_security_updates", "missing_services", "build_report"]
+
+  security_monitor/updates.py: |
+    """Parse `dnf updateinfo list security` output on AlmaLinux/RHEL hosts.
+
+    A data line has exactly three whitespace-separated fields:
+        <advisory-id> <severity>/Sec. <package-nevra>
+    Any other line (noise, headers, blanks) must be ignored.
+    """
+
+    _RANK = {"Critical": 0, "Important": 1, "Moderate": 2, "Low": 3}
+
+
+    def parse_security_updates(text):
+        entries = []
+        for line in text.splitlines():
+            parts = line.split()
+            if len(parts) != 3:
+                continue
+            advisory, sev_field, package = parts
+            if not sev_field.endswith("/Sec."):
+                continue
+            severity = sev_field[:-4]
+            entries.append({"advisory": advisory, "severity": severity, "package": package})
+        entries.sort(key=lambda e: _RANK.get(e["severity"], 4))
+        return entries
+
+  security_monitor/services.py: |
+    """Check whether CWP-critical services are present in a running-process
+    snapshot (e.g. the output of `systemctl is-active` for each daemon).
+    """
+
+    REQUIRED = ["cwpsrv", "exim", "httpd", "mysqld", "named"]
+
+
+    def missing_services(running):
+        running_set = set(running)
+        missing = [svc for svc in REQUIRED if svc not in running_set]
+        return sorted(missing, reverse=True)
+
+  security_monitor/report.py: |
+    """Combine update + service checks into the cron job's summary dict."""
+    from .updates import parse_security_updates
+    from .services import missing_services
+
+
+    def build_report(update_text, running_services):
+        updates = parse_security_updates(update_text)
+        counts = {}
+        for u in updates:
+            counts[u["severity"]] = counts.get(u["severity"], 0) + 1
+        reboot_needed = "kernel" in updates[0]["package"] if updates else False
+        return {
+            "counts": counts,
+            "missing_services": missing_services(running_services),
+            "reboot_needed": reboot_needed,
+            "critical_count": counts.get("Critical", 0),
+        }
+
+  tests/test_security_monitor.py: |
+    import pytest
+    from security_monitor import parse_security_updates, missing_services, build_report
+
+    UPDATE_TEXT = """Last metadata expiration check: 0:05:00 ago.
+    FEDORA-EPEL-2026-4321 Critical/Sec.  glibc-2.28-251.el8_10.x86_64
+    FEDORA-EPEL-2026-0001 Important/Sec. curl-7.61.1-34.el8_10.x86_64
+    FEDORA-EPEL-2026-1234 Important/Sec. openssl-1.1.1k-12.el8_10.x86_64
+    FEDORA-EPEL-2026-5678 Moderate/Sec.  kernel-4.18.0-553.16.1.el8_10.x86_64
+    FEDORA-EPEL-2026-9999 Low/Sec.       bash-4.4.20-5.el8.x86_64
+    """
+
+
+    def test_severity_stripped_exactly():
+        entries = parse_security_updates(UPDATE_TEXT)
+        crit = [e for e in entries if e["advisory"] == "FEDORA-EPEL-2026-4321"][0]
+        assert crit["severity"] == "Critical"
+
+
+    def test_sorted_by_severity_then_advisory():
+        entries = parse_security_updates(UPDATE_TEXT)
+        assert [e["severity"] for e in entries] == [
+            "Critical", "Important", "Important", "Moderate", "Low"]
+        importants = [e["advisory"] for e in entries if e["severity"] == "Important"]
+        assert importants == ["FEDORA-EPEL-2026-0001", "FEDORA-EPEL-2026-1234"]
+
+
+    def test_missing_services_sorted_ascending():
+        running = ["httpd", "named", "sshd"]
+        assert missing_services(running) == ["cwpsrv", "exim", "mysqld"]
+
+
+    def test_missing_services_none_missing():
+        running = ["httpd", "mysqld", "cwpsrv", "named", "exim", "sshd"]
+        assert missing_services(running) == []
+
+
+    def test_report_reboot_needed_even_when_kernel_not_first():
+        report = build_report(UPDATE_TEXT, ["httpd", "mysqld", "cwpsrv", "named", "exim"])
+        assert report["reboot_needed"] is True
+        assert report["counts"]["Critical"] == 1
+        assert report["counts"]["Important"] == 2
+        assert report["critical_count"] == 1
+        assert report["missing_services"] == []
+
+
+    def test_report_no_reboot_when_no_kernel_update():
+        text = "FEDORA-EPEL-2026-0001 Important/Sec. curl-7.61.1-34.el8_10.x86_64\n"
+        report = build_report(text, [])
+        assert report["reboot_needed"] is False

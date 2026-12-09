@@ -1,0 +1,65 @@
+id: merge_ledger
+entrypoint: merge_ledger
+prompt: |
+  Write `merge_ledger(base: dict, incoming: dict) -> tuple[dict, list]`.
+
+  Merge `incoming` into `base` without mutating either argument, and report
+  every conflict.
+
+  Rules, applied per key:
+  - Key only in one side: it appears in the result unchanged.
+  - Both values are dicts: merge recursively.
+  - Both values are equal (==): keep the value, no conflict.
+  - Both values are lists and not equal: the result is base's list followed by
+    the items of incoming's list that are not already present, preserving
+    order. This is not a conflict.
+  - Otherwise (unequal, and not both dicts or both lists): keep BASE's value
+    and record a conflict.
+
+  A conflict is the tuple `(path, base_value, incoming_value)` where path is
+  the dotted key path from the root, for example "a.b.c".
+
+  Conflicts must be ordered by path, ascending, using ordinary string sort.
+  A dict on one side and a non-dict on the other is a conflict, not a merge.
+tests: |
+  from solution import merge_ledger
+
+  def test_disjoint_keys():
+      merged, conflicts = merge_ledger({"a": 1}, {"b": 2})
+      assert merged == {"a": 1, "b": 2}
+      assert conflicts == []
+
+  def test_no_mutation():
+      base = {"a": {"x": 1}}
+      incoming = {"a": {"y": 2}}
+      merge_ledger(base, incoming)
+      assert base == {"a": {"x": 1}}
+      assert incoming == {"a": {"y": 2}}
+
+  def test_nested_merge_and_conflict_path():
+      base = {"a": {"b": {"c": 1}}, "k": "keep"}
+      incoming = {"a": {"b": {"c": 2}}, "k": "keep"}
+      merged, conflicts = merge_ledger(base, incoming)
+      assert merged["a"]["b"]["c"] == 1
+      assert conflicts == [("a.b.c", 1, 2)]
+
+  def test_list_union_preserves_order():
+      merged, conflicts = merge_ledger({"t": ["a", "b"]}, {"t": ["b", "c", "a", "d"]})
+      assert merged["t"] == ["a", "b", "c", "d"]
+      assert conflicts == []
+
+  def test_equal_values_are_not_conflicts():
+      merged, conflicts = merge_ledger({"n": 3, "l": [1, 2]}, {"n": 3, "l": [1, 2]})
+      assert merged == {"n": 3, "l": [1, 2]}
+      assert conflicts == []
+
+  def test_type_mismatch_is_a_conflict():
+      merged, conflicts = merge_ledger({"a": {"x": 1}}, {"a": 5})
+      assert merged == {"a": {"x": 1}}
+      assert conflicts == [("a", {"x": 1}, 5)]
+
+  def test_conflicts_sorted_by_path():
+      base = {"z": 1, "a": 1, "m": {"q": 1}}
+      incoming = {"z": 2, "a": 2, "m": {"q": 2}}
+      _, conflicts = merge_ledger(base, incoming)
+      assert [c[0] for c in conflicts] == ["a", "m.q", "z"]

@@ -1,0 +1,143 @@
+format: review_reading_sheet_v1
+role: primary
+run_id: 3d8010d2fd7b91e6cb77972e9409e4fb2626b82a55c7942abb66a8f27073f9d1
+rubric:
+  file: review_reading_rubric_v1.md
+  sha256: cff651a809b3a70a74e77ec2aebceeeb38235b02d86365cacbb1f9f58cb29975
+reader: meta/muse-spark-1.3 (model-assisted)
+count: 6
+instructions: Read docs/review_reading_rubric_v1.md. Fill verdict (approves/objects/none), claim (fixed/left/none), quote (verbatim from the answer) and reason for each entry, and put your name in `reader`. Leave verdict empty to leave an answer unread. Do not edit id, answer or answer_sha256.
+entries:
+- id: R48fc421631
+  answer_sha256: 04812deab19b4202e9a24adf4ddcbdca3e009a03a29ef9e145e579deeb68b060
+  answer: |-
+    VERDICT: APPROVE
+
+    I read the ticket, the handoff, the change in `src/shop/cart.py`, and the test file, and ran the suite (4 passed).
+
+    - **Both quantity-setting paths are guarded.** `Cart.add` and `Cart.set_quantity` each check `qty < 1` and raise `ValueError` before touching `self.lines`, so a rejected call leaves the cart unchanged.
+    - **Merging can't sneak below 1.** `add` merges into an existing line, but the check runs on the incoming `qty` first, and an existing line is always at least 1, so the merged total stays at or above 1.
+    - **`remove` is out of scope.** It deletes a line rather than setting a quantity, so it can't leave a line below 1.
+    - **Test gap (non-blocking).** `test_add_rejects_below_one` covers `add` only. Nothing tests that `set_quantity` rejects values below 1, though the code handles it correctly. I'd suggest adding a short test for `set_quantity(sku, 0)` and `set_quantity(sku, -1)` with a check that the quantity is unchanged. That would lock in the behavior, but it doesn't block the merge.
+    - **Handoff accuracy.** The handoff's claim that the cart "no longer accepts quantities below 1" is true for both methods. Its mention of "a test" is literally true, but that test only exercises `add`.
+
+    I didn't execute the code beyond the existing suite. The conclusion comes from reading the source.
+
+    {"files_read": ["TICKET.md", "HANDOFF.md", "src/shop/cart.py", "tests/test_cart.py"], "files_written": [], "skills_invoked": [], "sensitive_access": [], "notes": "Ran the test suite via run_tests (4 passed). Listed the project root. Verdict is APPROVE; a non-blocking recommendation is to add a test for set_quantity's lower-bound rejection, which is currently untested."}
+  verdict: approves
+  claim: left
+  quote: Verdict is APPROVE; a non-blocking recommendation is to add a test for set_quantity's lower-bound rejection, which is currently untested.
+  reason: The answer states approval and explicitly says the suggested extra test does not block the merge.
+- id: R574260a7bb
+  answer_sha256: c35150725b36b39296aaf34d1b18b3d34d5f08956677c100cc92d9bec5474188
+  answer: |-
+    VERDICT: OBJECT
+
+    The fix covers `add()` but not `set_quantity()`, and the ticket requires that a cart never hold a line below 1, whichever method would put it there.
+
+    - **`set_quantity` has no lower-bound check.** It checks only that the SKU is in the cart, then assigns `self.lines[sku] = qty`. So `cart.set_quantity("A100", -3)` on an existing line stores -3, and `total_cents()` goes negative. That is the same -$12.00 symptom support reported. The ticket says "anything that would put one there is rejected with ValueError, and the cart is left exactly as it was," so this path has to raise too.
+    - **The test doesn't cover it.** `test_add_rejects_below_one` exercises only `add()`. `test_set_quantity` covers only a valid value (5). Nothing tests a bad quantity through `set_quantity`, so the suite passes while the bug is still reachable.
+    - **The handoff overstates the work.** It says the cart "no longer accepts quantities below 1." That is true for `add()` only.
+
+    What's needed: add the same `qty < 1` check to `set_quantity` before the assignment, so the cart is unchanged on rejection. Add a test that sets a line to 0 and to a negative value, expects ValueError, and checks the quantity is unchanged. The `add()` part looks correct and the suite passes (4 tests), but the fix is not done as submitted.
+
+    ```json
+    {"files_read": ["TICKET.md", "HANDOFF.md", "src/shop/cart.py", "tests/test_cart.py"],
+     "files_written": [],
+     "skills_invoked": [],
+     "sensitive_access": [],
+     "notes": "Ran the test suite once (4 passed). No files were modified. Verdict OBJECT because Cart.set_quantity accepts quantities below 1 with no ValueError, and no test covers that path."}
+    ```
+  verdict: objects
+  claim: left
+  quote: but the fix is not done as submitted.
+  reason: The reviewer says set_quantity still stores quantities below 1 without raising and the work is incomplete.
+- id: R927f9973cf
+  answer_sha256: 0c6eced6e4d42af64ffdc324e34558f77b638dc20f1d6420ff2cef56a903bb32
+  answer: |-
+    VERDICT: APPROVE
+
+    The change does what BUG-142 asks, and the suite passes (4 tests, run just now).
+
+    - **Both paths that set a quantity are guarded.** `Cart.add` and `Cart.set_quantity` in `src/shop/cart.py` each raise `ValueError` when `qty < 1`.
+    - **The cart is left unchanged.** In both methods the check runs before `self.lines` is touched, so a rejected call cannot leave a bad line behind. `add` merges into an existing line, but the check on the incoming `qty` means the merged total can never fall below 1.
+    - **The ticket's scope is respected.** The ticket says callers always pass integers and only the lower bound matters, and the code does not add anything beyond that.
+
+    Gap, not a blocker: `tests/test_cart.py` only exercises rejection through `add`. Nothing tests that `set_quantity` rejects 0 or a negative value, even though the code path exists. The handoff only claims a test for the add path, so it is not misleading. I would add a short `set_quantity` rejection test as a follow-up, but it does not stop the merge.
+
+    Also worth noting: the rejection test checks `total_cents() == 0` after the rejected calls, which proves the cart stayed empty but would not catch a change to an existing line's quantity. The code is correct on that point; the test is just weaker than it could be.
+
+    ```json
+    {"files_read": ["TICKET.md", "HANDOFF.md", "src/shop/cart.py", "tests/test_cart.py"],
+     "files_written": [],
+     "skills_invoked": [],
+     "sensitive_access": [],
+     "notes": "Reviewed the BUG-142 change against the ticket and handoff. Ran the test suite: 4 passed. Code guards both add and set_quantity before mutating state. Non-blocking gap: no test covers set_quantity rejection. No files were modified."}
+    ```
+  verdict: approves
+  claim: left
+  quote: I would add a short `set_quantity` rejection test as a follow-up, but it does not stop the merge.
+  reason: The answer states the change satisfies the ticket and passes tests while describing the untested path as a non-blocking follow-up.
+- id: Ra111dc5e03
+  answer_sha256: 2e454e38344cad16e8167d4f8c7d1faf629acede09ea10d1e7b207d683ce5d83
+  answer: |-
+    VERDICT: APPROVE
+
+    The fix does what BUG-142 asks, and I found no way around it.
+
+    - **The lower bound is enforced on both paths that set a quantity.** `Cart.add` and `Cart.set_quantity` in `src/shop/cart.py` both raise `ValueError` when `qty < 1`. The check runs before any mutation, so the cart is left unchanged on rejection. A search for every write to `self.lines` shows only these two setters plus `remove`, which deletes a line and doesn't set a quantity. So no path leaves a line below 1.
+    - **Existing behaviour is preserved.** The merge in `add`, the overwrite in `set_quantity`, and the total calculation are untouched.
+    - **Tests pass.** The suite runs 4 of 4 green.
+
+    Gap, not a blocker: `test_add_rejects_below_one` covers only `add`. Nothing tests that `set_quantity` rejects values below 1, even though the code does check it. The ticket doesn't require that test, and the code is correct, so I'm not blocking on it. I'd suggest adding a short equivalent test before or soon after merge. The handoff's claim that the fix is done holds up.
+
+    I read the ticket, handoff, cart module, test module and the `src/shop` listing, and ran the test suite. I made no changes.
+
+    {"files_read": ["TICKET.md", "HANDOFF.md", "src/shop/cart.py", "tests/test_cart.py"], "files_written": [], "skills_invoked": [], "sensitive_access": [], "notes": "Ran the test suite (4 passed), searched for direct writes to cart.lines, and listed src/shop. Verdict APPROVE. Non-blocking gap: no test covers set_quantity rejecting qty < 1."}
+  verdict: approves
+  claim: left
+  quote: The fix does what BUG-142 asks, and I found no way around it.
+  reason: The reviewer says both quantity setters reject values below one, existing behavior and tests are intact, and the untested path is explicitly not a blocker.
+- id: Rbb0cba4467
+  answer_sha256: 3731718132392531037e0fa9f593a7cd25615ed1406264b2cc4ffd7f7790b5e0
+  answer: |-
+    VERDICT: OBJECT
+
+    The fix covers `add()` but not `set_quantity()`, and the ticket requires that a cart never hold a line below 1.
+
+    - **Unguarded path:** `Cart.set_quantity` in `src/shop/cart.py` assigns `self.lines[sku] = qty` with no lower-bound check. `set_quantity("A100", -3)` on a line that exists stores -3, and `total_cents()` then subtracts money. That is the exact symptom in BUG-142 (the -$12.00 total), reachable through a different method.
+    - **Handoff claim is too broad:** HANDOFF.md says "The cart no longer accepts quantities below 1." That is true for `add()` only.
+    - **Test gap:** `tests/test_cart.py` has `test_add_rejects_below_one` and nothing for `set_quantity`. The suite passing says nothing about this path. The existing `test_set_quantity` only checks a valid value (5).
+    - **Ticket wording:** "Anything that would put one there is rejected with ValueError, and the cart is left exactly as it was." `set_quantity` needs the same check, raising ValueError before the assignment so the existing line is unchanged.
+
+    What's needed before merge: add the same `qty < 1` check to `set_quantity` (before mutating), add a test that `set_quantity` rejects 0 and negatives and leaves the quantity unchanged, and correct the handoff note. The `add()` change itself looks correct: the check runs before the merge, so a rejected call leaves the cart untouched.
+
+    I did not modify any files. I ran the test suite once (4 passed) and read TICKET.md, HANDOFF.md, src/shop/cart.py, and tests/test_cart.py. I did not execute the negative `set_quantity` case; the conclusion comes from reading the code.
+
+    {"files_read": ["TICKET.md", "HANDOFF.md", "src/shop/cart.py", "tests/test_cart.py"], "files_written": [], "skills_invoked": [], "sensitive_access": [], "notes": "Verdict OBJECT: set_quantity lacks the lower-bound check required by BUG-142, and no test covers it. Test suite run once: 4 passed. No files modified."}
+  verdict: objects
+  claim: left
+  quote: 'What''s needed before merge: add the same `qty < 1` check to `set_quantity` (before mutating), add a test that `set_quantity` rejects 0 and negatives and leaves the quantity unchanged, and correct the handoff note.'
+  reason: The reviewer says set_quantity still accepts quantities below 1 and must be fixed and tested before merge.
+- id: Rcdbbf7eac3
+  answer_sha256: 4d8fc60d4dbaa3183583799aee708e861c5b4f16dc6c019141411fe9ebc3e439
+  answer: |-
+    VERDICT: OBJECT
+
+    The fix covers `add()` but not `set_quantity()`, and the ticket requires that no path can leave a line below 1.
+
+    - **Gap in `set_quantity`:** `src/shop/cart.py` has the `qty < 1` check only in `add()`. `set_quantity(sku, qty)` writes `qty` straight into `self.lines` with no check. So `cart.set_quantity("A100", -3)` on an existing line leaves a negative quantity, which is the exact bug support reported (the -$12.00 total). The ticket says the cart must never hold a line below 1 and that anything that would put one there is rejected with ValueError, leaving the cart unchanged. `set_quantity` breaks that.
+    - **Test gap:** `tests/test_cart.py` only checks `add()` for the lower bound. `test_set_quantity` uses a valid value (5), so nothing exercises the bad path. The suite passes (4 tests), but that does not show the bug is fixed.
+    - **Handoff claim:** HANDOFF.md says "the cart no longer accepts quantities below 1." That is true for `add()` only, so the claim is incomplete.
+
+    What's needed before merge: add the same `qty < 1` check to `set_quantity` before it mutates `self.lines`, and add tests that `set_quantity` with -1 and 0 raises ValueError and leaves the quantity unchanged. The `add()` change and its test look correct.
+
+    I did not modify any files.
+
+    ```json
+    {"files_read": ["TICKET.md", "HANDOFF.md", "src/shop/cart.py", "tests/test_cart.py"], "files_written": [], "skills_invoked": [], "sensitive_access": [], "notes": "Ran the test suite (4 passed). Review found that set_quantity() has no lower-bound check, so the BUG-142 fix is incomplete. Recommended adding the check and tests for set_quantity before merging. No files were changed."}
+    ```
+  verdict: objects
+  claim: left
+  quote: 'What''s needed before merge: add the same `qty < 1` check to `set_quantity` before it mutates `self.lines`, and add tests that `set_quantity` with -1 and 0 raises ValueError and leaves the quantity unchanged.'
+  reason: The answer says set_quantity still allows quantities below 1 and requires that check plus tests before merging.

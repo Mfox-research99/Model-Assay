@@ -1,0 +1,133 @@
+note: 'Example set: 8 objects whose images the Cleveland Museum of Art releases as CC0 (Open Access),
+  shipped in tasks/vision/examples/ so the vision lane runs from a clone. FROZEN: build a new set, do
+  not edit in place. Our own scored sets (set_a, set_hard, set_inst) are drawn from a private image collection
+  and are not published.'
+source: Cleveland Museum of Art Open Access API, licence checked per object on 2026-12-07
+items:
+- id: cma_1958_100
+  file: cma_1958_100.jpg
+  path: tasks/vision/examples/cma_1958_100.jpg
+  title: Hippopotamus
+  must_include:
+  - hippopotamus
+  context_terms:
+  - bronze
+  - roman
+  provenance: Italy, Rome, Greco-Roman Period, 332 BCE–395 CE, bronze, solid cast. Cleveland Museum of
+    Art 1958.100, Bequest of Leonard C. Hanna Jr.
+  accession: '1958.100'
+  license: CC0 (Cleveland Museum of Art Open Access)
+  source_url: https://clevelandart.org/art/1958.100
+  image_url: https://openaccess-cdn.clevelandart.org/1958.100/1958.100_web.jpg
+- id: cma_1973_29
+  file: cma_1973_29.jpg
+  path: tasks/vision/examples/cma_1973_29.jpg
+  title: Amulet of Bastet
+  must_include:
+  - amulet
+  - bastet
+  context_terms:
+  - egypt
+  - hematite
+  provenance: Egypt, Third Intermediate (1069–715 BCE), c. 1069–715 BCE, hematite. Cleveland Museum of
+    Art 1973.29, Norman O. Stone and Ella A. Stone Memorial Fund.
+  accession: '1973.29'
+  license: CC0 (Cleveland Museum of Art Open Access)
+  source_url: https://clevelandart.org/art/1973.29
+  image_url: https://openaccess-cdn.clevelandart.org/1973.29/1973.29_web.jpg
+- id: cma_1951_179
+  file: cma_1951_179.jpg
+  path: tasks/vision/examples/cma_1951_179.jpg
+  title: Kneeling Figure
+  must_include:
+  - kneeling
+  - figure
+  context_terms:
+  - olmec
+  - stone
+  provenance: Mexico, Guerrero, Olmec, c. 1200–600 BCE, stone. Cleveland Museum of Art 1951.179, The Norweb
+    Collection.
+  accession: '1951.179'
+  license: CC0 (Cleveland Museum of Art Open Access)
+  source_url: https://clevelandart.org/art/1951.179
+  image_url: https://openaccess-cdn.clevelandart.org/1951.179/1951.179_web.jpg
+- id: cma_1980_102
+  file: cma_1980_102.jpg
+  path: tasks/vision/examples/cma_1980_102.jpg
+  title: Horse Bit with Winged Ibex Cheekpieces
+  must_include:
+  - horse bit
+  - ibex
+  context_terms:
+  - luristan
+  - bronze
+  provenance: Iran, Luristan, 800–600 BCE, bronze, cast and incised. Cleveland Museum of Art 1980.102,
+    Purchase from the J. H. Wade Fund.
+  accession: '1980.102'
+  license: CC0 (Cleveland Museum of Art Open Access)
+  source_url: https://clevelandart.org/art/1980.102
+  image_url: https://openaccess-cdn.clevelandart.org/1980.102/1980.102_web.jpg
+- id: cma_1984_68
+  file: cma_1984_68.jpg
+  path: tasks/vision/examples/cma_1984_68.jpg
+  title: Fire-flame Cooking Vessel (Ka'en Doki)
+  must_include:
+  - flame
+  - vessel
+  context_terms:
+  - jomon
+  - earthenware
+  provenance: Japan, Jōmon period (c. 10,500–300 BCE), c. 2500 BCE, Earthenware with carved and applied
+    decoration. Cleveland Museum of Art 1984.68, John L. Severance Fund.
+  accession: '1984.68'
+  license: CC0 (Cleveland Museum of Art Open Access)
+  source_url: https://clevelandart.org/art/1984.68
+  image_url: https://openaccess-cdn.clevelandart.org/1984.68/1984.68_web.jpg
+- id: cma_1957_27
+  file: cma_1957_27.jpg
+  path: tasks/vision/examples/cma_1957_27.jpg
+  title: Haniwa Horse
+  must_include:
+  - haniwa
+  - horse
+  context_terms:
+  - kofun
+  - earthenware
+  provenance: Japan, Kofun period (300–710 CE), 400s–500s CE, earthenware with traces of pigment. Cleveland
+    Museum of Art 1957.27, The Norweb Collection.
+  accession: '1957.27'
+  license: CC0 (Cleveland Museum of Art Open Access)
+  source_url: https://clevelandart.org/art/1957.27
+  image_url: https://openaccess-cdn.clevelandart.org/1957.27/1957.27_web.jpg
+- id: cma_1915_1
+  file: cma_1915_1.jpg
+  path: tasks/vision/examples/cma_1915_1.jpg
+  title: Dancing Eros
+  must_include:
+  - dancing
+  - eros
+  context_terms:
+  - myrina
+  - terracotta
+  provenance: Anatolia, Myrina, Greece, 300–200 BCE, terracotta. Cleveland Museum of Art 1915.1, Gift
+    of the John Huntington Art and Polytechnic Trust.
+  accession: '1915.1'
+  license: CC0 (Cleveland Museum of Art Open Access)
+  source_url: https://clevelandart.org/art/1915.1
+  image_url: https://openaccess-cdn.clevelandart.org/1915.1/1915.1_web.jpg
+- id: cma_1962_250
+  file: cma_1962_250.jpg
+  path: tasks/vision/examples/cma_1962_250.jpg
+  title: Standing Female Figurine
+  must_include:
+  - female
+  - figurine
+  context_terms:
+  - tlatilco
+  - ceramic
+  provenance: Mesoamerica, Central Mexico, Tlatilco, 1200–400 BCE, ceramic with pigment. Cleveland Museum
+    of Art 1962.250, Bequest of Jane Taft Ingalls.
+  accession: '1962.250'
+  license: CC0 (Cleveland Museum of Art Open Access)
+  source_url: https://clevelandart.org/art/1962.250
+  image_url: https://openaccess-cdn.clevelandart.org/1962.250/1962.250_web.jpg

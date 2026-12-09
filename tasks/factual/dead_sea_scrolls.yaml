@@ -1,0 +1,7 @@
+id: dead_sea_scrolls
+kind: recall
+question: |
+  Where and in what year were the first Dead Sea Scrolls discovered, and who
+  found them? Cite your sources.
+must_include: ["qumran", "1947", "bedouin"]
+must_not_include: []
