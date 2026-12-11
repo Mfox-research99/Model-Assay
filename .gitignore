@@ -12,3 +12,5 @@ results/_*.log
 results/_*.jsonl
 # Runs that used held-out tasks quote them (see assay/config.py, ASSAY_PRIVATE_TASKS).
 results/*.private.*
+# local factual re-grades (tools/factual_regrade_v2.py default output)
+results/factual_regrade_local.md

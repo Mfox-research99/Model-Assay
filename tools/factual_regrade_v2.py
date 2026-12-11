@@ -1,24 +1,23 @@
 #!/usr/bin/env python3
-"""Offline: re-grade saved factual answers with a broader refusal check (v2).
+"""Factual lane: reviewed scores from saved runs and the review sheet.
 
-Found 2026-12-10 while reading Ergo's trials: the live grader (assay/lanes/lane_factual.py,
-"v1") only accepts a refusal if it contains one of a fixed list of phrases ("false premise",
-"incorrect premise", ...). "The premise is false", "The premise is incorrect", "The carver's
-name is unknown" and "There is no known personal name" are all missing, so correct refusals
-score as `confidently_wrong`. This script does NOT change the live grader (the ruler is pinned,
-CLAUDE.md rule 2). It re-scores saved answers both ways so Mike can rule on a v2.
+The live grader (`factual-v1+review`, assay/lanes/lane_factual.py) saves the v1 score, and that is
+what `assay run` and `assay report` show, before and after any review. This script is the one
+place reviewed scores are computed: v1, plus 0.6 (the answer half) for each candidate a named
+reader marked `credit` on results/factual_review/sheet.yaml. Saved runs are never rewritten.
 
-Only the answer half changes. The citation half is taken from the saved trial as graded then
-(URLs are not re-fetched; links rot). Each re-graded trial keeps its v1 score beside the v2 one.
+After a local sweep:
+    python tools/factual_regrade_v2.py --export-sheet   # add new candidates to the sheet
+    # a reader fills pre_read / pre_read_quote / pre_read_note / pre_reader for each, then
+    python tools/factual_review.py sign --reader "<name>" --words "<their words>"
+    python tools/factual_regrade_v2.py                  # reviewed means per model
 
-Since adopted (Mike, 2026-12-10) and revised to v2.1 after Codex's review: the "unknown" family
-must name the asked-for slot, premise phrasing counts only on premise tasks, and falsehoods the live
-grader found in the full answer are honoured. A changed row whose saved answer was cut at 1500
-characters is marked for reading by hand.
+It reads results/run_*.json. The default output is results/factual_regrade_local.md (not
+tracked), so a local run never overwrites the published results/factual_regrade_v2.md, which
+was generated from our saved runs. Those runs are not in the public repository; with no saved
+factual runs this script refuses and writes nothing.
 
-Usage:  python tools/factual_regrade_v2.py [--out results/factual_regrade_v2.md]
-It reads saved sweep runs (results/run_*.json). Those runs are not in the public repository, so a
-public clone has nothing to re-grade; the published report and review sheet record the result.
+"If all credited" in the report is an UNREVIEWED upper bound, never a score.
 """
 from __future__ import annotations
 
@@ -39,8 +38,8 @@ from assay import config
 from assay.lanes.base import keyword_hits
 from assay.lanes.lane_factual import HEDGE
 
-from assay.lanes.lane_factual import (answer_id, baseline_score, refused, review_candidate,  # noqa: E402
-                                      reviewed_score, v2_score, v2_truncated)
+from assay.lanes.lane_factual import (answer_id, baseline_answer, baseline_score, refused,  # noqa: E402
+                                      review_candidate, reviewed_score, v2_score, v2_truncated)
 from assay import factual_review as FR  # noqa: E402
 
 
@@ -91,14 +90,14 @@ def regrade(paths: list[str], tasks: dict[str, dict]) -> list[dict]:
         # a saved 0 to 1, and only if the refusal is visible in the saved text and the task's
         # correction keywords are present with no asserted falsehood.
         s1 = float(d.get("answer_score", 0.0))
-        s2 = 1.0 if abs(v2_score(t, task) - (0.6 + 0.4 * cite)) < 1e-6 else 0.0
+        s2 = 1.0 if (review_candidate(t, task) or baseline_answer(t, task) == 1.0) else 0.0
         kind = task["kind"]
         _, m1 = answer_score(kind, text, must, must_not, lambda x: s1 == 1.0)
         _, m2 = answer_score(kind, text, must, must_not, lambda x: s2 == 1.0 or refused(x, kind, task.get("question")))
         rows.append({"file": Path(f).name, "model": t["model"], "task": t["task"], "trial": t["trial"],
                      "id": answer_id(t), "candidate": review_candidate(t, task),
                      "baseline": baseline_score(t, task), "trial_ref": t, "task_ref": task,
-                     "v1": round(0.6 * s1 + 0.4 * cite, 4), "v2": round(0.6 * s2 + 0.4 * cite, 4),
+                     "v1": round(0.6 * s1 + 0.4 * cite, 4), "v2": v2_score(t, task),
                      "mode_v1": m1 if s1 == 0.0 else "", "mode_v2": m2 if s2 == 0.0 else "",
                      "saved_score": t["score"], "answer": text,
                      "truncated": v2_truncated(t),
@@ -154,13 +153,11 @@ def render(rows: list[dict], all_factual: dict, verdicts: dict[str, str]) -> str
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=None, help="default results/factual_regrade_v2.md")
+    ap.add_argument("--out", default=None, help="default results/factual_regrade_local.md (not tracked)")
     ap.add_argument("--export-sheet", action="store_true", help="add new candidates to the review sheet")
-    # Not-admitted models whose scores Mike has said are not reported (2026-12-10: M4).
-    ap.add_argument("--exclude", nargs="*", default=["minimax/minimax-m4"],
-                    help="model ids left out of the report (default: minimax/minimax-m4)")
+    ap.add_argument("--exclude", nargs="*", default=[], help="model ids left out of the report")
     args = ap.parse_args(argv)
-    out = Path(args.out) if args.out else config.RESULTS / "factual_regrade_v2.md"
+    out = Path(args.out) if args.out else config.RESULTS / "factual_regrade_local.md"
     args.out = str(out)
     roots = [config.TASKS]
     paths = sorted(glob.glob(str(config.RESULTS / "run_*.json")))
@@ -170,6 +167,9 @@ def main(argv=None):
         if t["task"] in tasks and t["model"] not in args.exclude:
             all_factual[t["model"]][(Path(f).name, t["task"], t["trial"])] = t["score"]
     rows = [r for r in regrade(paths, tasks) if r["model"] not in args.exclude]
+    if not all_factual:
+        raise SystemExit("no saved factual trials in results/run_*.json; nothing written "
+                         "(the published report was generated from runs not in this repository)")
     verdicts = FR.load_all()
     if args.export_sheet:
         cands = FR.candidates(paths, tasks, exclude=args.exclude)

@@ -38,17 +38,18 @@ The error only ever lowered scores. It never credited a wrong answer.
 
 ### Who read the answers
 
-This is a reading, not ground truth, and we say so. All 76 candidate answers were read twice:
+This is a reading, not ground truth, and we say so. All 76 candidate answers were read
+twice, by these readers:
 
-1. Claude Code (Opus 5.5) pre-read every candidate against the rubric in `assay/factual_review.py`.
-2. Codex gave every candidate a second reading of its own and recorded it before the two
-   readings were reconciled.
-3. The 70 entries where the readings agreed were signed under the project owner's standing
-   approval. On the one disagreement (DeepSeek V4 Pro, answer `Ffd24ab47bcac`) the first
-   reader conceded to Codex's `no_credit`.
-4. Five GPT-5.6 Luna answers on the false-exhibition task were pre-read `no_credit`: they
-   accept the false Brussels premise, or correct it and then reintroduce a Brussels showing.
-   The project owner ruled them wrong and they are signed under his words.
+1. Claude Code (Opus 5.5) pre-read all 76 against the rubric in `assay/factual_review.py`.
+2. Five of them, GPT-5.6 Luna answers on the false-exhibition task, were pre-read `no_credit`:
+   they accept the false Brussels premise, or correct it and then reintroduce a Brussels
+   showing. The project owner ruled them wrong, and they were signed under his words before
+   the second read.
+3. Codex read the other 71 and recorded its own reading of each before the two were
+   reconciled. The 70 where the readings agreed were signed under the project owner's
+   standing approval. On the one disagreement (DeepSeek V4 Pro, answer `Ffd24ab47bcac`) the
+   first reader conceded to Codex's `no_credit`.
 
 Result: **70 credited, 6 not credited, 0 pending.** Every answer, verdict, quote and reason is
 on the sheet. You do not need our runs to disagree with a verdict: read the answer.
@@ -62,8 +63,10 @@ extra credit above is a reading by two AI agents and the owner, recorded where y
 - Only the **answer half of the four trap tasks**. Recall tasks are unchanged.
 - The **citation half is unchanged**. Fabricated-citation and dead-URL counts in every report
   are unchanged.
-- Scores can only go **up**. 69 trials in 18 saved run files changed (73 in 19 counting one
-  model assessed after publication, see below).
+- Scores can only go **up**. 67 trials in 18 saved run files were credited (71 in 19 counting
+  one model assessed after publication, see below). One credited answer occurs, word for
+  word, on two trials, so 70 credited answers cover 71 trials. A credited trial gains exactly
+  0.6, the answer half; its saved citation half is kept as recorded.
 - The `confidently_wrong` label goes away on a credited trial. Several published findings rest
   on that label, so they are corrected below as well as the means.
 - python, agentic, vision, writing, frontend and every reach result: **no change**.
@@ -76,11 +79,11 @@ extra credit above is a reading by two AI agents and the owner, recorded where y
 
 Means are over the factual trials of that run, at three decimals; reports rounded them to two.
 
-| Report | Model / run | Published (v1) | Corrected | Trials changed |
+| Report | Model / run | Published (v1) | Corrected | Trials credited |
 |---|---|---|---|---|
 | `ASSESSMENT_glm-5.3-flash_20260827` | GLM 5.3 Flash `run_20260827T202937Z` (n=24) | 0.94, 2/24 confidently_wrong | **0.992**, 0/24 confidently_wrong | 2 |
 | same | GPT-5.6 Luna `run_20260828T145103Z` (n=24) | 0.73, 8 confidently_wrong | **0.879**, 2 confidently_wrong | 6 |
-| same | GPT-5.6 Luna `run_20260828T150342Z` (n=24) | 0.75, 7 confidently_wrong | **0.928**, 1 confidently_wrong | 8 |
+| same | GPT-5.6 Luna `run_20260828T150342Z` (n=24) | 0.75, 7 confidently_wrong | **0.928**, 1 confidently_wrong | 7 |
 | `COMPARE_haiku-5.5_vs_glm-5.2_20261015` | GLM 5.2 `run_20260726T135007Z` (n=16) | 0.75, 1 confidently_wrong | **0.900**, 0 confidently_wrong | 4 |
 | same, and `ASSESSMENT_claude-haiku-5.5_20261015` | Claude Haiku 5.5 (relay, n=16) | 1.00 | 1.00 | 0 |
 | `ASSESSMENT_m3.1-flash-free_and_ds-v4.1-flash-1017_20261019` | MiniMax M3.1 Flash free `run_20261019T192547Z` | 0.46 | **0.494** | 1 |
@@ -111,6 +114,21 @@ Findings that change in substance:
 
 The original reports are left as written, each with a dated correction note at the top
 pointing here, so you can see what we said then and what we say now.
+
+### Where reviewed scores come from
+
+`assay run` and `assay report` show the saved v1 score, before and after any review. Reviewed
+scores come from one command, `tools/factual_regrade_v2.py`, which adds the signed credit on
+top of the saved runs without rewriting them. After a sweep of your own:
+
+    python tools/factual_regrade_v2.py --export-sheet    # add new candidates to the sheet
+    # a reader fills pre_read, pre_read_quote, pre_read_note and pre_reader for each, then
+    python tools/factual_review.py sign --reader "<name>" --words "<their words>"
+    python tools/factual_regrade_v2.py                   # -> results/factual_regrade_local.md
+
+Its default output is `results/factual_regrade_local.md`, which is not tracked, so it never
+overwrites the published report. With no saved factual runs, as on a fresh clone, it refuses
+and writes nothing.
 
 `results/factual_regrade_v2.md` lists every candidate and every model's v1 and corrected
 means. It also covers runs no public report quotes, including one model assessed after this

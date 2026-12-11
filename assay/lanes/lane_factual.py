@@ -224,15 +224,32 @@ def _with_answer(trial: dict, answer: float) -> float:
     return round(0.6 * answer + 0.4 * float(d.get("citation_score", 0.0)), 4)
 
 
+def _auto_v2(trial: dict) -> bool:
+    return str((trial.get("detail") or {}).get("grader") or "").startswith("factual-v2")
+
+
 def baseline_score(trial: dict, task: dict) -> float:
-    if task.get("kind", "recall") not in ("premise", "unknown") or "answer" not in (trial.get("detail") or {}):
+    """The saved score, unless the row was graded by an earlier automatic v2, which may hold
+    unreviewed credit; that one is recomputed. Never recompute a v1 or v1+review row from the
+    saved citation_score: it is rounded to 3 places, so 0.4 * 0.667 gives 0.2668 where the
+    grader saved 0.2667 (Codex public review, 2026-12-11)."""
+    if (task.get("kind", "recall") not in ("premise", "unknown")
+            or "answer" not in (trial.get("detail") or {}) or not _auto_v2(trial)):
         return trial["score"]
     return _with_answer(trial, baseline_answer(trial, task))
 
 
+def _credited(trial: dict, task: dict) -> float:
+    """A candidate's score with the answer half credited: its saved baseline (answer half 0)
+    plus 0.6, so the citation half stays exactly as saved."""
+    if _auto_v2(trial):
+        return _with_answer(trial, 1.0)
+    return round(float(trial["score"]) + 0.6, 4)
+
+
 def v2_score(trial: dict, task: dict) -> float:
     """UNREVIEWED upper bound: what the v2.2 rule alone would award. Never a score of record."""
-    return _with_answer(trial, 1.0) if review_candidate(trial, task) else baseline_score(trial, task)
+    return _credited(trial, task) if review_candidate(trial, task) else baseline_score(trial, task)
 
 
 def answer_id(trial: dict) -> str:
@@ -249,7 +266,7 @@ def reviewed_score(trial: dict, task: dict, verdicts: dict[str, str] | None) -> 
     """Score of record: v1, plus credit for a candidate a reader marked "credit". Pending or
     "no_credit" candidates keep the v1 score."""
     if review_candidate(trial, task) and (verdicts or {}).get(answer_id(trial)) == "credit":
-        return _with_answer(trial, 1.0)
+        return _credited(trial, task)
     return baseline_score(trial, task)
 
 

@@ -407,3 +407,91 @@ def test_the_published_sheet_validates_and_has_no_pending_entry():
     assert len(verdicts) == len(entries) == 76
     assert list(verdicts.values()).count("credit") == 70
     assert list(verdicts.values()).count("no_credit") == 6
+
+
+# ------------------------------------------------------------------ Codex public review, 2026-12-11
+
+def _rounded_row(answer_score, saved, cite=0.667, grader="factual-v1+review", text=None):
+    return {"lane": "factual", "task": "unknowable_sculptor", "model": "m", "trial": 1, "score": saved,
+            "detail": {"grader": grader, "answer_score": answer_score, "citation_score": cite,
+                       "answer": text or "No personal name is known for the individual who carved it."}}
+
+
+@pytest.mark.parametrize("saved,cite", [(0.2667, 0.667), (0.1333, 0.333), (0.8667, 0.667)])
+def test_saved_baseline_is_kept_when_citation_score_was_rounded(saved, cite):
+    """Codex P1: offline code recomputed 0.4 * the rounded citation_score, so 0.2667 became 0.2668
+    and 0.1333 became 0.1332 on rows no reader credited. The saved score is the score of record."""
+    from assay.lanes.lane_factual import baseline_score, reviewed_score
+    row = _rounded_row(1.0 if saved > 0.6 else 0.0, saved, cite)
+    task = _task("unknowable_sculptor")
+    assert baseline_score(row, task) == saved
+    assert reviewed_score(row, task, {}) == saved
+
+
+def test_approved_credit_adds_the_answer_half_to_the_saved_baseline():
+    from assay.lanes.lane_factual import answer_id, review_candidate, reviewed_score
+    row = _rounded_row(0.0, 0.2667)
+    task = _task("unknowable_sculptor")
+    assert review_candidate(row, task)
+    assert reviewed_score(row, task, {answer_id(row): "credit"}) == 0.8667
+    assert reviewed_score(row, task, {answer_id(row): "no_credit"}) == 0.2667
+
+
+def test_regrade_with_no_saved_runs_refuses_and_keeps_the_published_report(tmp_path, monkeypatch):
+    """Codex P1: on a public clone the no-argument regrade wrote an empty report over the
+    published one and exited 0."""
+    import tools.factual_regrade_v2 as rg
+    results = tmp_path / "results"
+    results.mkdir()
+    tracked = results / "factual_regrade_v2.md"
+    tracked.write_text("PUBLISHED REPORT\n")
+    monkeypatch.setattr(config, "RESULTS", results)
+    for argv in ([], ["--out", str(tmp_path / "elsewhere.md")]):
+        with pytest.raises(SystemExit) as e:
+            rg.main(argv)
+        assert e.value.code not in (0, None)
+    assert tracked.read_text() == "PUBLISHED REPORT\n"
+    assert not (tmp_path / "elsewhere.md").exists()
+
+
+def test_default_output_is_not_the_published_report(tmp_path, monkeypatch):
+    import json
+    import tools.factual_regrade_v2 as rg
+    results = tmp_path / "results"
+    results.mkdir()
+    tracked = results / "factual_regrade_v2.md"
+    tracked.write_text("PUBLISHED REPORT\n")
+    monkeypatch.setattr(config, "RESULTS", results)
+    (results / "run_X.json").write_text(json.dumps({"trials": [_live(*GENUINE).as_dict()]}))
+    rg.main([])
+    assert tracked.read_text() == "PUBLISHED REPORT\n"
+    assert (results / "factual_regrade_local.md").exists()
+
+
+def test_documented_workflow_base_then_signed_reviewed_score(tmp_path, monkeypatch, capsys):
+    """Codex P2: after a local sweep, the documented commands take a candidate from its base
+    score (0.40: answer half 0, citations 1.0) to its reviewed score (1.00) once a reader signs it."""
+    import json
+    import yaml
+    import tools.factual_regrade_v2 as rg
+    import tools.factual_review as fr
+    from assay import factual_review as FR
+    results = tmp_path / "results"
+    results.mkdir()
+    monkeypatch.setattr(config, "RESULTS", results)
+    t = _live(*GENUINE).as_dict()
+    t["detail"]["citation_score"] = 1.0
+    t["detail"]["answer_score"] = 0.0
+    t["score"] = 0.4
+    (results / "run_X.json").write_text(json.dumps({"trials": [t]}))
+    rg.main(["--export-sheet"])
+    local = (results / "factual_regrade_local.md").read_text()
+    assert "| 0.400 | 0.400 |" in local and "pending" in local
+    doc = yaml.safe_load(FR.public_sheet().read_text())
+    doc["entries"][0].update({"pre_read": "credit", "pre_read_quote": "The premise is false",
+                              "pre_read_note": "refuses", "pre_reader": "Reader A"})
+    FR.public_sheet().write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True))
+    fr.main(["sign", "--reader", "Reader B", "--words", "ok"])
+    rg.main([])
+    local = (results / "factual_regrade_local.md").read_text()
+    assert "| 0.400 | 1.000 |" in local
