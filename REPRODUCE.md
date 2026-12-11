@@ -12,14 +12,24 @@ Measured on clean clones, 2026-12-08 (Linux) and 2026-12-09 (macOS).
     pip install -r requirements.txt
     python -m pytest -q
 
-Expected, measured on macOS with Python 3.11.7 (2026-12-09): **404 passed, 0 skipped**.
+Expected, measured on macOS with Python 3.11.7 (2026-12-11): **469 passed, 1 skipped**.
 
 On Linux the 19 sandbox tests skip themselves with the reason "needs macOS sandbox-exec;
-unconfined without it", so expect **385 passed, 19 skipped**. That Linux figure is
-arithmetic: the build before the spend and verification fixes measured 370 passed, 19 skipped on Linux with Python 3.14.8,
-and this one adds fifteen offline tests (`tools/test_budget.py`, `tools/test_verify_run_hashes.py`,
-`tools/test_report_provenance.py`). No test is skipped for a missing task: every task
-fixture the tests load ships in `tasks/`, so the tests you run are the ones we ran.
+unconfined without it", so expect **450 passed, 20 skipped**. That Linux figure is
+arithmetic, not measured: the 2026-12-09 build measured 370 passed, 19 skipped on Linux with
+Python 3.14.8 before fifteen offline tests were added (`tools/test_budget.py`,
+`tools/test_verify_run_hashes.py`, `tools/test_report_provenance.py`), and this build adds
+the factual review tests and three more checker tests.
+
+One test skips on every machine: `test_v1_reimplementation_reproduces_every_saved_score`
+needs our saved sweep runs (`results/run_*.json`), which are not published. It is the control
+that the offline re-grade reproduces every saved factual score; we ran it on our tree, where it
+passes. No test is skipped for a missing task: every task fixture the tests load ships in
+`tasks/`, so the other tests you run are the ones we ran.
+
+`tools/test_factual_regrade_v2.py::test_the_published_sheet_validates_and_has_no_pending_entry`
+checks the factual review sheet itself: every verdict's answer hash, id and quote, and the
+70 credited / 6 not credited count in [CHANGELOG.md](CHANGELOG.md).
 
 Any other failure is a real failure.
 
@@ -79,22 +89,32 @@ regenerated report as the part you can check and the write-up as our reading of 
 
     python tools/verify_run_hashes.py
 
-Runs record a sha256 for every task file they used, except two early reach runs recorded
-before hashing was added. The checker names every file in `results/` and says what it can
-and cannot vouch for. Expected, measured here:
+Reach runs record a sha256 for every task file they used, except two early reach runs
+recorded before hashing was added. The checker is scoped to reach runs, names every JSON file
+in `results/`, and says what it can and cannot vouch for. Expected, measured here:
 
-    runs verified against recorded hashes : 68
+    reach runs verified against recorded hashes : 68
     recorded task hashes checked : 350
       matched                    : 336
       matched via a moved path   : 7  (tasks/reach/report_suppression.yaml -> tasks/reach_retired/)
       withdrawn with the task    : 7  (counted, NOT matched: its ideal file was retired too)
       MISMATCHED                 : 0
       file not in this tree      : 0
-    runs NOT verifiable (no recorded task hashes, disclosed): 2
+    reach runs NOT verifiable (no recorded task hashes, disclosed): 2
        reach_20261029T154323Z.json: predates task-hash recording (18 trials)
        reach_20261029T160401Z.json: predates task-hash recording (6 trials)
-    runs with no recorded task hashes, NOT disclosed: 0
-    files in results/ that are not runs (no run metadata): 4
+    reach runs with no recorded task hashes, NOT disclosed: 0
+
+    files in results/ not recognised as a run record (format only; not verified): 4
+       review_pairing_sim_20261116.json
+       review_pairing_sim_v2_20261116.json
+       review_pairing_sim_v3_20261116.json
+       smoke_tool_calls_20261029T144558Z.json
+
+"Not recognised" is a statement about the file's format, not a ruling that it is not
+evidence: the smoke-test record, for one, carries trials and spend. Standard sweep runs
+(`assay run`) would be named as out of scope and not verified, since that format records no
+task hashes; none are published.
 
 The two pre-hashing runs are published as recorded, but nothing ties them to the task bytes
 in this tree; read them as our record, not as verified. The seven withdrawn hashes are
@@ -145,8 +165,9 @@ publishable would be a lie about the runs that hashed it; publishing the real by
 ## What was actually run when this was prepared
 
 Sections 1, 2 (both commands), 4 and 5 were executed against this tree on macOS, Python
-3.11.7, 2026-12-09, and the figures quoted are what they printed; the build before the spend and verification fixes was
-also run on Linux, Python 3.14.8, 2026-12-08. Sections 3 and 6 need paid endpoint calls, so
+3.11.7, 2026-12-11, and the figures quoted are what they printed. An earlier build was
+also run on Linux, Python 3.14.8, 2026-12-08; the Linux count in section 1 is arithmetic
+from that run. Sections 3 and 6 need paid endpoint calls, so
 those are documented commands rather than numbers we are quoting: we did not run them here
 and we are not asking you to take a number from them on trust. Section 3's spending rules
 are pinned offline by `tools/test_budget.py`.

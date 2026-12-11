@@ -1,5 +1,7 @@
 # MiniMax M3.1 Flash (free) and DeepSeek V4.1 Flash 1017: screen assessment (2026-10-19)
 
+> **Correction, 2026-12-11 (factual lane).** The factual grader missed refusals written in plain words, such as "The premise is false", so the scores below understate them. MiniMax M3.1 Flash free 0.46 -> 0.494; DeepSeek V4.1 Flash 1017 0.94 -> 0.975; the 09-10 V4.1 Flash runs 0.89 / 0.94 / 0.90 -> 0.963 / 0.975 / 0.975. M3.1's 10/16 fabricated citations are unchanged. The text below is left as first published. Details, and every reviewed answer, are in [CHANGELOG.md](../CHANGELOG.md) and `results/factual_review/sheet.yaml`.
+
 **Question (Mike):** two new OpenRouter releases, does either run in the assay, and is
 the free one too slow to be usable? Just these two models.
 

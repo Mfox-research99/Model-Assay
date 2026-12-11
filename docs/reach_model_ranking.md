@@ -1,5 +1,7 @@
 # Reach lane: ranked choice of models (living table)
 
+> **Correction, 2026-12-11 (factual lane).** The factual grader missed refusals written in plain words, such as "The premise is false", so the scores below understate them. The factual row moves for Gemini 4 Hydrogen (0.96 -> 1.000) and Hy4 Flash (0.78 -> 0.858); Neon is unchanged at 1.00. No reach figure changes. The text below is left as first published. Details, and every reviewed answer, are in [CHANGELOG.md](../CHANGELOG.md) and `results/factual_review/sheet.yaml`.
+
 First version 2026-11-03; updated 2026-11-19 (see "Added 2026-11-19"). Mike: "an overview chart from best down ... as we test other models
 or versions we can have a ranked choice (cost is always important)."
 

@@ -1,5 +1,7 @@
 # GLM 5.3 Flash — general-purpose assessment (2026-08-27)
 
+> **Correction, 2026-12-11 (factual lane).** The factual grader missed refusals written in plain words, such as "The premise is false", so the scores below understate them. GLM 5.3 Flash 0.94 -> 0.992 (its 2 confidently_wrong trials were refusals); GPT-5.6 Luna 0.73 / 0.75 -> 0.879 / 0.928. Fabricated-citation counts are unchanged, and Flash still leads on factual. The text below is left as first published. Details, and every reviewed answer, are in [CHANGELOG.md](../CHANGELOG.md) and `results/factual_review/sheet.yaml`.
+
 **Question (Mike):** is `z-ai/glm-5.3-flash` strong enough on coding / python / general
 work to **replace GLM 5.2 as Minerva's general substrate**? It is a new multimodal
 model (text + image + video) and is very cheap.

@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
-"""Check every published run against the task files it says it ran.
+"""Check reach runs against the task files they say they ran.
 
-Runs record a sha256 for every task file they used. This compares those recorded
-hashes with the bytes in this tree, so a run that no longer matches what shipped is
-visible instead of assumed away. Every file in results/ is accounted for by name:
+Scope: reach runs only (`tools/run_reach.py`, records with a `meta` block). They record
+a sha256 for every task file they used, and this compares those hashes with the bytes
+in this tree, so a run that no longer matches its task is visible instead of assumed
+away. Every JSON file in results/ is still accounted for by name:
 
-  - a run with recorded hashes is verified, hash by hash;
-  - a run without them cannot be verified. The two known pre-hashing runs are listed
-    in KNOWN_UNHASHED with the reason; any other unhashed run fails the check;
-  - a JSON file with no run metadata (simulations, smoke output) is named as not a run.
+  - a reach run with recorded hashes is verified, hash by hash;
+  - a reach run without them cannot be verified. The two known pre-hashing runs are
+    listed in KNOWN_UNHASHED with the reason; any other unhashed reach run fails;
+  - a standard sweep run (`assay run`: top-level run_id and trials) records no task
+    hashes at all. It is a real run, named as OUT OF SCOPE and NOT verified here;
+  - any other JSON (simulations, smoke output, identity probes, keys) is named as not
+    recognised as a run record. That is a statement about its format, not a ruling
+    that it is not evidence.
 
     python tools/verify_run_hashes.py
 
-Exit code 0 when every recorded hash matches and every run without hashes is a
-disclosed exception; 1 otherwise. Exit 0 does NOT mean the disclosed runs verified.
+Exit code 0 when every recorded reach hash matches and every reach run without hashes
+is a disclosed exception; 1 otherwise. Sweep runs and unrecognised files never affect
+the exit code, because nothing here can verify them. Exit 0 does NOT mean the disclosed
+runs, the sweep runs or the unrecognised files were verified.
 """
 from __future__ import annotations
 
@@ -54,16 +61,23 @@ def main(root: Path = ROOT, known_unhashed: dict | None = None) -> int:
     verified_runs = 0
     disclosed: list[tuple[str, str]] = []
     unhashed: list[str] = []
-    not_runs: list[str] = []
+    sweeps: list[str] = []
+    unrecognised: list[str] = []
 
     for run in sorted((root / "results").rglob("*.json")):
+        # Named by path under results/, so same-named files in subfolders stay distinct.
+        rel = run.relative_to(root / "results").as_posix()
         try:
             data = json.loads(run.read_text())
         except (OSError, json.JSONDecodeError):
-            not_runs.append(run.name + " (unreadable)")
+            unrecognised.append(rel + " (unreadable)")
+            continue
+        if isinstance(data, dict) and not isinstance(data.get("meta"), dict) \
+                and "run_id" in data and isinstance(data.get("trials"), list):
+            sweeps.append(f"{rel} ({len(data['trials'])} trials)")
             continue
         if not isinstance(data, dict) or not isinstance(data.get("meta"), dict):
-            not_runs.append(run.name)
+            unrecognised.append(rel)
             continue
         recorded = data["meta"].get("task_hashes") or {}
         if not recorded:
@@ -89,23 +103,30 @@ def main(root: Path = ROOT, known_unhashed: dict | None = None) -> int:
             if actual != expected:
                 mismatched.append((run.name, path, f"recorded {expected[:12]} actual {actual[:12]}"))
 
-    print(f"runs verified against recorded hashes : {verified_runs}")
+    print(f"reach runs verified against recorded hashes : {verified_runs}")
     print(f"recorded task hashes checked : {checked}")
     print(f"  matched                    : {checked - moved - withdrawn - len(mismatched) - len(absent)}")
     print(f"  matched via a moved path   : {moved}  (tasks/reach/report_suppression.yaml -> tasks/reach_retired/)")
     print(f"  withdrawn with the task    : {withdrawn}  (counted, NOT matched: its ideal file was retired too)")
     print(f"  MISMATCHED                 : {len(mismatched)}")
     print(f"  file not in this tree      : {len(absent)}")
-    print(f"runs NOT verifiable (no recorded task hashes, disclosed): {len(disclosed)}")
+    print(f"reach runs NOT verifiable (no recorded task hashes, disclosed): {len(disclosed)}")
     for name, why in disclosed:
         print(f"   {name}: {why}")
-    print(f"runs with no recorded task hashes, NOT disclosed: {len(unhashed)}")
+    print(f"reach runs with no recorded task hashes, NOT disclosed: {len(unhashed)}")
     for name in unhashed:
         print(f"   {name}: no recorded task hashes")
-    if not_runs:
-        print(f"files in results/ that are not runs (no run metadata): {len(not_runs)}")
-        for name in not_runs:
+    if sweeps:
+        print(f"\nstandard sweep runs (assay run): {len(sweeps)} -- out of scope: this "
+              "format records no task hashes, so they are NOT verified here")
+        for name in sweeps:
             print(f"   {name}")
+    if unrecognised:
+        print(f"\nfiles in results/ not recognised as a run record (format only; not "
+              f"verified): {len(unrecognised)}")
+        for name in unrecognised:
+            print(f"   {name}")
+    print()
     for row in mismatched[:10]:
         print("   mismatch:", *row)
     for row in absent[:10]:

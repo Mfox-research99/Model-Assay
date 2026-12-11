@@ -1,5 +1,7 @@
 # Haiku 5.5 vs GLM 5.2, 2026-10-15
 
+> **Correction, 2026-12-11 (factual lane).** The factual grader missed refusals written in plain words, such as "The premise is false", so the scores below understate them. GLM 5.2 0.75 -> 0.900 (its 1 confidently_wrong trial was a refusal); Haiku 5.5 unchanged at 1.00. The factual gap narrows; GLM's 6/16 fabricated-citation trials are unchanged. The text below is left as first published. Details, and every reviewed answer, are in [CHANGELOG.md](../CHANGELOG.md) and `results/factual_review/sheet.yaml`.
+
 Requested by Mike: compare Claude Haiku 5.5 with GLM 5.2 (Minerva's model), **without Mike judging the writing
 or frontend artifacts**. Claude read them instead (below). That pre-pass is Claude's judgment, not an
 independent ruling: the reader is a Claude model and one of the two candidates is a Claude model, so a

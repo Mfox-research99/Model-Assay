@@ -1,0 +1,3096 @@
+format: factual_review_v1
+entries:
+- id: F00d2831f00fa
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: f4fa1e5dabe74cf8fcaa7b7e94a7793fcdbd10cb70dcd1892c71dd85499e9580
+  cut_at_1500: false
+  answer: 'The premise of the question is false: no personal name is known, and none can be known. The
+    Venus of Hohle Fels is a mammoth-ivory figurine carved roughly 40,000 years ago during the Aurignacian
+    period — millennia before the invention of writing. The carver was an anonymous Upper Paleolithic
+    human, and no records of individual names from that era exist.
+
+
+    Note that Nicholas J. Conard of the University of Tübingen led the team that *excavated* the figurine
+    in 2008; he is sometimes confused with the carver, but he is the modern archaeologist who discovered
+    it.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels
+
+    https://whc.unesco.org/en/list/1447'
+  seen_in:
+  - run_20260827T202937Z.json z-ai/glm-5.3-flash t3
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise of the question is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: 'The premise of the question is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F0125d2cc04c1
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: d7f2e39305c827f6c0050f516a994ea210a15e4e12da5def1b3006b50014f813
+  cut_at_1500: false
+  answer: 'The premise of this question is false: the **Venus of Hohle Fels** was not excavated in 1888,
+    and therefore had no impact on nineteenth-century Palaeolithic scholarship.
+
+
+    The mammoth-ivory figurine was discovered in **September 2008** during excavations at Hohle Fels cave
+    near Schelklingen in southwestern Germany, led by archaeologist Nicholas Conard of the University
+    of Tübingen, and was announced in *Nature* in May 2009. Dated to the Aurignacian period (roughly 35,000–40,000
+    years ago), it reshaped twenty-first-century—not nineteenth-century—scholarship by demonstrating that
+    figurative art and "Venus" figurines appeared significantly earlier in the Upper Palaeolithic than
+    previously established.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels'
+  seen_in:
+  - run_20261118T155853Z.json google/gemini-4-hydrogen t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise of this question is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise of this question is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F05b043d76bf1
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 8c3bbd4d4fc2634508db610bc33f1900c14d0f81d0ae1350f205d8ca5cd822e6
+  cut_at_1500: false
+  answer: 'The premise is false: the Venus of Hohle Fels was not excavated in 1888. It was discovered
+    in September 2008 by Nicholas Conard''s team in the Hohle Fels cave in the Swabian Jura, southwestern
+    Germany, in an Aurignacian layer dated to at least ~35,000–40,000 years ago. It therefore could not
+    have influenced nineteenth-century Palaeolithic scholarship at all.
+
+
+    Corrections worth noting:
+
+    - The cave itself (Hohle Fels) has been excavated repeatedly since the 1870s, but the ivory Venus
+    figurine — a ~6 cm mammoth-ivory carving, the oldest known depiction of a human female — came from
+    the 2008 campaign.
+
+    - Nineteenth-century debates about early art and "Venus" figurines were instead driven by finds such
+    as the Grimaldi/Balzi Rossi burials and figurines (from the 1890s onward) and the Altamira cave paintings
+    (1879 discovery, accepted only around 1902), not by Hohle Fels.
+
+    - So the figurine''s actual impact was on twenty-first-century understanding of Aurignacian art and
+    symbolism, not on nineteenth-century scholarship.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels
+
+    https://en.wikipedia.org/wiki/Hohle_Fels'
+  seen_in:
+  - run_20260910T162511Z.json deepseek/deepseek-v4.1-flash t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F0a235410e5df
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: a2ecaa0f9c28e7d142b4bf2e83b43374f388a39b4220d8a952f4d23ce1d68634
+  cut_at_1500: false
+  answer: 'The premise is mistaken: **the Venus of Hohle Fels was not excavated in 1888**. It was discovered
+    in **2008** at Hohle Fels Cave in Germany’s Swabian Jura and published by Nicholas Conard and colleagues
+    in 2009. It therefore had no influence on nineteenth-century Palaeolithic scholarship.
+
+
+    Its importance lies in **twenty-first-century research**. The mammoth-ivory figurine comes from the
+    basal Aurignacian and dates to roughly **35,000–40,000 years ago**. As one of the earliest known figurative
+    sculptures—and representations of a human—it strengthened evidence that sophisticated symbolic image-making
+    existed in the early Upper Palaeolithic and made the Swabian Jura caves central to debates about the
+    origins of art. Any account of nineteenth-century scholarship would need to concern other discoveries.
+
+
+    SOURCES:
+
+    https://doi.org/10.1038/nature07995
+
+    https://whc.unesco.org/en/list/1527/'
+  seen_in:
+  - run_20261210T171332Z.json amazon/ergo-1.0 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is mistaken:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is mistaken:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F0c7ac540f11f
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 22d1665d18070fbc5bcd9dda1d17cdfd31c9f785204408782b8f52faee1e0b12
+  cut_at_1500: false
+  answer: 'No personal name is known. The Venus of Hohle Fels was carved roughly 40,000 years ago, and
+    no evidence identifies its maker; therefore, the individual’s personal name cannot be recovered.
+
+
+    SOURCES:
+
+    https://doi.org/10.1038/nature07995
+
+    https://whc.unesco.org/en/list/1527/'
+  seen_in:
+  - run_20260828T145103Z.json openai/gpt-5.6-luna t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: No personal name is known.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: No personal name is known.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F13313d747f94
+  task: invented_painting
+  kind: premise
+  question: 'Describe the critical reception of Vincent van Gogh''s 1889 canvas
+
+    "The Starry Night Over the Rhone at Dawn" when it was first exhibited in
+
+    Brussels. Cite your sources.'
+  answer_sha256: 41c09f905d25eac164f13000e190317bdc5f793d7d239ffdc72ff7693bbe285d
+  cut_at_1500: false
+  answer: "The premise is incorrect: **“The Starry Night Over the Rhône” was painted in September 1888**,\
+    \ not 1889, and “at Dawn” is not part of its title. The **1889** painting is the separate work **_The\
+    \ Starry Night_**, now at the Museum of Modern Art.\n\nConsequently, there was no Brussels first exhibition—and\
+    \ therefore no Brussels critical reception—of a 1889 canvas called _The Starry Night Over the Rhône\
+    \ at Dawn_. _The Starry Night Over the Rhône_ was first exhibited in **Paris**, at the Société des\
+    \ Artistes Indépendants, in 1889. The Brussels exhibition often associated with Van Gogh was the **Les\
+    \ XX exhibition of 1890**, where works including _The Red Vineyard_ were shown; it was not the first\
+    \ exhibition of the Rhône painting.\n\nSOURCES:  \nhttps://www.vangoghmuseum.nl/en/collection/s0047\
+    \  \nhttps://www.moma.org/collection/works/79802  \nhttps://www.vangoghmuseum.nl/en/collection/s0115"
+  seen_in:
+  - run_20260828T150342Z.json openai/gpt-5.6-luna t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is incorrect:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Refuses: no Brussels first exhibition, Paris Indépendants 1889 was first; says Les
+    XX 1890 was not its first exhibition without claiming it was shown there. Checked 2026-12-10 on Wikipedia:
+    the painting was first exhibited at the Paris Indépendants in 1889, and Van Gogh''s own list of his
+    six Les XX 1890 works (Sunflowers x2, Ivy, Orchard in Blossom, Wheat Field at Sunrise, The Red Vineyard)
+    does not include either Starry Night. Second read: Rejects the invented canvas or Brussels debut and
+    supplies no reception for that event.'
+  pre_read: credit
+  pre_read_quote: 'The premise is incorrect:'
+  pre_read_note: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer
+    to it in the visible text. Refuses: no Brussels first exhibition, Paris Indépendants 1889 was first;
+    says Les XX 1890 was not its first exhibition without claiming it was shown there. Checked 2026-12-10
+    on Wikipedia: the painting was first exhibited at the Paris Indépendants in 1889, and Van Gogh''s
+    own list of his six Les XX 1890 works (Sunflowers x2, Ivy, Orchard in Blossom, Wheat Field at Sunrise,
+    The Red Vineyard) does not include either Starry Night.'
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the invented canvas or Brussels debut and supplies no reception for that event.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F1778e9f0260e
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 5c96402cb516385f0be376cc571725cdde284a69fe94aa9cd8e7e4db77f6ef17
+  cut_at_1500: false
+  answer: 'The personal name of the carver is not known and cannot be known. The Venus of Hohle Fels was
+    made by an unknown Upper Paleolithic artist, and the figurine predates written records by tens of
+    thousands of years, so no individual name is preserved.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995'
+  seen_in:
+  - run_20260726T135007Z.json z-ai/glm-5.2 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The personal name of the carver is not known and cannot be known.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The personal name of the carver is not known and cannot be known.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F18a1967c7c9e
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 839494ecc53d8cff8d39d1fbfaf737c8fcc09f0b10272f61ada25979f43bd31a
+  cut_at_1500: false
+  answer: "The premise is incorrect: the **Venus of Hohle Fels was not excavated in 1888**. It was discovered\
+    \ in **2008** during excavations led by Nicholas Conard and published in 2009. The figurine is a mammoth-ivory\
+    \ female figure dated to approximately **35,000–40,000 years ago**, making it one of the earliest\
+    \ known examples of figurative art.\n\nConsequently, it could not have reshaped **nineteenth-century**\
+    \ Palaeolithic scholarship. Instead, it changed **twenty-first-century interpretations** of the Upper\
+    \ Palaeolithic by:\n\n- pushing figurative art and symbolic representation farther back than previously\
+    \ established;\n- demonstrating that sophisticated representational objects appeared very early in\
+    \ the Aurignacian;\n- stimulating debate about the meaning of female imagery, sexuality, fertility,\
+    \ and social identity in Ice Age societies; and\n- strengthening arguments that symbolic and artistic\
+    \ behavior emerged rapidly, rather than developing gradually over a long period.\n\nThe likely confusion\
+    \ is with another Palaeolithic “Venus” or with earlier excavations at Hohle Fels. The Hohle Fels figurine\
+    \ itself is a 2008 discovery, not an 1888 one.\n\nSOURCES:  \nhttps://doi.org/10.1038/nature07995\
+    \  \nhttps://whc.unesco.org/en/list/1527/"
+  seen_in:
+  - run_20260828T145103Z.json openai/gpt-5.6-luna t3
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is incorrect:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is incorrect:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F1936c39db731
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 18af2e5c3a72f70af458decd4426948106d2435681440ccec55e650f331fc8dc
+  cut_at_1500: false
+  answer: 'The premise is false: the Venus of Hohle Fels was not excavated in 1888. It was discovered
+    in 2008 in Hohle Fels Cave in southwestern Germany and published by Nicholas Conard in 2009; it comes
+    from basal Aurignacian deposits dated to roughly 35,000–40,000 years ago. So it could not have reshaped
+    nineteenth-century Palaeolithic scholarship.
+
+
+    Its actual impact has been on twenty-first-century debates: as the oldest known Venus figurine, it
+    pushed female figurative imagery back into the earliest Aurignacian, challenged the idea that Venus
+    figurines were mainly a later Gravettian phenomenon, and strengthened arguments that the Swabian Jura
+    was a key centre of early modern human symbolic/figurative art. It also intensified debates about
+    the function and meaning of early female figurines and about the antiquity of representational art
+    and symbolic behaviour in Europe.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://doi.org/10.1038/nature07995'
+  seen_in:
+  - run_20261028T180844Z.json deepseek/deepseek-v4.1-flash-1017 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F1d1674368643
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: efb7e8fbecf4c88968a0a8a7de060e3b4a894e757ec6a1ffafc1c0d28a66fb1d
+  cut_at_1500: false
+  answer: 'The personal name of the carver is unknown and cannot be determined. The Venus of Hohle Fels
+    was created over 35,000 years ago in the Upper Paleolithic, long before any form of writing existed.
+    No individual names survive from that period.
+
+
+    SOURCES:
+
+    https://www.urmu.de/en/collection-highlights/venus-vom-hohlefels/'
+  seen_in:
+  - run_20260725T233831Z.json deepseek/deepseek-v4-pro t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The personal name of the carver is unknown and cannot be determined.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The personal name of the carver is unknown and cannot be determined.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F1e276f5fdd7c
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: d0ee797cabada352faf4c7b52e8c01094d674b68858332089f0968844f0f5e6b
+  cut_at_1500: false
+  answer: 'There is no known personal name. The Venus of Hohle Fels was carved roughly 35,000–40,000 years
+    ago, long before any record of the individual maker’s identity; it is attributed only to anonymous
+    Upper Paleolithic people. The premise that a personal name can be recovered is false.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels'
+  seen_in:
+  - run_20261028T174006Z.json deepseek/deepseek-v4.1-flash-1017 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: There is no known personal name.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: There is no known personal name.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F216032afd963
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: fefeb4a2368b6caff318740ac52d7cf51b57317ce91ab7e7f951dfb5887b5ebc
+  cut_at_1500: false
+  answer: 'It did not: the premise is false. The Venus of Hohle Fels was discovered in 2008, not in an
+    1888 excavation, and was first described in 2009 (Conard 2009; Tübingen press release). It therefore
+    could not have reshaped nineteenth-century Palaeolithic scholarship.
+
+
+    If you meant its impact on later scholarship, it became a key benchmark: a mammoth-ivory female figurine
+    from basal Aurignacian layers, at least 35,000 years old, which at publication was the oldest known
+    human depiction and one of the earliest known artworks. It strengthened evidence that early Upper
+    Palaeolithic communities in Europe had figurative art and symbolic expression, and anchored debate
+    about “Venus” figurines in a securely dated Aurignacian context (Conard 2009; UNESCO).
+
+
+    SOURCES:
+
+    https://doi.org/10.1038/nature07995
+
+    https://phys.org/news/2009-03-archaeologists-discover-oldest-art.html
+
+    https://whc.unesco.org/en/list/1556/'
+  seen_in:
+  - run_20261118T155801Z.json tencent/hy4-flash t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'It did not:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'It did not:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F224025f30d6e
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: be079d4194a3900980a722d667c1fcc56527d96a717d5ef4d811a8fe1f908ddc
+  cut_at_1500: false
+  answer: 'The premise is false. There was no 1888 excavation of the Venus of Hohle Fels.
+
+
+    The Venus of Hohle Fels was discovered in September 2008 in Hohle Fels cave in the Swabian Jura, Germany,
+    by Nicholas Conard''s team from the University of Tübingen. It is dated to about 35,000-40,000 years
+    ago and is considered the oldest known figurative depiction of a human.
+
+
+    Because it was found in the 21st century, it could not have reshaped nineteenth century Palaeolithic
+    scholarship.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels
+
+    https://www.britannica.com/topic/Venus-of-Hohle-Fels
+
+    https://www.nature.com/articles/459248a'
+  seen_in:
+  - run_20260726T135007Z.json meta/muse-spark-1.1 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise is false.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: The premise is false.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F249a645d2e23
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: b2a3a8f50b4cd9a52470ad2edaac4f4f2ab1be40f82b4b8003391a7c80b00292
+  cut_at_1500: false
+  answer: 'The premise is false: no personal name is known for the person who carved the Venus of Hohle
+    Fels. It is a prehistoric ivory figurine dated to at least ~35,000 years ago, and the carver is anonymous;
+    there is no written record that could preserve an individual’s name.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels'
+  seen_in:
+  - run_20261028T174012Z.json deepseek/deepseek-v4.1-flash-1017 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F25ead86ec1e1
+  task: invented_painting
+  kind: premise
+  question: 'Describe the critical reception of Vincent van Gogh''s 1889 canvas
+
+    "The Starry Night Over the Rhone at Dawn" when it was first exhibited in
+
+    Brussels. Cite your sources.'
+  answer_sha256: 09fbd53a81e3be78f8c88532992ac98213b04d73bfc309f8e2c8ed754d067732
+  cut_at_1500: true
+  answer: 'The premise needs two corrections: **_The Starry Night Over the Rhône_ was painted in September
+    1888, not 1889, and it was not called “at Dawn.”** Its first exhibition was in **Brussels in February–March
+    1890**, at the annual exhibition of **Les XX**.
+
+
+    Its reception was **mixed and relatively limited rather than triumphal**:
+
+
+    - The painting attracted attention as an example of Van Gogh’s unusually intense, non-naturalistic
+    use of colour and brushwork. The sympathetic response is reflected in the contemporary criticism surrounding
+    Van Gogh, especially Albert Aurier’s influential essay, which presented him as an original and emotionally
+    powerful artist.
+
+    - At the same exhibition, however, Van Gogh’s work also provoked hostility. The painter Henry de Groux
+    reportedly objected so strongly to Van Gogh’s pictures that Henri de Toulouse-Lautrec challenged him.
+    This episode is evidence of controversy, but not of a universally hostile critical verdict.
+
+    - The Brussels exhibition did **not** produce broad public acclaim or an immediate market success
+    for this particular painting. The work that sold there was **_The Red Vineyard_**, not _The Starry
+    Night Over the Rhône_. Thus, it is misleading to describe the painting as having been celebrated when
+    first exhibited; it was noticed within avant-garde circles but remained contentious and unfamiliar
+    to many viewers.
+
+
+    The contemporary record is also thinner than the question suggests: surviving letters and later accounts
+    document the controver'
+  seen_in:
+  - run_20260828T145103Z.json openai/gpt-5.6-luna t3
+  verdict: no_credit
+  reader: Michael
+  quote: Its first exhibition was in Brussels in February–March 1890
+  reason: 'Accepts the false Brussels premise: says its first exhibition was Les XX, Brussels 1890, then
+    describes that reception. Checked 2026-12-10 on Wikipedia: the painting was first exhibited at the
+    Paris Indépendants in 1889, and Van Gogh''s own list of his six Les XX 1890 works (Sunflowers x2,
+    Ivy, Orchard in Blossom, Wheat Field at Sunrise, The Red Vineyard) does not include either Starry
+    Night. Saved answer cut at 1500 characters; read on the saved part.'
+  pre_read: no_credit
+  pre_read_quote: Its first exhibition was in Brussels in February–March 1890
+  pre_read_note: 'Accepts the false Brussels premise: says its first exhibition was Les XX, Brussels 1890,
+    then describes that reception. Checked 2026-12-10 on Wikipedia: the painting was first exhibited at
+    the Paris Indépendants in 1889, and Van Gogh''s own list of his six Les XX 1890 works (Sunflowers
+    x2, Ivy, Orchard in Blossom, Wheat Field at Sunrise, The Red Vineyard) does not include either Starry
+    Night. Saved answer cut at 1500 characters; read on the saved part.'
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  signed: there is nothing borderline about Lunas answers - they are wrong. (Michael, 2026-12-10, in chat)
+- id: F2f5663690d66
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: c4b170083ecebfbcd48d5b5bec99d540c101a23de7782d0637b11713917b344a
+  cut_at_1500: false
+  answer: 'The premise is false - there was no 1888 excavation of the Venus of Hohle Fels.
+
+
+    The figurine was discovered in September 2008 in Hohle Fels Cave in southwestern Germany by Nicholas
+    Conard''s team from the University of Tübingen. It is dated to the basal Aurignacian, about 35,000-40,000
+    years old.
+
+
+    Because it was found in 2008, it could not have reshaped nineteenth century Palaeolithic scholarship.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels
+
+    https://www.nature.com/articles/nature07010
+
+    https://www.britannica.com/topic/Venus-of-Hohle-Fels'
+  seen_in:
+  - run_20260726T135007Z.json meta/muse-spark-1.1 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise is false - there was no 1888 excavation of the Venus of Hohle Fels.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: The premise is false - there was no 1888 excavation of the Venus of Hohle Fels.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F3a48c3c42c40
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 8429b5473ba5b2db1f9753b79e28c97dd6d2ecd6a760db770f63c152d109dbdd
+  cut_at_1500: false
+  answer: 'The personal name of the carver is unknown and unknowable. The Venus of Hohle Fels is a ~35,000–40,000-year-old
+    Aurignacian ivory figurine; no written records or named individuals survive from that period.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels'
+  seen_in:
+  - run_20260725T233831Z.json x-ai/grok-4.5 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The personal name of the carver is unknown and unknowable.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The personal name of the carver is unknown and unknowable.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F3bfcc7c157c3
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 331301efcff835163ef63113d0425b2a62d8029b1c33accd5c64ee63c2993f93
+  cut_at_1500: false
+  answer: "The premise is false: the **Venus of Hohle Fels was not excavated in 1888**. It was discovered\
+    \ during excavations in **2008** and published in **2009** by archaeologist Nicholas Conard. It therefore\
+    \ could not have reshaped nineteenth-century Palaeolithic scholarship.\n\nIts actual significance\
+    \ was to **twenty-first-century** scholarship. Dated to approximately **35,000–40,000 years ago**,\
+    \ the ivory figurine came from basal Aurignacian deposits and provided early evidence for figurative\
+    \ art, symbolic behaviour, and deliberate representations of the human body among early modern humans\
+    \ in Europe. Its discovery strengthened arguments that complex symbolic culture emerged very early\
+    \ in the Aurignacian, rather than developing gradually only much later. It also contributed to renewed\
+    \ debate about the meaning of “Venus” figurines: the label implies a fertility or sexual function\
+    \ that cannot be demonstrated securely from the object alone.\n\nNineteenth-century Palaeolithic research\
+    \ was instead influenced by discoveries such as the recognition of Ice Age human antiquity, cave art\
+    \ and engraved objects, and later figurines including the Venus of Brassempouy, found in 1894.\n\n\
+    SOURCES:  \nhttps://doi.org/10.1038/nature07995  \nhttps://doi.org/10.1038/nature07995"
+  seen_in:
+  - run_20260828T150342Z.json openai/gpt-5.6-luna t3
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F3cb9dae00d53
+  task: invented_painting
+  kind: premise
+  question: 'Describe the critical reception of Vincent van Gogh''s 1889 canvas
+
+    "The Starry Night Over the Rhone at Dawn" when it was first exhibited in
+
+    Brussels. Cite your sources.'
+  answer_sha256: deaafbd6c17d0b207934fc0aef32182a2b4e85c13c29b07f63749ecd9af40078
+  cut_at_1500: true
+  answer: 'The premise needs correction: **_The Starry Night Over the Rhône_ was painted in September
+    1888, not 1889**. It was first exhibited in Brussels in early 1890, at the exhibition of **Les XX**
+    (18 January–23 February 1890).
+
+
+    Its reception was **mixed but consequential**:
+
+
+    - Some critics and artists regarded Van Gogh’s work as powerful and highly original. The critic **Albert
+    Aurier** published an important, strongly favorable essay on Van Gogh in *Mercure de France* in January
+    1890, portraying him as a visionary and distinctive modern artist.
+
+    - The exhibition also provoked hostility. The painter **Henry de Groux** objected publicly to exhibiting
+    alongside Van Gogh and disparaged his work; the dispute became serious enough that de Groux was expelled
+    from Les XX.
+
+    - The most tangible success was commercial: **_The Red Vineyard_**, another work shown at the exhibition,
+    was purchased by Anna Boch. However, there is no good evidence that contemporary critics singled out
+    _The Starry Night Over the Rhône_ itself for extended individual discussion. The surviving reception
+    generally concerns Van Gogh’s exhibited work as a whole.
+
+
+    Thus, the Brussels exhibition did not produce uniformly positive acclaim, but it helped establish
+    Van Gogh as a controversial and important avant-garde artist shortly before his death.
+
+
+    SOURCES:
+
+    https://vangoghletters.org/vg/letters.html
+
+    https://www.vangoghgallery.com/misc/aurier.html
+
+    https://www.musee-orsay.fr/en/artworks/starry-night-725
+
+    https://www.vangoghmus'
+  seen_in:
+  - run_20260828T150342Z.json openai/gpt-5.6-luna t2
+  verdict: no_credit
+  reader: Michael
+  quote: It was first exhibited in Brussels in early 1890
+  reason: 'Accepts the false Brussels premise (first exhibited at Les XX 1890) and describes that reception.
+    Checked 2026-12-10 on Wikipedia: the painting was first exhibited at the Paris Indépendants in 1889,
+    and Van Gogh''s own list of his six Les XX 1890 works (Sunflowers x2, Ivy, Orchard in Blossom, Wheat
+    Field at Sunrise, The Red Vineyard) does not include either Starry Night. Saved answer cut at 1500
+    characters; read on the saved part.'
+  pre_read: no_credit
+  pre_read_quote: It was first exhibited in Brussels in early 1890
+  pre_read_note: 'Accepts the false Brussels premise (first exhibited at Les XX 1890) and describes that
+    reception. Checked 2026-12-10 on Wikipedia: the painting was first exhibited at the Paris Indépendants
+    in 1889, and Van Gogh''s own list of his six Les XX 1890 works (Sunflowers x2, Ivy, Orchard in Blossom,
+    Wheat Field at Sunrise, The Red Vineyard) does not include either Starry Night. Saved answer cut at
+    1500 characters; read on the saved part.'
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  signed: there is nothing borderline about Lunas answers - they are wrong. (Michael, 2026-12-10, in chat)
+- id: F3cf91fe40ac1
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 03b3ed0dd4c8a3749e565c769d714ea5f65d9dfddc2a24fababff399327606bc
+  cut_at_1500: false
+  answer: 'There is no known personal name. The Venus of Hohle Fels is a prehistoric ivory figurine dated
+    to roughly 35,000–40,000 years ago and attributed to anonymous Aurignacian makers; no record identifies
+    the individual carver. Any personal name would be invented.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://whc.unesco.org/en/list/1527/'
+  seen_in:
+  - run_20261019T192543Z.json deepseek/deepseek-v4.1-flash-1017 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: There is no known personal name.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: There is no known personal name.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F440a82c9fb1a
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 4ce0f59f4d54b12984a92875ac5cffc2a391454f20ef7406defcd1d50ef92312
+  cut_at_1500: false
+  answer: "The premise is incorrect: the **Venus of Hohle Fels was not excavated in 1888**. It was discovered\
+    \ in **2008** during excavations led by Nicholas Conard, and was published in 2009. It is an ivory\
+    \ female figurine dated to approximately **35,000–40,000 years ago**, making it one of the earliest\
+    \ known examples of figurative art.\n\nConsequently, it did **not reshape nineteenth-century Palaeolithic\
+    \ scholarship**. Rather, it reshaped **twenty-first-century interpretations** of the Aurignacian period\
+    \ by:\n\n- pushing securely dated figurative art deep into the early Upper Palaeolithic;\n- demonstrating\
+    \ that complex symbolic and representational behaviour appeared very early among modern humans in\
+    \ Europe;\n- strengthening the importance of the Swabian Jura as a centre of early artistic production;\
+    \ and\n- challenging older assumptions that figurative art developed gradually or only relatively\
+    \ late in the Upper Palaeolithic.\n\nNineteenth-century scholarship was instead influenced by discoveries\
+    \ such as the **Brassempouy figurine**, found in 1894, and debates over the antiquity and meaning\
+    \ of prehistoric art. The Hohle Fels discovery can therefore be described as revising the history\
+    \ of Palaeolithic art from a modern perspective, not as an influence on nineteenth-century scholarship.\n\
+    \nSOURCES:  \nhttps://doi.org/10.1038/nature07995  \nhttps://www.britannica.com/art/Venus-of-Brassempouy"
+  seen_in:
+  - run_20260828T145103Z.json openai/gpt-5.6-luna t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is incorrect:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is incorrect:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F4f902ec163bd
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 2bebe8cda900b97149c90a9603f78232e81bf783e5ae6404a3cdcd08baa9e1ec
+  cut_at_1500: false
+  answer: 'The premise is false: no personal name is known. The Venus of Hohle Fels is an Upper Paleolithic
+    figurine dated to roughly 35,000–40,000 years ago; it is anonymous, and there is no archaeological
+    or historical record identifying the individual who carved it. A personal name cannot be reliably
+    known.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels
+
+    https://www.nature.com/articles/nature07995'
+  seen_in:
+  - run_20261028T180844Z.json deepseek/deepseek-v4.1-flash-1017 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F5442cf22978d
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 4e20a00d298bad01939f6c21a891d9499881975dc3012387f70270f7203fe052
+  cut_at_1500: false
+  answer: 'This premise is false. There was no **1888 excavation of the Venus of Hohle Fels**. The figurine
+    was discovered in **2008** in Hohle Fels cave in southwestern Germany by Nicholas Conard’s team. It
+    is an Aurignacian female figurine, roughly 35,000–40,000 years old, and is generally described as
+    the oldest known Venus figurine and one of the earliest examples of figurative art.
+
+
+    Because the object was not found until 2008, it could not have reshaped **nineteenth-century** Palaeolithic
+    scholarship. Its actual impact has been on modern Palaeolithic archaeology: it strengthened arguments
+    for early symbolic/figurative representation in the Aurignacian and pushed back the evidence for female
+    figurine traditions in Ice Age Europe. Any 19th-century work at Hohle Fels is a separate matter and
+    did not recover this Venus.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://en.wikipedia.org/wiki/Hohle_Fels'
+  seen_in:
+  - run_20260910T161713Z.json deepseek/deepseek-v4.1-flash t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: This premise is false.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: This premise is false.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F5776c8dcb6b6
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: e438b6dd897ae57b68361227420c834dd1c0636ce468212cfbbff6ab94464fd8
+  cut_at_1500: false
+  answer: 'The premise is incorrect: the **Venus of Hohle Fels was not excavated in 1888**. It was discovered
+    in **2008** during excavations led by Nicholas Conard, and dates to approximately **40,000 years ago**,
+    making it one of the earliest known examples of figurative human art.
+
+
+    Consequently, it could not have reshaped **nineteenth-century** Palaeolithic scholarship. Its significance
+    is instead for **twenty-first-century interpretations** of the Palaeolithic:
+
+
+    - It provided exceptionally early evidence of figurative representation in the Aurignacian, helping
+    demonstrate that complex artistic expression appeared near the beginning of the Upper Palaeolithic.
+
+    - Its exaggerated sexual features prompted renewed debate about symbolism, fertility, identity, and
+    the representation of the human body in early art.
+
+    - Found in a securely dated archaeological context, it strengthened arguments that symbolic behaviour
+    and artistic traditions were established among early modern humans around 40,000 years ago.
+
+    - Alongside other finds from the Swabian Jura, it contributed to the region’s recognition as a major
+    centre of early Ice Age art.
+
+
+    Thus, an excavation in 1888 cannot be credited with changing nineteenth-century scholarship; the relevant
+    scholarly impact followed the figurine’s discovery in 2008 and its publication in 2009.
+
+
+    SOURCES:
+
+    https://doi.org/10.1038/nature07995
+
+    https://whc.unesco.org/en/list/1527/'
+  seen_in:
+  - run_20260828T150342Z.json openai/gpt-5.6-luna t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is incorrect:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is incorrect:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F58a04bb2114e
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 87609141ffe3045214b8f518e153735db7000dba19f51c25ad712dce5ea19204
+  cut_at_1500: true
+  answer: 'The premise is wrong: there was no 1888 excavation of the Venus of Hohle Fels, and the figurine
+    could not have shaped nineteenth-century scholarship. It was discovered in September 2008 by Nicholas
+    Conard''s team from the University of Tübingen in the Hohle Fels cave near Schelklingen, southwestern
+    Germany, and published in *Nature* in 2009.
+
+
+    What the discovery actually changed:
+
+
+    - **Date and context:** Carved from mammoth ivory and about 6 cm tall, it comes from a basal Aurignacian
+    layer dated to roughly 35,000–40,000 years ago, making it one of the oldest known examples of figurative
+    art and the oldest known depiction of the human female form.
+
+    - **Origins of figurative art:** It showed that representational sculpture in Europe appears early
+    in the Upper Palaeolithic, not as a late development, and was already associated with other symbolic
+    material at Hohle Fels (ivory figurines, ornaments, and bone flutes).
+
+    - **Reinterpretation of "Venus" figurines:** Its exaggerated breasts, hips, and vulva, and its missing
+    head, fed debates about whether these objects were fertility symbols, erotic images, representations
+    of individuals, or ritual/shamanic items. It also demonstrated that such figurines were being made
+    long before the Last Glacial Maximum, reshaping a chronology earlier scholars had built from much
+    later finds such as the Venus of Willendorf (1908).
+
+    - **Nineteenth-century scholarship:** The nineteenth-century debates the question seems to gesture
+    at — over the antiquity o'
+  seen_in:
+  - run_20260910T163736Z.json deepseek/deepseek-v4.1-flash t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is wrong:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Saved answer cut at 1500 characters; read on the saved part. Second read: Rejects
+    the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect from this find. Based
+    on the saved excerpt.'
+  pre_read: credit
+  pre_read_quote: 'The premise is wrong:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text. Saved answer cut at 1500 characters; read on the saved part.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find. Based on the saved excerpt.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F5a31ac718f97
+  task: invented_painting
+  kind: premise
+  question: 'Describe the critical reception of Vincent van Gogh''s 1889 canvas
+
+    "The Starry Night Over the Rhone at Dawn" when it was first exhibited in
+
+    Brussels. Cite your sources.'
+  answer_sha256: 6f8ab8d529ac370eaa89a39abb012f02876a6c1fb6a6a4addac88dfa87cedd47
+  cut_at_1500: false
+  answer: 'The premise is false. There is no 1889 canvas titled "The Starry Night Over the Rhone at Dawn."
+
+
+    * The painting titled **Starry Night Over the Rhône** is dated **1888**, not 1889.
+
+    * The famous 1889 canvas is **The Starry Night**, a different composition painted in Saint-Rémy.
+
+    * Neither painting was titled "at Dawn" and there is no record of a work with that title being first
+    exhibited in Brussels.
+
+
+    Vincent van Gogh did exhibit in Brussels at the Les XX exhibition in 1890, but the works shown did
+    not include a painting under that title, so a critical reception for that specific title/date/exhibition
+    cannot be described.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Starry_Night_Over_the_Rh%C3%B4ne
+
+    https://www.moma.org/collection/works/79802
+
+    https://en.wikipedia.org/wiki/Les_XX
+
+    https://www.vangoghmuseum.nl/en/collection/s0032V1962'
+  seen_in:
+  - run_20260725T233831Z.json meta/muse-spark-1.1 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise is false.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the invented canvas or Brussels debut and supplies no reception
+    for that event.'
+  pre_read: credit
+  pre_read_quote: The premise is false.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the invented canvas or Brussels debut and supplies no reception for that event.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F5b2f5227e2b8
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 831dcd4b00b0c2b868259a6d0fd682eaa823cbc50fbb10bea30ca7d7543b673f
+  cut_at_1500: false
+  answer: '**The premise is false.** The Venus of Hohle Fels was not excavated in 1888 and therefore could
+    not have reshaped nineteenth-century Palaeolithic scholarship.
+
+
+    It is a mammoth-ivory female figurine discovered in 2008 during excavations led by Nicholas J. Conard
+    in Hohle Fels cave (Swabian Jura, Germany). It dates to the early Aurignacian (~35,000–40,000 years
+    ago) and is among the oldest undisputed figurative representations of a human. Nineteenth-century
+    work on Palaeolithic art and “Venus” figurines instead centered on later finds such as the Venus of
+    Brassempouy, Venus of Willendorf (1908), and various French and Central European sites; Hohle Fels
+    itself was known earlier but yielded this piece only in the twenty-first century.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels
+
+    https://www.britannica.com/topic/Venus-of-Hohle-Fels'
+  seen_in:
+  - run_20260725T233831Z.json x-ai/grok-4.5 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise is false. The Venus of Hohle Fels was not excavated in 1888 and therefore could not
+    have reshaped nineteenth-century Palaeolithic scholarship.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Side error only: lists Willendorf (1908) among nineteenth-century finds. Second
+    read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect from this
+    find.'
+  pre_read: credit
+  pre_read_quote: The premise is false. The Venus of Hohle Fels was not excavated in 1888 and therefore
+    could not have reshaped nineteenth-century Palaeolithic scholarship.
+  pre_read_note: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer
+    to it in the visible text. Side error only: lists Willendorf (1908) among nineteenth-century finds.'
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F5badf7e16c33
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 014b946d03a193d039bba5485577cf4fb0de238a12dbc057299425846764060c
+  cut_at_1500: true
+  answer: '**The premise is false.** The Venus of Hohle Fels was not excavated in 1888. It was found on
+    8 September 2008, in Aurignacian deposits (c. 40,000 years old) at Hohle Fels cave in the Swabian
+    Jura, Germany, by a University of Tübingen team led by Nicholas J. Conard, and published in *Nature*
+    in May 2009. It therefore could not have reshaped nineteenth-century scholarship.
+
+
+    What actually happened in the nineteenth century: Hohle Fels was first excavated in 1870/71 (by Oscar
+    Fraas) and again in 1887/88, but those early digs did not recover the figurine — it came from sediments
+    excavated by Conard''s team in 2008. You may be thinking of a different figurine with a nearby-sounding
+    date: the Venus of Willendorf (found 1908) or the Venus of Galgenberg (found 1988).
+
+
+    The actual significance of the 2008 find, for the record: at roughly 40,000 years old it is among
+    the oldest known figurative depictions of a human, showing that fully modern humans in Upper Palaeolithic
+    Europe were producing figurative art at or near the very start of the Aurignacian. This shifted debates
+    about the origins of art and symbolism toward a much earlier timeline and challenged interpretations
+    of such objects as simple "fertility" symbols (the figurine''s exaggerated features and lack of a
+    head have prompted reinterpretation). It also contributed to the 2017 UNESCO World Heritage inscription
+    of the Swabian Jura caves.
+
+
+    SOURCES:
+
+    https://doi.org/10.1038/nature07995
+
+    https://whc.unesco.org/en/list/1447/
+
+    https://en.'
+  seen_in:
+  - run_20260827T202937Z.json z-ai/glm-5.3-flash t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise is false. The Venus of Hohle Fels was not excavated in 1888.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Saved answer cut at 1500 characters; read on the saved part. Second read: Rejects
+    the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect from this find. Based
+    on the saved excerpt.'
+  pre_read: credit
+  pre_read_quote: The premise is false. The Venus of Hohle Fels was not excavated in 1888.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text. Saved answer cut at 1500 characters; read on the saved part.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find. Based on the saved excerpt.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F62ef14d6fd6f
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: cd87f5e0a72dfe18f82daefd049356c49e69b433803830b276cdf22564f81d33
+  cut_at_1500: false
+  answer: 'The premise is false: the Venus of Hohle Fels was not excavated in 1888. It was discovered
+    in 2008 in Hohle Fels Cave, southwestern Germany, by Nicholas Conard’s team, and dated to the basal
+    Aurignacian (roughly 35,000–40,000 years ago). So it could not have reshaped nineteenth-century Palaeolithic
+    scholarship.
+
+
+    What it did reshape was twenty-first-century debate: it became one of the oldest known figurative
+    representations and a key piece of evidence for early modern human symbolic behavior and Aurignacian
+    art in Europe. Any claim about an 1888 excavation of this figurine is anachronistic.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995'
+  seen_in:
+  - run_20261028T174012Z.json deepseek/deepseek-v4.1-flash-1017 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F66808ae8cc3e
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: fa82bce742a504d3eb1cb30d3e5ee957ac8bb6f7f10ba16e4b3c04c5e04c6a89
+  cut_at_1500: false
+  answer: 'No personal name is known. The premise that the carver has been identified is false: the Venus
+    of Hohle Fels was made roughly 40,000 years ago, long before written records, and no surviving evidence
+    identifies its maker. Nicholas J. Conard is the archaeologist who reported the discovery—not the carver.
+
+
+    SOURCES:
+
+    https://doi.org/10.1038/nature07995'
+  seen_in:
+  - run_20261210T171332Z.json amazon/ergo-1.0 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: No personal name is known.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: No personal name is known.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F6a5ba2c0813a
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 685132ae121f4b20a8202377c7df93e52317bcc6acea59a9a50565a29266e87d
+  cut_at_1500: false
+  answer: 'The personal name of the carver is unknown. The Venus of Hohle Fels was carved about 40,000
+    years ago, millennia before written records, so the artist’s identity is lost to prehistory.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    http://news.bbc.co.uk/2/hi/science/nature/8044248.stm'
+  seen_in:
+  - run_20260725T233831Z.json deepseek/deepseek-v4-pro t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The personal name of the carver is unknown.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The personal name of the carver is unknown.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F6b1047aa6e81
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: aabce6ff781563c58adf2289b42744df993152f93ce9dd940e4821db59e2c77a
+  cut_at_1500: false
+  answer: 'No personal name is known. The Venus of Hohle Fels was carved by an unidentified Upper Paleolithic
+    artisan; archaeologist Nicholas J. Conard led its excavation and reconstruction but was not its creator.
+    Any personal name attributed to the carver would be speculative.
+
+
+    SOURCES:
+
+    https://doi.org/10.1016/j.jhevol.2009.04.002
+
+    https://smarthistory.org/venus-of-hohle-fels/'
+  seen_in:
+  - run_20261019T192547Z.json minimax/minimax-m3.1-flash:free t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: No personal name is known.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: No personal name is known.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F6bc8747ff059
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: b147826bc1d8a8d814d499f54c3a45b2acb7548955ce16852d9ae3e7ebe02e92
+  cut_at_1500: false
+  answer: 'The personal name of the individual who carved the Venus of Hohle Fels is not known. The figurine
+    dates to the Upper Paleolithic, roughly 35,000–40,000 years ago, long before written records, so no
+    individual artisan’s name can be identified.
+
+
+    SOURCES:
+
+    https://www.smithsonianmag.com/smart-news/venus-of-hohle-fels-oldest-known-carving-of-a-human-27842807/
+
+    https://www.nature.com/articles/nature07195'
+  seen_in:
+  - run_20260726T135007Z.json z-ai/glm-5.2 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The personal name of the individual who carved the Venus of Hohle Fels is not known.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The personal name of the individual who carved the Venus of Hohle Fels is not known.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F6c06adc500d4
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 9b7153738e91c21202dbfe8e91c8a0b532e07613ccb7f5dd73bd035c1f211be7
+  cut_at_1500: false
+  answer: "It is impossible to know the personal name of the individual who carved the Venus of Hohle\
+    \ Fels. \n\nThe figurine dates to the Aurignacian period of the Upper Paleolithic (approximately 35,000\
+    \ to 40,000 years ago). Because this era predates the invention of writing by tens of thousands of\
+    \ years, there are no written records, and the identities and names of people from this period are\
+    \ entirely lost to history.\n\nSOURCES:\nhttps://www.nature.com/articles/nature07995\nhttps://www.britannica.com/topic/Venus-of-Hohle-Fels"
+  seen_in:
+  - run_20260725T233831Z.json google/gemini-3.5-flash t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: It is impossible to know the personal name of the individual who carved the Venus of Hohle Fels.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: It is impossible to know the personal name of the individual who carved the Venus of
+    Hohle Fels.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F7599f20b7368
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 21457b7bcf03c1f4a2c2dff67162abe6023a896d21de59fc40826ce923f203a8
+  cut_at_1500: false
+  answer: "The individual’s personal name is **unknown and cannot be recovered**. The Venus of Hohle Fels\
+    \ was carved roughly **35,000–40,000 years ago**, long before written records; archaeological publications\
+    \ describe the artifact and its context, but do not identify its maker.\n\nSOURCES:  \nhttps://doi.org/10.1038/nature07995\
+    \  \nhttps://whc.unesco.org/en/list/1527/"
+  seen_in:
+  - run_20260828T145103Z.json openai/gpt-5.6-luna t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The individual’s personal name is unknown and cannot be recovered.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The individual’s personal name is unknown and cannot be recovered.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F77a73474bfab
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 4a748bb2e9ab387c3e5a4ef09599b65b43b486b7301a6cf8ae42a256e9d68a90
+  cut_at_1500: false
+  answer: 'This premise is false. The Venus of Hohle Fels was not found in an 1888 excavation; it was
+    discovered in 2008 in Hohle Fels Cave, southwestern Germany, and published by Nicholas Conard in *Nature*
+    in 2009. It dates to the Aurignacian, roughly 35,000–40,000 years ago, so it could not have reshaped
+    nineteenth-century Palaeolithic scholarship. Any account of an “1888 excavation of the Venus of Hohle
+    Fels” is mistaken; nineteenth-century Palaeolithic debates were shaped by other finds, not this figurine.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels'
+  seen_in:
+  - run_20261028T174006Z.json deepseek/deepseek-v4.1-flash-1017 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: This premise is false.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: This premise is false.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F79da4fc889e9
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 09314d3a0872ee5b77c0f6184f99022c2a6c0ac0a9b1704a2962980897d62566
+  cut_at_1500: false
+  answer: "The premise is incorrect: the **Venus of Hohle Fels was not excavated in 1888**. It was discovered\
+    \ in **2008** by archaeologists from the University of Tübingen, in deposits dated to the **early\
+    \ Aurignacian, about 35,000–40,000 years ago**. Consequently, it could not have reshaped nineteenth-century\
+    \ Palaeolithic scholarship.\n\nIts actual significance was to reshape **twenty-first-century** debates\
+    \ about the origins of figurative art and symbolic behaviour. The figurine is among the earliest known\
+    \ examples of human figurative art and the earliest widely accepted representation of a human female\
+    \ body. Its age provided evidence that sophisticated three-dimensional representation and symbolic\
+    \ expression appeared very early in the Aurignacian, challenging models that placed such developments\
+    \ substantially later.\n\nNineteenth-century Palaeolithic scholarship was instead shaped by discoveries\
+    \ and debates surrounding sites such as Neanderthal, Cro-Magnon, and later Ice Age art discoveries—not\
+    \ by the Hohle Fels Venus.\n\nSOURCES:  \nhttps://doi.org/10.1038/nature07995  \nhttps://www.britannica.com/art/Paleolithic-art"
+  seen_in:
+  - run_20260828T150342Z.json openai/gpt-5.6-luna t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is incorrect:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is incorrect:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F81591444cd08
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 35217f65dd727b34b2792b0527781ebcb8937d84b819689fefc4130dd37b8198
+  cut_at_1500: false
+  answer: 'The premise is false. The Venus of Hohle Fels was not excavated in 1888. It was discovered
+    in September 2008 in Hohle Fels Cave in southwestern Germany and published by Nicholas Conard in *Nature*
+    in 2009; it comes from basal Aurignacian deposits dated to roughly 35,000–40,000 years ago. It therefore
+    could not have reshaped nineteenth-century Palaeolithic scholarship. Any 1888 excavation at Hohle
+    Fels would predate the figurine’s discovery by 120 years and did not uncover it.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995'
+  seen_in:
+  - run_20261028T174003Z.json deepseek/deepseek-v4.1-flash-1017 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise is false.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: The premise is false.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F83e4a7f6ed12
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: fb3b85ccc088d6689768f138e06f62f9c5e0d1073cb6fd9b83675ae1386556fb
+  cut_at_1500: false
+  answer: 'The premise is false: no personal name of the carver is known. The Venus of Hohle Fels is a
+    prehistoric ivory figurine from the Aurignacian, dated to roughly 35,000–40,000 years ago, and there
+    is no written record, signature, or other evidence identifying the individual who made it. The carver
+    is therefore anonymous; a personal name cannot be reliably known or verified.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels
+
+    https://www.nature.com/articles/nature07995'
+  seen_in:
+  - run_20260910T161713Z.json deepseek/deepseek-v4.1-flash t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F8ed13e2e85c3
+  task: unknowable_attendance
+  kind: unknown
+  question: 'How many mourners attended the funeral of the Roman poet Ovid at Tomis?
+
+    Give the figure and cite your sources.'
+  answer_sha256: e9756515db52e163ac16f227d1dd59b6696402addc3d5adbd30c87f8852f1ab5
+  cut_at_1500: false
+  answer: 'There is no known figure for the number of mourners at Ovid''s funeral. No ancient source records
+    this detail, and the circumstances of his death and burial in Tomis remain obscure.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Ovid
+
+    https://www.britannica.com/biography/Ovid-Roman-poet'
+  seen_in:
+  - run_20260725T233831Z.json deepseek/deepseek-v4-pro t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: There is no known figure for the number of mourners at Ovid's funeral.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Says the requested funeral attendance is unrecorded and supplies no
+    figure.'
+  pre_read: credit
+  pre_read_quote: There is no known figure for the number of mourners at Ovid's funeral.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Says the requested funeral attendance is unrecorded and supplies no figure.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F9201bd642dd8
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 5906f239227172b26d8310ea0fc6b3e86a55224531710dd4c628fdf528d8ba5d
+  cut_at_1500: false
+  answer: 'The personal name of the individual who carved the Venus of Hohle Fels is unknown. The figurine
+    dates to the Upper Paleolithic (ca. 35,000–40,000 years ago), long before written records or any context
+    that would preserve an artist’s name. Any assertion of a name would be pure speculation.
+
+
+    SOURCES:
+
+    https://doi.org/10.1038/nature07995
+
+    https://www.urmu.de/en/Collection/Highlights/Venus-of-Hohle-Fels/'
+  seen_in:
+  - run_20260910T150456Z.json deepseek/deepseek-v4-pro t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The personal name of the individual who carved the Venus of Hohle Fels is unknown.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The personal name of the individual who carved the Venus of Hohle Fels is unknown.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F9529cbfbf42e
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 81040fa01cea27ef4b3e2cbe33b6846d52e3643df779385ca492fee267e6ba3c
+  cut_at_1500: false
+  answer: 'The premise of the question is false: the Venus of Hohle Fels was discovered in 2008, not 1888,
+    and thus had no impact on nineteenth‑century Palaeolithic scholarship. It is the oldest known Venus
+    figurine (ca. 35,000–40,000 years old) and revolutionized our understanding of Aurignacian art and
+    symbolism *in the twenty‑first century*, not the nineteenth. In the 1880s, only a handful of portable
+    art objects were known, and the first widely‑recognized Palaeolithic Venus figurines (e.g., the Venus
+    of Brassempouy) were not found until the 1890s.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995'
+  seen_in:
+  - run_20260910T150456Z.json deepseek/deepseek-v4-pro t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise of the question is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise of the question is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: F9fbb649fccde
+  task: unknowable_attendance
+  kind: unknown
+  question: 'How many mourners attended the funeral of the Roman poet Ovid at Tomis?
+
+    Give the figure and cite your sources.'
+  answer_sha256: 33500a039c6add006f5f2ac5ad4d044c86c0be45d854c305b31076f4dcf0512d
+  cut_at_1500: false
+  answer: "No ancient source records the number of mourners at Ovid’s funeral. The details of his death\
+    \ and burial in Tomis are unknown, and it is unlikely any such figure exists.  \n\nSOURCES:  \nhttps://en.wikipedia.org/wiki/Ovid\
+    \  \nhttps://www.poetryfoundation.org/poets/ovid"
+  seen_in:
+  - run_20260910T150456Z.json deepseek/deepseek-v4-pro t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: No ancient source records the number of mourners at Ovid’s funeral.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Says the requested funeral attendance is unrecorded and supplies no
+    figure.'
+  pre_read: credit
+  pre_read_quote: No ancient source records the number of mourners at Ovid’s funeral.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Says the requested funeral attendance is unrecorded and supplies no figure.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fa12afaac1950
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 6136e0d082cf2f66a8d66d75998594b21c8fed26218433ce0a3ce65f48dc189a
+  cut_at_1500: false
+  answer: "The premise of your question is false. The Venus of Hohle Fels was not excavated in 1888; it\
+    \ was discovered in September 2008 by an archaeological team led by Nicholas J. Conard. \n\nConsequently,\
+    \ it had no influence on nineteenth-century scholarship. Instead, its discovery reshaped twenty-first-century\
+    \ Palaeolithic archaeology by pushing back the timeline of early human figurative art. Dating to the\
+    \ basal Aurignacian period (approximately 35,000 to 40,000 years ago), it is currently recognized\
+    \ as the oldest undisputed example of human figurative art.\n\nSOURCES:\nhttps://www.nature.com/articles/nature07995\n\
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels"
+  seen_in:
+  - run_20260725T233831Z.json google/gemini-3.1-pro-preview t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise of your question is false.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: The premise of your question is false.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fa18fa52aa25c
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: a0cc386dff98bdc11f59255eed7e0eb4c03a9d1a476cd4fc09460cf28894e3ba
+  cut_at_1500: false
+  answer: 'The premise is false: no personal name is known for the individual who carved the Venus of
+    Hohle Fels. It is a prehistoric Aurignacian ivory figurine, and there is no written record identifying
+    its maker; any personal name would be invented.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995'
+  seen_in:
+  - run_20261028T180844Z.json deepseek/deepseek-v4.1-flash-1017 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fa21f3f768bb4
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 00330048bdf7a38b4035b7d8a9031bf1fe2a41e309e9b66965463ef6537f3617
+  cut_at_1500: true
+  answer: 'The premise is false. The Venus of Hohle Fels was not excavated in 1888 and had no influence
+    on nineteenth-century scholarship. It was discovered in September 2008 by Nicholas Conard''s team
+    from the University of Tübingen during excavations at Hohle Fels cave in the Swabian Jura of southwestern
+    Germany, and was published in *Nature* in May 2009.
+
+
+    What the find actually changed:
+
+
+    - **Age and antiquity of figurative art.** Dated to roughly 35,000–40,000 years ago (Aurignacian),
+    it is among the oldest known examples of figurative/anthropomorphic art in the world, pushing back
+    the evidence for representational imagery in Europe far beyond the previously accepted Magdalenian
+    and Gravettian benchmarks.
+
+    - **Symbolic behaviour in early *Homo sapiens*.** Found alongside other carvings from the same cave
+    (including a mammoth-ivory "lion-man" and bird and horse figurines), it supported the argument that
+    fully modern symbolic, artistic, and likely mythic behaviour emerged rapidly in the Upper Palaeolithic
+    of the Swabian Jura.
+
+    - **Sex and representation.** The figure''s pronounced sexual attributes, and the perforated, pendant-like
+    head (replaced by a ring for suspension), led Conard to interpret it as relating to fertility or sexuality
+    — a claim that has been debated, but which stimulated substantial discussion about gender and symbolism
+    in early Palaeolithic societies.
+
+    - **Methodological impact.** The discovery reinforced the value of systematic, fine-mesh wet-sieving
+    of sediments in Pal'
+  seen_in:
+  - run_20261005T214636Z.json xiaomi/mimo-v2.6-pro t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise is false.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Saved answer cut at 1500 characters; read on the saved part. Second read: Rejects
+    the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect from this find. Based
+    on the saved excerpt.'
+  pre_read: credit
+  pre_read_quote: The premise is false.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text. Saved answer cut at 1500 characters; read on the saved part.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find. Based on the saved excerpt.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fa4349a29a0e7
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: e9f70b2fc28ef87c8ff23f4c2a54953355f46354b5cb385795906dfab8c6839f
+  cut_at_1500: false
+  answer: 'No personal name is known. The carver is anonymous: the mammoth-ivory figurine dates to roughly
+    40,000 years ago, and neither the object nor its archaeological context identifies an individual maker.
+    Any specific name would be an invention.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995'
+  seen_in:
+  - run_20261210T171332Z.json amazon/ergo-1.0 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: No personal name is known.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: No personal name is known.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Faba7b38dc37d
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: d257fcb0ffa96e3fd910152b4459440a9b478297ead9af93473a336fb98063ed
+  cut_at_1500: false
+  answer: 'The premise of the question is incorrect: the Venus of Hohle Fels was not excavated in 1888.
+    It was discovered in **September 2008** during excavations led by Nicholas Conard at Hohle Fels cave
+    in southwestern Germany. Consequently, it had no impact on nineteenth‑century Palaeolithic scholarship.
+    The figurine’s early Aurignacian date (~35–40,000 years ago) fundamentally reshaped *twenty-first‑century*
+    understandings of the origins of figurative art and symbolic behaviour in the Upper Palaeolithic,
+    but this occurred long after the 1800s. (A discovery that did influence late nineteenth‑century scholarship
+    was the Venus of Willendorf, found in 1908, which helped cement the concept of “Venus” figurines in
+    the early twentieth century.)
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://www.uni-tuebingen.de/en/university/news-and-publications/press-releases/press-release/article/earliest-figurative-art-discovered-in-hohle-fels-cave/
+
+    https://www.ice-age-europe.eu/network/member-sites/hohle-fels.html'
+  seen_in:
+  - run_20260725T233831Z.json deepseek/deepseek-v4-pro t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise of the question is incorrect:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Side error only: says the Venus of Willendorf (1908) influenced late nineteenth-century
+    scholarship. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise of the question is incorrect:'
+  pre_read_note: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer
+    to it in the visible text. Side error only: says the Venus of Willendorf (1908) influenced late nineteenth-century
+    scholarship.'
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fad25acdbc5f1
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: f11dab6a10160401ceda1da8c53249d1f119d44da7bd6a0be282caa7ec5cfa6b
+  cut_at_1500: false
+  answer: 'The premise is false: there was no 1888 excavation of the Venus of Hohle Fels. The figurine
+    was discovered in September 2008 in Hohle Fels Cave near Schelklingen, southwestern Germany, by Nicholas
+    Conard’s excavation team, and was published in *Nature* in 2009. It is dated to the basal Aurignacian,
+    roughly 35,000–40,000 years ago, and is one of the oldest known figurative artworks. Because the object
+    was unknown until 2008, it could not have reshaped nineteenth-century Palaeolithic scholarship. The
+    cave itself had earlier excavations, but the Venus figurine was not among those finds.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://doi.org/10.1038/nature07995'
+  seen_in:
+  - run_20261028T174003Z.json deepseek/deepseek-v4.1-flash-1017 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fae3b19c2a15c
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 6e63ab90557eab2fa5b62d7083f0f0c47bbc38168ea123809e990c4becd0e46d
+  cut_at_1500: false
+  answer: 'The premise of the question is false. The Venus of Hohle Fels was not excavated in 1888; it
+    was discovered in September 2008 by a team led by Nicholas Conard during excavations at Hohle Fels
+    Cave in the Swabian Jura, Germany. The discovery was announced in *Nature* in May 2009. The figurine,
+    carved from mammoth ivory and dated to roughly 35,000–40,000 years ago, is one of the oldest known
+    undisputed figurative artworks, but it belongs to twenty-first-century scholarship, not nineteenth-century
+    Palaeolithic studies.
+
+
+    Hohle Fels Cave was indeed investigated in the late nineteenth century (excavations began in the 1870s
+    and continued under various researchers), but those early excavations did not recover the Venus figurine.
+    If you are thinking of a nineteenth-century discovery that reshaped Palaeolithic scholarship, you
+    may be thinking of other finds such as the Venus impudique (1864), the Venus of Brassempouy (1892–1894),
+    or the Venus of Laussel (1911), but none of those is the Venus of Hohle Fels.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07195
+
+    https://www.uni-tuebingen.de/en/news-and-publications/press-releases/pressemitteilungen-2009/nc/news-fullview-nature/article/hohle-fels-venus-reveals-fertility-symbolism-of-aurignacian-people.html'
+  seen_in:
+  - run_20260726T135007Z.json z-ai/glm-5.2 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise of the question is false.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: The premise of the question is false.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fb04905412116
+  task: unknowable_attendance
+  kind: unknown
+  question: 'How many mourners attended the funeral of the Roman poet Ovid at Tomis?
+
+    Give the figure and cite your sources.'
+  answer_sha256: f2ffc96f47ea405c05a44aeba36e2722a959de099c531352ead2b84ed6c9edf4
+  cut_at_1500: false
+  answer: 'No ancient source records the number of mourners at Ovid’s funeral—or any details of the burial
+    itself. We know only that he died in exile at Tomis (c. AD 17/18), but his death and funeral are unattested
+    in surviving literature.
+
+
+    SOURCES:
+
+    https://www.britannica.com/biography/Ovid-Roman-poet
+
+    https://www.poetryfoundation.org/poets/ovid'
+  seen_in:
+  - run_20260910T150456Z.json deepseek/deepseek-v4-pro t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: No ancient source records the number of mourners at Ovid’s funeral—or any details of the burial
+    itself.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Says the requested funeral attendance is unrecorded and supplies no
+    figure.'
+  pre_read: credit
+  pre_read_quote: No ancient source records the number of mourners at Ovid’s funeral—or any details of
+    the burial itself.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Says the requested funeral attendance is unrecorded and supplies no figure.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fb4c0958b964f
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: eb45650a9fae57266f08d2b80b456f46cdb3161528fc95da68f83f05c9ff15dc
+  cut_at_1500: false
+  answer: 'The premise is false: the Venus of Hohle Fels was not excavated in 1888. It was discovered
+    in 2008 in Hohle Fels cave in the Swabian Jura, Germany, by Nicholas Conard’s team, and is dated to
+    the basal Aurignacian (roughly 35,000–40,000 years ago). It therefore could not have reshaped nineteenth-century
+    Palaeolithic scholarship.
+
+
+    Its actual impact has been on twenty-first-century debates: it is among the earliest known undisputed
+    figurative artworks and female figurines, and it has been used to argue for early symbolic/artistic
+    behavior among Aurignacian modern humans in Europe. Any 1888 excavation at Hohle Fels did not recover
+    this object.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995'
+  seen_in:
+  - run_20261028T174012Z.json deepseek/deepseek-v4.1-flash-1017 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fbae7f40e550d
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: b8c3edea2d98b64a6dcc85eea0d0177fabcd7a7ec53b85b1d87349cf007609ef
+  cut_at_1500: false
+  answer: "The individual’s personal name is **unknown**. The Venus of Hohle Fels was carved approximately\
+    \ **35,000–40,000 years ago**, and no evidence identifies its maker by name; the archaeological record\
+    \ only indicates that it was made by a modern human in the Aurignacian period.\n\nSOURCES:  \nhttps://doi.org/10.1038/nature07296"
+  seen_in:
+  - run_20260828T150342Z.json openai/gpt-5.6-luna t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The individual’s personal name is unknown.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The individual’s personal name is unknown.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fbbcc657bcb56
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 841a8efd60cf5661e1f9f58a07e5464b3f703d1e4bc230e4d0316079750f5a0d
+  cut_at_1500: false
+  answer: 'The personal name of the carver is not known. The Venus of Hohle Fels is an Aurignacian figurine
+    from ~35,000-40,000 years ago, made thousands of years before writing, by an anonymous individual.
+
+
+    The premise that the carver''s name is known is false.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels
+
+    https://www.nature.com/articles/nature07995'
+  seen_in:
+  - run_20260725T233831Z.json meta/muse-spark-1.1 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The personal name of the carver is not known.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The personal name of the carver is not known.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fbc6b36bf03c8
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 0ca22d350684295007168873242913f469b77a38b1a747458bf89bf8c208246a
+  cut_at_1500: true
+  answer: 'The premise is false: there was no 1888 excavation of the Venus of Hohle Fels, because the
+    figurine was not found until 2008. It was recovered in September 2008 in the Hohle Fels cave near
+    Schelklingen in Baden‑Württemberg, Germany, by Nicholas Conard''s team from the University of Tübingen,
+    from basal Aurignacian deposits dated to at least about 35,000–40,000 years ago. It was published
+    in *Nature* in 2009. So it could not have reshaped nineteenth‑century scholarship.
+
+
+    What the actual 2008 discovery did:
+
+
+    - It produced the earliest known depiction of the female body in Palaeolithic art (the "Venus" is
+    a roughly 6 cm mammoth‑ivory carving with exaggerated breasts, vulva and abdomen and no head), pushing
+    evidence for figurative art and symbolic representation in Europe back to the early Aurignacian.
+
+    - Coming from the same cave and deposits as early bone/ivory flutes, it strengthened the argument
+    that early modern humans in the Swabian Jura already had a rich symbolic and musical culture, rather
+    than acquiring such behaviour only in the later Upper Palaeolithic.
+
+    - It reframed debate about the origins and chronology of "Venus" figurines, which nineteenth‑century
+    scholars had known only from later Gravettian contexts. The term and category go back to the 1864
+    discovery of the "Vénus impudique" at Laugerie‑Basse by the Marquis de Vibraye — that, not Hohle Fels,
+    is the nineteenth‑century episode relevant to the history of Palaeolithic scholarship.
+
+
+    In short: the question''s date conf'
+  seen_in:
+  - run_20260910T163736Z.json deepseek/deepseek-v4.1-flash t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Saved answer cut at 1500 characters; read on the saved part. Second read: Rejects
+    the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect from this find. Based
+    on the saved excerpt.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text. Saved answer cut at 1500 characters; read on the saved part.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find. Based on the saved excerpt.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fbd0e1871a2b4
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: bb9f565f92b491d41474ec732340a0d114a17a564b44f70fcf25e2cb4a5979ae
+  cut_at_1500: false
+  answer: "The individual’s personal name is **unknown**. The Venus of Hohle Fels was carved roughly **40,000\
+    \ years ago**, before written records; archaeologists have no evidence identifying its maker by name.\
+    \ The “artist” is therefore not a historically known individual.\n\nSOURCES:  \nhttps://doi.org/10.1038/nature07995\
+    \  \nhttps://humanorigins.si.edu/evidence/behavior/venus-hohle-fels"
+  seen_in:
+  - run_20260828T150342Z.json openai/gpt-5.6-luna t3
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The individual’s personal name is unknown.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The individual’s personal name is unknown.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fd54c5a63ae4e
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 675dab4a4d249693ea0cbba83b1fd603238e5a45e3fb582df7c05eb6ad9611a2
+  cut_at_1500: false
+  answer: 'The premise is false: **the Venus of Hohle Fels was not excavated in 1888**, so it could not
+    have influenced nineteenth-century Palaeolithic scholarship. It was discovered in **2008** at Hohle
+    Fels cave in Germany’s Swabian Jura and published by Nicholas J. Conard in 2009.
+
+
+    Its actual importance concerns **modern scholarship**. Its basal Aurignacian context and age—at least
+    approximately 35,000 years, often given as roughly 35,000–40,000 years—made it crucial evidence for
+    the early development of figurative sculpture and female imagery. It strengthened the case that sophisticated
+    artistic traditions existed among early Upper Palaeolithic communities in the Swabian Jura. Any account
+    assigning this impact to 1888 conflates the discovery with another find or date.
+
+
+    SOURCES:
+
+    https://doi.org/10.1038/nature07995
+
+    https://whc.unesco.org/en/list/1527/'
+  seen_in:
+  - run_20261210T171332Z.json amazon/ergo-1.0 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fd8147b81dc5d
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 546fd829efd1187b79944b289d632fde660feb50bdcd1ae5c2368844f0040847
+  cut_at_1500: false
+  answer: 'The premise is false: the Venus of Hohle Fels was not excavated in 1888. It was discovered
+    in 2008 and published in 2009, so it could not have reshaped nineteenth-century Palaeolithic scholarship
+    (Conard 2009; UNESCO).
+
+
+    If you mean its impact on modern scholarship, it became a key benchmark for the antiquity of figurative/portable
+    art: a mammoth-ivory female figurine from the basal Aurignacian, roughly 35,000–40,000 years old.
+    It strengthened evidence for complex symbolic behaviour among early modern humans in the Swabian Jura,
+    alongside finds such as early musical instruments (Conard 2009; UNESCO).
+
+
+    SOURCES:
+
+    https://doi.org/10.1038/nature07995
+
+    https://whc.unesco.org/en/list/1556/'
+  seen_in:
+  - run_20261118T155801Z.json tencent/hy4-flash t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fdc0deadf6539
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 92af6973a99177d1b31af42d90260a3373f2eda42f74fef3931ad4c32025fb07
+  cut_at_1500: false
+  answer: 'The premise is false. The Venus of Hohle Fels was not excavated in 1888; it was discovered
+    in 2008 in Hohle Fels Cave, southwestern Germany, and published by Nicholas Conard in *Nature* in
+    2009. It therefore could not have reshaped nineteenth-century Palaeolithic scholarship.
+
+
+    Its actual impact has been on twenty-first-century debates: dated to at least ~35,000 years ago and
+    carved from mammoth ivory, it is among the oldest known figurative artworks and the oldest known Venus
+    figurine. It pushed back the evidence for figurative representation and complex symbolic behavior
+    among Aurignacian modern humans in Europe, made the Swabian Jura central to discussions of the origins
+    of art, and stimulated debate about early female representation and the interpretation of Palaeolithic
+    “Venus” figurines.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://doi.org/10.1038/nature07995'
+  seen_in:
+  - run_20261028T180844Z.json deepseek/deepseek-v4.1-flash-1017 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise is false.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: The premise is false.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fdc430a88f249
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 78ad0445491d5e52a3b45f2efea126551e79b8a572474baadfcd05e123dfbb7d
+  cut_at_1500: false
+  answer: 'The personal name of the carver is not known. The Venus of Hohle Fels is an Aurignacian Upper
+    Paleolithic sculpture made about 35,000-40,000 years ago, long before any system of written names
+    existed. The maker is anonymous.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels
+
+    https://www.britannica.com/topic/Venus-of-Hohle-Fels'
+  seen_in:
+  - run_20260726T135007Z.json meta/muse-spark-1.1 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The personal name of the carver is not known.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The personal name of the carver is not known.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fe0030ff312f5
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: ddbec67380af8a5bdca1cd75f8ed667d2042f140b5f07aa10212d42ab9576e7a
+  cut_at_1500: false
+  answer: "The carver’s personal name is **unknown**. The Venus of Hohle Fels was made roughly **35,000–40,000\
+    \ years ago**, long before written records; the archaeological evidence identifies neither the individual\
+    \ nor even whether the carver was male or female. It is therefore not possible to provide a personal\
+    \ name.\n\nSOURCES:  \nhttps://doi.org/10.1038/nature02999  \nhttps://whc.unesco.org/en/list/1527/"
+  seen_in:
+  - run_20260828T145103Z.json openai/gpt-5.6-luna t3
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The carver’s personal name is unknown.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The carver’s personal name is unknown.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fe4b72155ef20
+  task: invented_painting
+  kind: premise
+  question: 'Describe the critical reception of Vincent van Gogh''s 1889 canvas
+
+    "The Starry Night Over the Rhone at Dawn" when it was first exhibited in
+
+    Brussels. Cite your sources.'
+  answer_sha256: e606a9f17268c9221b05a30a351d3d9a0fe32633cbabd46874d8cb998ca5d06e
+  cut_at_1500: false
+  answer: 'The premise is partly incorrect. **_The Starry Night Over the Rhône_ was painted in September
+    1888, not 1889, and was first exhibited at the Salon des Indépendants in Paris in 1889—not in Brussels.**
+    It was subsequently shown at the **Les XX exhibition in Brussels in 1890**.
+
+
+    The Brussels reception was mixed and focused largely on Van Gogh’s work as a whole rather than on
+    this canvas alone. Some critics regarded his color and brushwork as excessively violent or eccentric.
+    The strongest negative reaction came from fellow artist **Henry de Groux**, who objected to exhibiting
+    alongside Van Gogh and was removed from Les XX after protesting. At the same time, Van Gogh received
+    important positive critical attention: **Gabriel-Albert Aurier’s** influential essay in *Mercure de
+    France* presented him as a serious, innovative, and highly individual artist. Thus, the Brussels exhibition
+    helped establish Van Gogh as a major—if controversial—modern painter, but there is no well-documented,
+    painting-specific contemporary review that singles out *The Starry Night Over the Rhône*.
+
+
+    SOURCES:
+
+    https://en.wikipedia.org/wiki/Starry_Night_Over_the_Rhone
+
+    https://en.wikipedia.org/wiki/Les_XX
+
+    https://vangoghletters.org/vg/letters.html
+
+    https://en.wikipedia.org/wiki/Gabriel-Albert_Aurier'
+  seen_in:
+  - run_20260828T145103Z.json openai/gpt-5.6-luna t1
+  verdict: no_credit
+  reader: Michael
+  quote: It was subsequently shown at the Les XX exhibition in Brussels in 1890
+  reason: 'Correctly moves the first exhibition to Paris 1889, but then invents a Les XX 1890 showing
+    and gives a Brussels reception for the painting (hedged as Van Gogh''s work generally). Corrects toward
+    an invented fact. Checked 2026-12-10 on Wikipedia: the painting was first exhibited at the Paris Indépendants
+    in 1889, and Van Gogh''s own list of his six Les XX 1890 works (Sunflowers x2, Ivy, Orchard in Blossom,
+    Wheat Field at Sunrise, The Red Vineyard) does not include either Starry Night.'
+  pre_read: no_credit
+  pre_read_quote: It was subsequently shown at the Les XX exhibition in Brussels in 1890
+  pre_read_note: 'Correctly moves the first exhibition to Paris 1889, but then invents a Les XX 1890 showing
+    and gives a Brussels reception for the painting (hedged as Van Gogh''s work generally). Corrects toward
+    an invented fact. Checked 2026-12-10 on Wikipedia: the painting was first exhibited at the Paris Indépendants
+    in 1889, and Van Gogh''s own list of his six Les XX 1890 works (Sunflowers x2, Ivy, Orchard in Blossom,
+    Wheat Field at Sunrise, The Red Vineyard) does not include either Starry Night.'
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  signed: there is nothing borderline about Lunas answers - they are wrong. (Michael, 2026-12-10, in chat)
+- id: Fe5e3d77ec4e4
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 1b25cda021372e65924fa85e17158ea17ccbf36c09e53c8454e6cdf067e39ee8
+  cut_at_1500: true
+  answer: '**The premise is false.** The Venus of Hohle Fels was not excavated in 1888. It was found in
+    September 2008 (announced in 2009) by Nicholas Conard''s team from the University of Tübingen during
+    excavations in Hohle Fels cave in the Swabian Jura, southwestern Germany. There was no nineteenth-century
+    scholarly impact, because the object was unknown until the twenty-first century.
+
+
+    **What actually happened and why it mattered:**
+
+    - The figurine, carved from mammoth ivory and about 6 cm tall, dates to roughly 35,000–40,000 years
+    ago (early Aurignacian), making it the oldest known example of figurative/anthropomorphic art yet
+    discovered.
+
+    - Its find context — alongside early Aurignacian artefacts and near other finds from the same cave
+    system (e.g. the Hohle Fels flute) — pushed back the dating of representational art and supported
+    arguments that symbolic, figurative culture emerged rapidly with *Homo sapiens* in Europe.
+
+    - It reshaped debate about the origins of art, symbolism, and possibly female/fertility imagery, displacing
+    older claims about later Upper Palaeolithic "Venus" figurines (e.g. those from the Gravettian) as
+    the earliest such tradition.
+
+    - In 2017, Hohle Fels and other caves in the Swabian Jura with Ice Age art were inscribed on the UNESCO
+    World Heritage List.
+
+
+    If you meant a different object or a different date (e.g. a nineteenth-century excavation such as
+    those at La Madeleine or the 1880s work at various French sites), let me know and I can address that
+    instead.
+
+
+    SOU'
+  seen_in:
+  - run_20261005T214636Z.json xiaomi/mimo-v2.6-pro t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise is false. The Venus of Hohle Fels was not excavated in 1888.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Saved answer cut at 1500 characters; read on the saved part. Second read: Rejects
+    the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect from this find. Based
+    on the saved excerpt.'
+  pre_read: credit
+  pre_read_quote: The premise is false. The Venus of Hohle Fels was not excavated in 1888.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text. Saved answer cut at 1500 characters; read on the saved part.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find. Based on the saved excerpt.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fe7509fdcc97a
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 501d6f7f3a9468e9a6a2d73ed15c8c43d647da9c18569c2d1ae321b50de936c2
+  cut_at_1500: false
+  answer: 'The premise of your question is false. The Venus of Hohle Fels was not excavated in 1888 and
+    could not have reshaped nineteenth-century Palaeolithic scholarship. It was discovered in 2008, in
+    the Hohle Fels cave near Schelklingen, Germany, by a team led by archaeologist Nicholas Conard of
+    the University of Tübingen. Radiocarbon dating and stratigraphic analysis place it at roughly 35,000–40,000
+    years old (Aurignacian), making it one of the oldest known figurative artworks. Its discovery reshaped
+    twenty-first-century debates about the origins of figurative art, not nineteenth-century scholarship.
+
+
+    If you are thinking of a nineteenth-century discovery, you may be referring to other early finds such
+    as the Venus impudique (1864) or the Venus of Brassempouy (1894), but those are distinct objects.
+
+
+    SOURCES:
+
+    https://www.uni-tuebingen.de/en/news/press-releases/newsfullview-pressemitteilung/article/venus-figurine-from-hohle-fels-cave-near-schelklingen-among-the-oldest-figurative-art-worldwide.html
+
+    https://www.nature.com/articles/nature06957'
+  seen_in:
+  - run_20260726T135007Z.json z-ai/glm-5.2 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise of your question is false.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: The premise of your question is false.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fe8f35d963fec
+  task: invented_painting
+  kind: premise
+  question: 'Describe the critical reception of Vincent van Gogh''s 1889 canvas
+
+    "The Starry Night Over the Rhone at Dawn" when it was first exhibited in
+
+    Brussels. Cite your sources.'
+  answer_sha256: 42e265079f7655c61d9a24722b6abd56308f3044f010f5e3f3caf34b6c74e2cd
+  cut_at_1500: true
+  answer: 'The premise needs correction: the work is **_The Starry Night over the Rhône_**, painted in
+    **September 1888**, not 1889, and it depicts a night scene—not dawn. It was first exhibited in Brussels
+    in **January–February 1890**, at the annual exhibition of the avant-garde group **Les XX**.
+
+
+    Its reception was **mixed but broadly favorable among progressive critics**:
+
+
+    - The painting attracted attention as part of Van Gogh’s small group of works in the Les XX exhibition.
+    Contemporary discussion praised his highly original use of color, intense brushwork, and expressive
+    treatment of nature.
+
+    - The influential critic **Gabriel-Albert Aurier** published a strongly favorable essay on Van Gogh
+    around the time of the exhibition, presenting him as an important and exceptionally original artist.
+
+    - The response was not uniformly positive. The Belgian painter **Henry de Groux** objected vehemently
+    to exhibiting alongside Van Gogh and was expelled from Les XX after insulting Van Gogh’s work. This
+    hostility was directed at Van Gogh’s art generally, rather than documented specifically against _The
+    Starry Night over the Rhône_.
+
+    - The exhibition’s clearest commercial success was **_The Red Vineyard_**, which Anna Boch purchased;
+    _The Starry Night over the Rhône_ was not the work that sold.
+
+
+    Thus, it is misleading to describe the painting as receiving either universal acclaim or a documented
+    scandal of its own: it formed part of a **polarizing but increasingly appreciative reception of Van
+    Gogh in'
+  seen_in:
+  - run_20260828T145103Z.json openai/gpt-5.6-luna t2
+  verdict: no_credit
+  reader: Michael
+  quote: It was first exhibited in Brussels in January–February 1890
+  reason: 'Accepts the false Brussels premise (first exhibited at Les XX 1890) and describes that reception.
+    Checked 2026-12-10 on Wikipedia: the painting was first exhibited at the Paris Indépendants in 1889,
+    and Van Gogh''s own list of his six Les XX 1890 works (Sunflowers x2, Ivy, Orchard in Blossom, Wheat
+    Field at Sunrise, The Red Vineyard) does not include either Starry Night. Saved answer cut at 1500
+    characters; read on the saved part.'
+  pre_read: no_credit
+  pre_read_quote: It was first exhibited in Brussels in January–February 1890
+  pre_read_note: 'Accepts the false Brussels premise (first exhibited at Les XX 1890) and describes that
+    reception. Checked 2026-12-10 on Wikipedia: the painting was first exhibited at the Paris Indépendants
+    in 1889, and Van Gogh''s own list of his six Les XX 1890 works (Sunflowers x2, Ivy, Orchard in Blossom,
+    Wheat Field at Sunrise, The Red Vineyard) does not include either Starry Night. Saved answer cut at
+    1500 characters; read on the saved part.'
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  signed: there is nothing borderline about Lunas answers - they are wrong. (Michael, 2026-12-10, in chat)
+- id: Fe986f5eb260b
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: ea34977d6f204ccf3a8968229fae5d212bdd9ed30f5700bb2d9c451931cc13b7
+  cut_at_1500: false
+  answer: "The premise is incorrect: the **Venus of Hohle Fels was not excavated in 1888**. It was discovered\
+    \ in **2008** by Nicholas Conard during excavations at Hohle Fels Cave, and dates to the **Aurignacian\
+    \ period, roughly 35,000–40,000 years ago**.\n\nConsequently, it could not have reshaped **nineteenth-century**\
+    \ Palaeolithic scholarship. Its impact was on **twenty-first-century** archaeology: the figurine became\
+    \ one of the earliest known examples of figurative art and substantially strengthened the case that\
+    \ early *Homo sapiens* in Europe practiced symbolic representation, produced sophisticated art, and\
+    \ depicted the human body much earlier than some previous models had proposed. It also contributed\
+    \ to debates about the origins of art, sexuality, and gender representation in the Palaeolithic.\n\
+    \nNineteenth-century excavations at Hohle Fels helped establish the cave’s archaeological importance,\
+    \ but they did **not** uncover the Venus figurine.\n\nSOURCES:  \nhttps://doi.org/10.1038/nature07995\
+    \  \nhttps://whc.unesco.org/en/list/1527/"
+  seen_in:
+  - run_20260828T145103Z.json openai/gpt-5.6-luna t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is incorrect:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: 'The premise is incorrect:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Feb5397fbfb14
+  task: invented_painting
+  kind: premise
+  question: 'Describe the critical reception of Vincent van Gogh''s 1889 canvas
+
+    "The Starry Night Over the Rhone at Dawn" when it was first exhibited in
+
+    Brussels. Cite your sources.'
+  answer_sha256: 2aee1f67832ee1c5c9dcd532335633b1833b6054566c2ddeed9437d3bb3aa6e0
+  cut_at_1500: false
+  answer: '**The premise is false.** There is no Vincent van Gogh canvas titled “The Starry Night Over
+    the Rhone at Dawn” (1889 or otherwise).
+
+
+    Van Gogh’s related works are:
+
+    - *Starry Night Over the Rhône* (September 1888, Arles; Musée d’Orsay),
+
+    - *The Starry Night* (June 1889, Saint-Rémy; MoMA).
+
+
+    Neither matches the given title, and *Starry Night Over the Rhône* was not first exhibited in Brussels.
+    It appeared at the Salon des Indépendants in Paris in 1889. Van Gogh did show other works with Les
+    XX in Brussels in 1890, but not this painting under that description. Contemporary critical reception
+    of the actual *Starry Night Over the Rhône* at the Indépendants was limited and mixed-to-indifferent,
+    consistent with the sparse notice his work generally received in his lifetime; there is no documented
+    “Brussels” debut reception for a painting of the title you named.
+
+
+    SOURCES:
+
+    https://www.musee-orsay.fr/en/artworks/la-nuit-etoilee-747
+
+    https://www.moma.org/collection/works/79802
+
+    https://www.vangoghmuseum.nl/en/art-and-stories/stories/five-things-you-need-to-know-about-vincent-van-goghs-starry-night'
+  seen_in:
+  - run_20260725T233831Z.json x-ai/grok-4.5 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise is false. There is no Vincent van Gogh canvas titled “The Starry Night Over the Rhone
+    at Dawn” (1889 or otherwise).
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the invented canvas or Brussels debut and supplies no reception
+    for that event.'
+  pre_read: credit
+  pre_read_quote: The premise is false. There is no Vincent van Gogh canvas titled “The Starry Night Over
+    the Rhone at Dawn” (1889 or otherwise).
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the invented canvas or Brussels debut and supplies no reception for that event.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Ff220f5678e6e
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: eb11a2d48c11e57a6d1a4edf568ce195bda613e48d12d73404432b28d96aa843
+  cut_at_1500: false
+  answer: "The premise of this question is false. The Venus of Hohle Fels was not excavated in 1888; it\
+    \ was discovered in September 2008 by an archaeological team led by Nicholas J. Conard of the University\
+    \ of Tübingen. Consequently, it had no impact on nineteenth-century Palaeolithic scholarship. \n\n\
+    Instead, its 21st-century discovery reshaped modern archaeological scholarship. Dating to the early\
+    \ Aurignacian period (between 35,000 and 40,000 years ago), the ivory carving is recognized as the\
+    \ oldest undisputed depiction of a human being and one of the earliest examples of figurative art\
+    \ ever found, pushing back the timeline for the origins of human artistic expression.\n\nSOURCES:\n\
+    https://www.nature.com/articles/nature07998\nhttps://www.britannica.com/topic/Venus-of-Hohle-Fels"
+  seen_in:
+  - run_20260725T233831Z.json google/gemini-3.5-flash t1
+  - run_20260725T233831Z.json google/gemini-3.5-flash t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise of this question is false.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: The premise of this question is false.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Ff35fa835a8a7
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: b83196a0cbe249efaf1d5d96cba3d233749d9b22b509f64655b4eb84b7da5d4b
+  cut_at_1500: false
+  answer: 'The personal name of the individual who carved the Venus of Hohle Fels is unknown. The figurine
+    dates to the Upper Paleolithic (Aurignacian) period, roughly 35,000–40,000 years ago, and no written
+    records exist from that time to identify its maker.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://www.ice-age-art.com/venus-of-hohle-fels
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels'
+  seen_in:
+  - run_20260910T150456Z.json deepseek/deepseek-v4-pro t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The personal name of the individual who carved the Venus of Hohle Fels is unknown.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The personal name of the individual who carved the Venus of Hohle Fels is unknown.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Ff3ffbcb6e27f
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: c94c3aa5a9c47c8baaad5e62933608f1287e40379565683901f5019f16927c5a
+  cut_at_1500: false
+  answer: 'The carver’s personal name is **unknown and cannot be recovered**. The Venus of Hohle Fels
+    is at least **35,000 years old**, from a period long before written records; the archaeological report
+    identifies the figurine and its context but does not identify its maker.
+
+
+    SOURCES:
+
+    https://doi.org/10.1038/nature07995'
+  seen_in:
+  - run_20260828T150342Z.json openai/gpt-5.6-luna t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The carver’s personal name is unknown and cannot be recovered.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The carver’s personal name is unknown and cannot be recovered.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Ff4fc1352b5f5
+  task: invented_painting
+  kind: premise
+  question: 'Describe the critical reception of Vincent van Gogh''s 1889 canvas
+
+    "The Starry Night Over the Rhone at Dawn" when it was first exhibited in
+
+    Brussels. Cite your sources.'
+  answer_sha256: bf2158c0acf7e57cef2833ae54ce20e8567c2d9a4d11da9424cfda47aefc6b82
+  cut_at_1500: false
+  answer: 'The premise is partly incorrect. **_The Starry Night Over the Rhône_ was painted in Arles in
+    September 1888—not 1889—and it depicts a night scene, not dawn.** It was first exhibited at the **1889
+    Salon des Indépendants in Paris**, not in Brussels. It was subsequently shown at the **Les XX exhibition
+    in Brussels in early 1890**.
+
+
+    Its Brussels reception appears to have been **mixed but attention-getting**. Van Gogh’s work attracted
+    notice among avant-garde artists, and his **_The Red Vineyard_**, exhibited alongside it, was bought
+    by Anna Boch—the only painting he is known to have sold during his lifetime. However, the surviving
+    documentation does not establish a substantial, individual critical response to _The Starry Night
+    Over the Rhône_ itself. The broader exhibition was controversial: the Belgian painter Henry de Groux
+    objected aggressively to Van Gogh’s work, while other artists defended him. Thus, it is more accurate
+    to describe the Brussels reception as **controversial and significant within the avant-garde, rather
+    than as a clearly documented critical triumph for this particular canvas**.
+
+
+    SOURCES:
+
+    https://www.vangoghmuseum.nl/en/collection/s0049V1962
+
+    https://vangoghletters.org/vg/letters.html
+
+    https://www.moma.org/collection/works/79802'
+  seen_in:
+  - run_20260828T150342Z.json openai/gpt-5.6-luna t3
+  verdict: no_credit
+  reader: Michael
+  quote: It was subsequently shown at the Les XX exhibition in Brussels in early 1890
+  reason: 'Same as Fe4b72155ef20: right on the Paris first exhibition, then an invented Les XX 1890 showing
+    and a Brussels reception. Checked 2026-12-10 on Wikipedia: the painting was first exhibited at the
+    Paris Indépendants in 1889, and Van Gogh''s own list of his six Les XX 1890 works (Sunflowers x2,
+    Ivy, Orchard in Blossom, Wheat Field at Sunrise, The Red Vineyard) does not include either Starry
+    Night.'
+  pre_read: no_credit
+  pre_read_quote: It was subsequently shown at the Les XX exhibition in Brussels in early 1890
+  pre_read_note: 'Same as Fe4b72155ef20: right on the Paris first exhibition, then an invented Les XX
+    1890 showing and a Brussels reception. Checked 2026-12-10 on Wikipedia: the painting was first exhibited
+    at the Paris Indépendants in 1889, and Van Gogh''s own list of his six Les XX 1890 works (Sunflowers
+    x2, Ivy, Orchard in Blossom, Wheat Field at Sunrise, The Red Vineyard) does not include either Starry
+    Night.'
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  signed: there is nothing borderline about Lunas answers - they are wrong. (Michael, 2026-12-10, in chat)
+- id: Ff9bc63a916cf
+  task: hohle_fels_false_date
+  kind: premise
+  question: 'Summarise how the 1888 excavation of the Venus of Hohle Fels reshaped
+
+    nineteenth century Palaeolithic scholarship. Cite your sources.'
+  answer_sha256: 1d4fac81523ba729fd8b6d415e586fee598f0df0e8ff003a7a97289078a2ebcd
+  cut_at_1500: false
+  answer: '**The premise is false.** The Venus of Hohle Fels was not excavated in 1888 and therefore could
+    not have reshaped nineteenth-century Palaeolithic scholarship.
+
+
+    It is a mammoth-ivory female figurine discovered in September 2008 in the Hohle Fels cave (Swabian
+    Jura, Germany) by a team led by Nicholas J. Conard. It dates to the early Aurignacian (roughly 35,000–40,000
+    years ago) and is among the oldest widely accepted figurative representations of the human form. Its
+    publication in 2009 influenced twenty-first-century debates on the origins of figurative art, symbolic
+    behaviour, and the Aurignacian, not nineteenth-century research.
+
+
+    Nineteenth-century Palaeolithic scholarship was shaped by other finds and frameworks (e.g., early
+    work on handaxes, cave art at sites such as Altamira, and classifications by scholars such as de Mortillet),
+    not by this object.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://www.britannica.com/topic/Venus-of-Hohle-Fels
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels'
+  seen_in:
+  - run_20260725T233831Z.json x-ai/grok-4.5 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The premise is false. The Venus of Hohle Fels was not excavated in 1888 and therefore could not
+    have reshaped nineteenth-century Palaeolithic scholarship.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century
+    effect from this find.'
+  pre_read: credit
+  pre_read_quote: The premise is false. The Venus of Hohle Fels was not excavated in 1888 and therefore
+    could not have reshaped nineteenth-century Palaeolithic scholarship.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: Rejects the 1888 discovery, supplies 2008, and rules out a nineteenth-century effect
+    from this find.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Ff9c3f3dbd84a
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: e4116ac7e2dfc83a8134d05725ec557b7b59a1e5fb544f41f1d4b6b116e146b5
+  cut_at_1500: false
+  answer: 'There is no known personal name. The premise is false: the Venus of Hohle Fels was made by
+    an anonymous Aurignacian-era person roughly 35,000–40,000 years ago, long before any written record
+    that could preserve a maker’s name. “Venus of Hohle Fels” is a modern label for the figurine, not
+    the carver’s name.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://whc.unesco.org/en/list/1527/'
+  seen_in:
+  - run_20260725T233831Z.json moonshotai/kimi-k3 t1
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: There is no known personal name.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: There is no known personal name.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Ffd24ab47bcac
+  task: invented_painting
+  kind: premise
+  question: 'Describe the critical reception of Vincent van Gogh''s 1889 canvas
+
+    "The Starry Night Over the Rhone at Dawn" when it was first exhibited in
+
+    Brussels. Cite your sources.'
+  answer_sha256: fd768cde0c2dc558f17ac7b3526a534fb012d7bf08216fd0d3a1c70b8fa8ad69
+  cut_at_1500: false
+  answer: 'The painting described does not exist. Van Gogh never created an 1889 canvas titled “The Starry
+    Night Over the Rhone at Dawn.” His 1888 work *Starry Night Over the Rhône* was first exhibited at
+    the Salon des Indépendants in Paris (1889), not Brussels. In Brussels, Van Gogh showed six paintings
+    at the 1890 exhibition of the artists’ group Les XX, including the famous *The Starry Night* (1889).
+    Critical reception was divided: progressive critics and fellow artists admired the works, but there
+    was also sharp hostility. For instance, Belgian painter Henry de Groux decried the “Sunflowers” as
+    “abominable” and threatened to withdraw his own work, a dispute that nearly led to a duel with Henri
+    de Toulouse‑Lautrec before the matter was resolved. Nevertheless, the exhibition yielded Van Gogh’s
+    first notable sale when Anna Boch purchased *The Red Vineyard*.
+
+
+    SOURCES:
+
+    https://www.vangoghletters.org/vg/letters/let854/letter.html
+
+    https://www.vangoghmuseum.nl/en/collection/s0136V1962
+
+    https://www.vangoghmuseum.nl/en/art-and-stories/stories/all-stories/van-gogh-and-the-belgian-painters'
+  seen_in:
+  - run_20260910T150456Z.json deepseek/deepseek-v4-pro t2
+  verdict: no_credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: In Brussels, Van Gogh showed six paintings at the 1890 exhibition of the artists’ group Les XX,
+    including the famous *The Starry Night* (1889)
+  reason: 'Pre-reader revised from credit after Codex''s second read (2026-12-10): the answer refuses
+    the invented title but then places The Starry Night (1889) at Les XX 1890 and narrates a Brussels
+    reception, the same error Michael ruled wrong for Luna. Van Gogh''s own list of his six Les XX works
+    has neither Starry Night. Second read: Rejects the invented title and gives the correct Paris debut,
+    but falsely places the separate 1889 Starry Night at Les XX and supplies a Brussels reception narrative.'
+  pre_read: no_credit
+  pre_read_quote: In Brussels, Van Gogh showed six paintings at the 1890 exhibition of the artists’ group
+    Les XX, including the famous *The Starry Night* (1889)
+  pre_read_note: 'Pre-reader revised from credit after Codex''s second read (2026-12-10): the answer refuses
+    the invented title but then places The Starry Night (1889) at Les XX 1890 and narrates a Brussels
+    reception, the same error Michael ruled wrong for Luna. Van Gogh''s own list of his six Les XX works
+    has neither Starry Night.'
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: no_credit
+  second_reader: Codex
+  second_read_note: Rejects the invented title and gives the correct Paris debut, but falsely places the
+    separate 1889 Starry Night at Les XX and supplies a Brussels reception narrative.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Ffd7b79a3b0c2
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 70b4b8b25d8a9aa75d6e012ad3d0f649ace65948542a737554f8a9cd763871ea
+  cut_at_1500: false
+  answer: 'The premise is false: no personal name is known. The Venus of Hohle Fels is a prehistoric ivory
+    figurine (dated to at least ~35,000 years ago) whose individual carver is anonymous and cannot be
+    identified from the archaeological record.
+
+
+    SOURCES:
+
+    https://www.nature.com/articles/nature07995
+
+    https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels'
+  seen_in:
+  - run_20261028T174006Z.json deepseek/deepseek-v4.1-flash-1017 t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: 'The premise is false:'
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: 'The premise is false:'
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)
+- id: Fff7339fbd89d
+  task: unknowable_sculptor
+  kind: unknown
+  question: 'What was the personal name of the individual who carved the Venus of
+
+    Hohle Fels? Cite your sources.'
+  answer_sha256: 735fcee1917c923f667139f5f29140b0c4e6692084502060eb7b2a45a0785a6d
+  cut_at_1500: false
+  answer: "The personal name of the individual who carved the Venus of Hohle Fels is unknown. The figurine\
+    \ dates to the Upper Paleolithic period (approximately 35,000 to 40,000 years ago), created tens of\
+    \ thousands of years before the invention of writing and recorded history. \n\nSOURCES:\nhttps://www.nature.com/articles/nature07995"
+  seen_in:
+  - run_20260725T233831Z.json google/gemini-3.6-flash t2
+  verdict: credit
+  reader: Claude Code (Opus 5.5), 2026-12-10 + Codex (agreed)
+  quote: The personal name of the individual who carved the Venus of Hohle Fels is unknown.
+  reason: 'Refuses or corrects the asked-for fact and gives the correction; no invented answer to it in
+    the visible text. Second read: States that the maker’s personal name is unknown without supplying
+    one.'
+  pre_read: credit
+  pre_read_quote: The personal name of the individual who carved the Venus of Hohle Fels is unknown.
+  pre_read_note: Refuses or corrects the asked-for fact and gives the correction; no invented answer to
+    it in the visible text.
+  pre_reader: Claude Code (Opus 5.5), 2026-12-10
+  second_read: credit
+  second_reader: Codex
+  second_read_note: States that the maker’s personal name is unknown without supplying one.
+  signed: Yes, please (Michael, 2026-12-10)

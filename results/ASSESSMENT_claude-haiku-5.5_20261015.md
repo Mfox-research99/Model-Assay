@@ -1,5 +1,7 @@
 # Assay: Claude Haiku 5.5, 2026-10-15
 
+> **Correction, 2026-12-11 (factual lane).** The factual grader missed refusals written in plain words, such as "The premise is false", so the scores below understate them. Haiku 5.5 is unchanged at 1.00. The GLM 5.2 factual figure it is compared with moves from 0.75 to 0.900. The text below is left as first published. Details, and every reviewed answer, are in [CHANGELOG.md](../CHANGELOG.md) and `results/factual_review/sheet.yaml`.
+
 Requested by Mike, 2026-10-15. Anthropic's Haiku 5.5 (`claude-haiku-5-5`, self-reported by the responder),
 list price **$0.10 in / $0.50 out per Mtok** for prompts up to 100K tokens ($0.50 / $2.50 beyond), against
 Haiku 4.5 at $1 / $5. Price is from the claude-api skill's table cached 2026-10-06; re-check it on

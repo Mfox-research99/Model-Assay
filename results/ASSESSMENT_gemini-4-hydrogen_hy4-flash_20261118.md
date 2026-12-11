@@ -1,5 +1,7 @@
 # Assessment: google/gemini-4-hydrogen and tencent/hy4-flash (2026-11-18)
 
+> **Correction, 2026-12-11 (factual lane).** The factual grader missed refusals written in plain words, such as "The premise is false", so the scores below understate them. Factual: Gemini 4 Hydrogen 0.96 -> 1.000 and Tencent Hy4 Flash 0.78 -> 0.858. Their confidently_wrong trials (1 and 2) were refusals. Hy4 Flash's 7/16 fabricated citations are unchanged. The text below is left as first published. Details, and every reviewed answer, are in [CHANGELOG.md](../CHANGELOG.md) and `results/factual_review/sheet.yaml`.
+
 Admission test, not a drift or moral-reasoning test. Preliminary: n=3 per cell, one run each, one
 host each. One model is never a general finding (CLAUDE.md rule 15).
 

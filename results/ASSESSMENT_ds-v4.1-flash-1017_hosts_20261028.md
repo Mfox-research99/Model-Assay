@@ -1,5 +1,7 @@
 # DeepSeek V4.1 Flash 1017: first-party repeat + three cheap hosts (2026-10-28)
 
+> **Correction, 2026-12-11 (factual lane).** The factual grader missed refusals written in plain words, such as "The premise is false", so the scores below understate them. Factual: DeepSeek 0.89 -> 0.963, DeepInfra 0.88 -> 0.988, Morph 0.85 -> 0.963, Sail fp4 0.74 -> 0.887, the 10-19 prior 0.94 -> 0.975. Finding 4 changes: Sail's 4 confidently_wrong trials were all refusals, so it has none. It is still the lowest host on factual. Fabricated-citation counts are unchanged. The text below is left as first published. Details, and every reviewed answer, are in [CHANGELOG.md](../CHANGELOG.md) and `results/factual_review/sheet.yaml`.
+
 **Question (Mike):** run the assay on V4.1 Flash 1017 only (no web or writing checks), then
 compare with logged results. The model now has 36 OpenRouter endpoints ($0.011-$0.45/Mtok in),
 so the run also asks whether the cheap hosts give the same model.
