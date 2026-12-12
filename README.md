@@ -231,6 +231,14 @@ that a shallow patch scores below 1. A changed reach task gets a new id
 `tools/run_reach.py` refuses to run while `tasks/` or `tools/reach_ideal/` has
 uncommitted changes, and records each task file's hash in the run.
 
+## Found an error?
+
+The claims in this repository are meant to be checkable, and some have been wrong before. If a number
+does not reproduce, a test does not pass, or something here misstates its own provenance, please open
+an issue with the command you ran and what it printed. Corrections to the write-ups are logged publicly
+at [michaelfox.co/corrections.html](https://michaelfox.co/corrections.html) — including the ones caught
+by other people.
+
 ## License
 
 - **Code:** project source code and configuration (`.py`, configuration `.yaml` such as `roster.yaml`, and similar), including code written with AI assistance, is licensed under the MIT License ([LICENSE](LICENSE)) to the extent of the rights we hold. Here the MIT grant covers the code; the documents below are licensed separately.

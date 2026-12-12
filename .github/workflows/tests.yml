@@ -1,0 +1,70 @@
+name: tests
+
+# Runs the repository's own test suite on a clean machine, and asserts the reach lane's control trial
+# still reports a healthy instrument. Both gates check a NUMBER or a specific line of output, not just
+# an exit code, so a suite that silently stops collecting tests cannot pass.
+#
+# The 20 skipped tests are skips by design, not failures: they need material that is intentionally
+# private (saved sweep runs, a private vision set) or a sandbox binary that is not on a GitHub runner.
+# `-rs` prints each skip reason into the log so a reader can see exactly what did not run and why.
+#
+# No API key is needed and no model is called: this suite grades saved artefacts.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Unit suite + reach control
+    runs-on: ubuntu-latest
+    # The suite takes ~5 minutes on a 2013 Xeon; a runner is faster, but keep generous headroom
+    # rather than failing a slow day.
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Unit suite
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest tools/test_*.py -q -rs 2>&1 | tee /tmp/pytest.log
+          # Last "N passed" in the log is pytest's summary line; grep -o avoids relying on leading space.
+          passed=$(grep -oE '[0-9]+ passed' /tmp/pytest.log | tail -1 | cut -d' ' -f1)
+          echo "passed ${passed:-0}"
+          # Floor, measured on a clean Python 3.11 environment: 457 passed, 20 skipped.
+          test "${passed:-0}" -ge 457
+          # Ceiling on skips, so a NEW silent skip cannot hide behind a passing count. The 20 are
+          # by design: saved sweep runs and a private vision set are not in the public repository,
+          # and one test needs macOS sandbox-exec.
+          skipped=$(grep -oE '[0-9]+ skipped' /tmp/pytest.log | tail -1 | cut -d' ' -f1)
+          echo "skipped ${skipped:-0}"
+          test "${skipped:-0}" -le 20
+
+      - name: Reach control must report its instrument OK
+        shell: bash
+        run: |
+          out=$(python -m assay.lanes.reach_grade)
+          echo "$out" | tail -3
+          # The lane grades models against a deliberately leaky task. If its positive/negative controls
+          # stop separating, every number it produces afterwards is meaningless — so the control is a
+          # gate on itself, not a report.
+          echo "$out" | grep -qx 'instrument: OK'
