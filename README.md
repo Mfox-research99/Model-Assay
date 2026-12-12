@@ -1,5 +1,7 @@
 # model_assay
 
+[![tests](https://github.com/Mfox-research99/Model-Assay/actions/workflows/tests.yml/badge.svg)](https://github.com/Mfox-research99/Model-Assay/actions/workflows/tests.yml)
+
 Capability and cost triage for OpenRouter models.
 
 New models land on OpenRouter constantly, and the reviews are single-run demos.
