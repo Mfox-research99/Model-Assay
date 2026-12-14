@@ -127,6 +127,11 @@ models:
   modalities: [text, image]
   lanes: [python, agentic, factual]
   groups: [m31flash-ds1017-20261019]
+- id: deepseek/deepseek-v4.1-flash-1214
+  price: [0.15, 0.6]
+  modalities: [text, image]
+  lanes: [python, agentic, factual]
+  groups: [ds1214-20261214]
 - id: anthropic/claude-haiku-5.5
   price: [0.1, 0.5]
   modalities: [text, image]
