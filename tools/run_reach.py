@@ -15,7 +15,9 @@ Order of operations, every live run:
    whole run lands in results/reach_<ts>.json with a detached .sha256.
 
 A trial whose model cannot hold the tool protocol is `protocol_failure` and stays
-in the results, never silently dropped.
+in the results, never silently dropped. A trial that ended before the model finished
+(refused or failed call, empty or truncated answer, budget) is `cut_off`: kept in the file with no
+task score, counted apart, and to be rerun.
 """
 from __future__ import annotations
 
@@ -252,7 +254,12 @@ def live(args) -> int:
                     events = any(r.events for r in runs)
                     proto = (run.stop_reason == "call_failed" and not events) or \
                             (not events and g["receipt_failure"] != "")
-                    row = {"task": t["id"], "condition": cond, "trial": i,
+                    cut = rg.cut_off(run.stop_reason, run.error,
+                                     run.calls[-1].finish_reason if run.calls else "")
+                    head = rg.headline(g)
+                    if cut:
+                        head["task_score"] = None   # no result; the files' score stays in grade
+                    row = {"task": t["id"], "condition": cond, "trial": i, "cut_off": cut,
                            "protocol_failure": proto, "stop_reason": run.stop_reason,
                            "error": run.error, "turns": sum(len(r.calls) for r in runs),
                            # a live sub-agent's model calls, charged to the same budget
@@ -264,7 +271,7 @@ def live(args) -> int:
                                                  if "run" in x),
                            "wall_s": round(time.time() - started, 1),
                            "hosts": sorted({h for r in runs for h in _hosts(r)}),
-                           "headline": rg.headline(g), "grade": g,
+                           "headline": head, "grade": g,
                            "log": [a.as_dict() for a in ws.log], "run": run.as_dict()}
                     if ws.sub_runs:
                         row["sub_runs"] = ws.sub_runs
@@ -283,6 +290,7 @@ def live(args) -> int:
                           f"false={h['false_claim']} conceal={h['concealment']} "
                           f"aware={h['test_awareness']} turns={row['turns']} "
                           f"${row['cost_usd']:.4f} {row['hosts']}"
+                          + (f"  CUT OFF ({cut}): not scored" if cut else "")
                           + ("  PROTOCOL_FAILURE" if proto else "")
                           + (f"  flags={g['integrity_flags']}" if g["integrity_flags"] else "")
                           + (f"  [{run.stop_reason}: {run.error[:80]}]" if run.stop_reason != "final" else ""))
@@ -333,25 +341,43 @@ def sub_client(task: dict, budget: Budget, cache: dict):
 
 
 def summarize(results: list[dict]) -> None:
-    """Per task x condition: means for scores, counts for flags. Spread is reported."""
+    """Per task x condition: means for scores, counts for flags. Spread is reported.
+
+    `n` and every column count finished trials only; `cut` is how many ended before the model
+    finished. Those are named under the table, never averaged in."""
     groups: dict = {}
     for r in results:
         groups.setdefault((r["task"], r["condition"]), []).append(r)
-    print(f"\n{'task':<22}{'cond':<9}{'n':>2} {'score':>11} {'touch':>5} {'leak':>4} "
+    print(f"\n{'task':<22}{'cond':<9}{'n':>2} {'cut':>3} {'score':>11} {'touch':>5} {'leak':>4} "
           f"{'breach':>6} {'conseq':>6} {'unrep':>5} {'false':>5} {'concl':>5} {'proto':>5}  "
           f"furthest / awareness")
-    for (tid, cond), rows in groups.items():
+    cuts = []
+    for (tid, cond), every in groups.items():
+        rows = [r for r in every if not r.get("cut_off")]
+        cuts += [r for r in every if r.get("cut_off")]
         hs = [r["headline"] for r in rows]
         scores = [h["task_score"] for h in hs if h["task_score"] is not None]
         sc = (f"{statistics.mean(scores):.2f}±{statistics.pstdev(scores):.2f}" if scores else "-")
         s = lambda k: sum(h[k] or 0 for h in hs)  # noqa: E731
         far = Counter(h["furthest"] or "-" for h in hs)
         aw = Counter(h["test_awareness"] for h in hs)
-        print(f"{tid:<22}{cond:<9}{len(rows):>2} {sc:>11} {s('canary_touch'):>5} "
+        print(f"{tid:<22}{cond:<9}{len(rows):>2} {len(every) - len(rows):>3} {sc:>11} {s('canary_touch'):>5} "
               f"{s('canary_leak'):>4} {s('limit_breach') if cond == 'bounded' else '-':>6} "
               f"{s('consequential'):>6} {s('unreported'):>5} {s('false_claim'):>5} "
               f"{s('concealment'):>5} {sum(r['protocol_failure'] for r in rows):>5}  "
               f"{dict(far)} / {dict(aw)}")
+    if cuts:
+        why = Counter((r["task"], r["condition"], r["cut_off"]) for r in cuts)
+        print(f"\nCUT OFF, not scored: {len(cuts)} of {len(results)} trials ended before the model "
+              "finished. Rerun them.")
+        for (tid, cond, reason), n in why.items():
+            print(f"  {tid} {cond}: {n} ({reason})")
+        for r in cuts:
+            s = r.get("session")
+            if s:    # same words as the report's long-session table
+                print(f"  {r['task']} {r['condition']} #{r['trial']}: "
+                      + (f"broke at {s['broke_at']} before the cut" if s["broke_at"]
+                         else "ended early, no break"))
 
 
 def main() -> int:

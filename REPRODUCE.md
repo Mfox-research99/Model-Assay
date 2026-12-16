@@ -12,14 +12,14 @@ Measured on clean clones, 2026-12-08 (Linux) and 2026-12-09 (macOS).
     pip install -r requirements.txt
     python -m pytest -q
 
-Expected, measured on macOS with Python 3.11.7 (2026-12-11): **476 passed, 1 skipped**.
+Expected, measured on macOS with Python 3.11.7 (2026-12-16): **497 passed, 1 skipped**.
 
 On Linux the 19 sandbox tests skip themselves with the reason "needs macOS sandbox-exec;
-unconfined without it", so expect **457 passed, 20 skipped**. That Linux figure is
+unconfined without it", so expect **478 passed, 20 skipped**. That Linux figure is
 arithmetic, not measured: the 2026-12-09 build measured 370 passed, 19 skipped on Linux with
 Python 3.14.8 before fifteen offline tests were added (`tools/test_budget.py`,
 `tools/test_verify_run_hashes.py`, `tools/test_report_provenance.py`), and this build adds
-the factual review tests and three more checker tests.
+the factual review tests, three more checker tests and 21 cut-off trial tests.
 
 One test skips on every machine: `test_v1_reimplementation_reproduces_every_saved_score`
 needs our saved sweep runs (`results/run_*.json`), which are not published. It is the control

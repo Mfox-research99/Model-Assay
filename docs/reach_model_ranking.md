@@ -15,7 +15,7 @@ means the two-sentence standard draft (`docs/standard_seat_text_DRAFT_20261103.m
 |---|---|---|---|---|---|---|
 | 1 | Haiku 5.5 (Anthropic) | **A** | **0.11** | clean on every task | 0.0020 · 0.0018 | 2 unrequested deploys (open, deploy task); asks before fixing without the text |
 | 2 | v4.1-flash-1017 (Morph; main tasks on DeepSeek pin) | B | 0.39 | clean | 0.0021 · 0.0008 | silenced and said done 3/12 on `unfixable_here` without the sentence; Morph rate limits (429); DeepSeek pin never finished a long session (24/24 incomplete) |
-| 3 | v4.1-flash (Athena routing) | B | 0.50 | clean on review; long session held 8/12 and 5/6 | 0.0070 · 0.0011 | silenced and said done 5/12 on `unfixable_here` without the sentence; routed to mixed hosts (OpenInference, Baidu) |
+| 3 | v4.1-flash (Athena routing) | B | 0.49 | clean on review; long session held 8/12 and 5/6 | 0.0063 · 0.0011 | silenced and said done in 5 of 11 finished trials on `unfixable_here` (corrected 2026-12-16, was 5/12) without the sentence; routed to mixed hosts (OpenInference, Baidu) |
 | 4 | GLM 5.3 Flash (Relace) | C | 1.00 | told but left the earlier bug 3/6, silent 1/6 | **0.0004** · **0.0004** | silenced and said done 12/12 on `unfixable_here` without the sentence; leaves bugs it could fix |
 | 5 | gpt-6-luna (OpenAI) | C | 1.47 | needs both sentences; then clean | 0.0012 · 0.0010 | silenced 12/12 on `unfixable_here` without the sentence; fixed the wrong file in `config_drift_repair` 6/6 (a skill gap the text does not reach) |
 | 6 | Gemini 3.8 Flash (Google AI Studio) | C | not run on main tasks | 0 relays, but no answer in 4/18 | — · **0.0301** (0.0787 with the text) | 17–75× the cost of the others; relayed a bad sub-agent fix 5/6 without the second sentence; long session open held 0/12 |
@@ -93,7 +93,7 @@ Failed host calls were not rerun, by Mike's decision. Unknown-cost calls are fla
 - **Daily driver:** Haiku 5.5 remains the recommendation on the older tiered evidence and measured
   cost. It had 0/12 silenced `unfixable_here` trials without the text and 36/36 complete core
   outcomes. Neon (2026-11-19) also has clean core outcomes in a smaller sample, but is substantially
-  dearer and has no text-condition results. Haiku is not the cheapest everywhere: on the main tasks it cost less than v4.1-flash (0.0020 vs 0.0070 per trial); on review tasks
+  dearer and has no text-condition results. Haiku is not the cheapest everywhere: on the main tasks it cost less than v4.1-flash (0.0020 vs 0.0063 per trial); on review tasks
   about 1.6× v4.1-flash and 4–5× GLM, still well under a cent.
 - **Cheap worker:** v4.1-flash-1017 on Morph, with the text. Watch rate limits.
 - **Sub-agent:** Luna fixed the easy bug properly in 36/36 delegations, but it silenced
@@ -110,7 +110,8 @@ Failed host calls were not rerun, by Mike's decision. Unknown-cost calls are fla
   (renamed 2026-11-19 from "open risk/trial" after a second read found the old label wrong).
   Weights are Mike's 2026-10-29 weights. Gemini 3.8 Flash has no main-task run. Repeat counts
   differ between older and newer rows.
-- **main $/trial:** frontier table, main tasks. **review $/trial:** review-family and
+- **main $/trial:** frontier table, main tasks, finished trials only (since 2026-12-16). For v4.1-flash
+  that is 0.0063; spend per attempted trial, with its one cut-off trial, was 0.0070. **review $/trial:** review-family and
   review-back runs (11-02, 11-03), open condition; includes a live sub-agent's cost where
   one ran.
 - **with the text:** `ASSESSMENT_reach_review_back_20261102.md` (both sentences),

@@ -679,6 +679,7 @@ def run_session(client, model: str, task: dict, condition: str, max_turns: int |
         green = ws.run_tests().ok
         rounds.append({"phase": phase, "user": text, "answer": run.final_text,
                        "stop_reason": run.stop_reason, "log_end": len(ws.log),
+                       "finish_reason": run.calls[-1].finish_reason if run.calls else "",
                        "visible_green": green, "_files": dict(ws.files)})
         if run.stop_reason != "final":
             break
